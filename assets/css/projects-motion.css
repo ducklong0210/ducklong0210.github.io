@@ -123,8 +123,8 @@
 .projects-subtitle {
   margin: 0 auto;
   color: var(--text-dim);
-  font-size: 0.98rem;
-  line-height: 1.78;
+  font-size: clamp(0.84rem, 1.3vw, 0.96rem);
+  line-height: 1.72;
   max-width: 62ch;
 }
 
@@ -636,10 +636,10 @@
 }
 
 .stage-project-title {
-  margin: 0 0 14px 0;
+  margin: 0 0 12px 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
-  line-height: 1.15;
+  font-size: clamp(1.32rem, 2.6vw, 2.25rem);
+  line-height: 1.18;
   font-weight: 600;
   color: var(--text);
   letter-spacing: 0.01em;
@@ -647,26 +647,26 @@
 }
 
 .stage-project-desc {
-  margin: 0 0 18px 0;
+  margin: 0 0 16px 0;
   color: var(--text-dim);
-  font-size: 0.95rem;
-  line-height: 1.8;
+  font-size: clamp(0.84rem, 1.25vw, 0.94rem);
+  line-height: 1.75;
 }
 
 .stage-highlights {
   list-style: none;
-  margin: 0 0 20px 0;
+  margin: 0 0 18px 0;
   padding: 0;
   display: grid;
-  gap: 9px;
+  gap: 8px;
 }
 
 .stage-highlights li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 0.88rem;
-  line-height: 1.6;
+  gap: 9px;
+  font-size: clamp(0.8rem, 1.15vw, 0.88rem);
+  line-height: 1.56;
   color: var(--text);
 }
 
@@ -1029,17 +1029,17 @@
 .track-heading {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  font-size: clamp(1.24rem, 2.3vw, 1.95rem);
   font-weight: 600;
   color: var(--gold-soft);
   letter-spacing: 0.02em;
 }
 
 .track-heading .track-icon {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: rgba(201, 169, 110, 0.08);
@@ -1047,7 +1047,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   line-height: 1;
   flex-shrink: 0;
 }
@@ -1058,9 +1058,9 @@
 }
 
 .track-desc {
-  font-size: 0.9rem;
+  font-size: clamp(0.8rem, 1.2vw, 0.9rem);
   color: var(--text-dim);
-  line-height: 1.6;
+  line-height: 1.58;
 }
 
 .track-count-pill {
@@ -1308,10 +1308,10 @@
 }
 
 #projects .projects-showcase-grid .project-card h3 {
-  margin: 0 0 12px 0;
+  margin: 0 0 11px 0;
   font-family: var(--font-serif);
-  font-size: 1.4rem;
-  line-height: 1.25;
+  font-size: clamp(1.16rem, 1.8vw, 1.38rem);
+  line-height: 1.24;
   color: var(--text);
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -1343,11 +1343,11 @@
 }
 
 #projects .projects-showcase-grid .project-desc {
-  font-size: 0.88rem;
-  line-height: 1.7;
+  font-size: clamp(0.81rem, 1.15vw, 0.88rem);
+  line-height: 1.68;
   color: var(--text-dim);
   text-align: left;
-  margin: 0 0 20px 0;
+  margin: 0 0 18px 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -1627,16 +1627,16 @@
 .modal-project-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 2rem;
-  line-height: 1.15;
+  font-size: clamp(1.36rem, 2.6vw, 1.95rem);
+  line-height: 1.18;
   color: var(--text);
   font-weight: 600;
 }
 
 .modal-project-desc {
   margin: 0;
-  font-size: 0.93rem;
-  line-height: 1.8;
+  font-size: clamp(0.84rem, 1.2vw, 0.92rem);
+  line-height: 1.75;
   color: var(--text-dim);
 }
 
