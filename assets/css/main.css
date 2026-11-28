@@ -124,26 +124,36 @@ body::after {
     text-align: center;
     transition: opacity 0.5s var(--ease), transform 0.8s var(--ease);
 }
-.pre-logo span {
+.pre-name {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.1em 0.75em;
+    max-width: 92vw;
     font-family: var(--font-serif);
-    font-size: clamp(2.6rem, 8vw, 4.4rem);
+    font-size: clamp(1.7rem, 5.4vw, 3.5rem);
     font-weight: 600;
-    letter-spacing: 0.4em;
-    padding-left: 0.4em;
-    background: linear-gradient(100deg, var(--gold-deep), var(--gold-soft), var(--gold), var(--gold-deep));
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: goldShift 2.4s linear infinite;
+    line-height: 1.5;
+    letter-spacing: 0.2em;
+    color: var(--gold-soft);
+}
+.pre-name .word { display: inline-flex; white-space: nowrap; }
+.pre-name .ch {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.55em) scale(0.92);
+    filter: blur(8px);
+    text-shadow: 0 0 22px rgba(201, 169, 110, 0.45);
+    animation: letterIn 0.9s var(--ease) both;
+    animation-delay: calc(0.25s + var(--i) * 0.085s);
 }
 .pre-logo i {
     display: block;
     height: 1px;
     width: 0;
-    margin: 14px auto 0;
-    background: var(--gold);
-    animation: lineGrow 1.2s var(--ease) 0.2s forwards;
+    margin: 18px auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: lineGrow 1.4s var(--ease) 1.5s forwards;
 }
 #preloader.done { pointer-events: none; }
 #preloader.done .pre-logo { opacity: 0; transform: scale(1.06); }
@@ -151,8 +161,12 @@ body::after {
 #preloader.done .pre-bottom { transform: translateY(101%); }
 #preloader.gone { display: none; }
 
-@keyframes goldShift { to { background-position: 200% center; } }
-@keyframes lineGrow { to { width: 140px; } }
+@keyframes letterIn {
+    0%   { opacity: 0; transform: translateY(0.55em) scale(0.92); filter: blur(8px); }
+    60%  { filter: blur(0); }
+    100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes lineGrow { to { width: min(320px, 70vw); } }
 
 /* ---------- 5. Con trỏ tùy biến (chỉ máy có chuột) ---------- */
 .cursor-dot, .cursor-ring { display: none; }

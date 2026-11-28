@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
     /* ---------- 3. Màn chào (hai tấm màn mở ra) ---------- */
     var preloader = document.getElementById("preloader");
     var startTime = Date.now();
-    var MIN_SHOW = prefersReduced ? 0 : 1500; // hiển thị tối thiểu để kịp thấy logo
+    var MIN_SHOW = prefersReduced ? 0 : 3000; // đủ lâu để từng chữ cái của tên hiện hết
     var opened = false;
 
     function openCurtain() {
