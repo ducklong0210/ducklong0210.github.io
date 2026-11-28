@@ -619,9 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const effectOrder = ['wipe', 'iris', 'flip', 'zoom', 'shutter'];
-    let autoplayRafId = null;
-    let autoplayStartTs = 0;
-    let autoplayPausedElapsed = 0;
+    let autoplayTimerId = null;
     let isAnimatingStage = false;
     let stageAnimTimer = null;
 
@@ -831,23 +829,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        if (isFinePointer && !prefersReducedMotion) {
-            const maxDeg = project.featuredWide ? 3.5 : 7;
-            card.addEventListener('pointermove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const px = (e.clientX - rect.left) / rect.width;
-                const py = (e.clientY - rect.top) / rect.height;
-                const rotY = (px - 0.5) * maxDeg;
-                const rotX = (0.5 - py) * (maxDeg * 0.85);
-                card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-                card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-                card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
-            });
-            card.addEventListener('pointerleave', () => {
-                card.style.transform = '';
-            });
-        }
-
         return card;
     }
 
@@ -860,7 +841,7 @@ document.addEventListener('DOMContentLoaded', () => {
         section.innerHTML = `
             <div class="track-header">
                 <div class="track-title-group">
-                    <h3 class="track-heading"><i class="${iconClass}" aria-hidden="true"></i><span>${title}</span></h3>
+                    <h3 class="track-heading"><span class="track-icon"><i class="${iconClass}" aria-hidden="true"></i></span><span>${title}</span></h3>
                     <p class="track-desc">${desc}</p>
                 </div>
                 <span class="track-count-pill">${countText}</span>
@@ -914,9 +895,6 @@ document.addEventListener('DOMContentLoaded', () => {
         els.projectsGrid.innerHTML = '';
         els.projectsGrid.appendChild(fragment);
         updateFilterCounts();
-        if (typeof snapshotReflowRects === 'function') {
-            requestAnimationFrame(snapshotReflowRects);
-        }
     }
 
     function updateFilterCounts() {
@@ -1056,7 +1034,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       6. AUTOPLAY PROGRESS LOOP
+       6. AUTOPLAY SCHEDULER (Thuần CSS GPU progress bar — 0 vòng lặp rAF chạy nền!)
        ========================================================================== */
     function updateAutoplayButtonUI() {
         if (!els.stageAutoplayBtn) return;
@@ -1067,31 +1045,41 @@ document.addEventListener('DOMContentLoaded', () => {
             : '<i class="fas fa-play" aria-hidden="true"></i>';
     }
 
+    function canAutoplayRun() {
+        return state.autoplay && !state.isStageHovered && state.isStageVisible && !state.modalOpen && !document.hidden && !prefersReducedMotion;
+    }
+
     function resetAutoplayClock() {
-        autoplayStartTs = performance.now();
-        autoplayPausedElapsed = 0;
+        if (autoplayTimerId) {
+            clearTimeout(autoplayTimerId);
+            autoplayTimerId = null;
+        }
         if (els.stageProgressFill) {
-            els.stageProgressFill.style.transform = 'scaleX(0)';
+            els.stageProgressFill.classList.remove('is-running', 'is-paused');
+            if (canAutoplayRun()) {
+                void els.stageProgressFill.offsetWidth;
+                els.stageProgressFill.classList.add('is-running');
+            }
+        }
+        if (canAutoplayRun()) {
+            autoplayTimerId = setTimeout(() => {
+                if (canAutoplayRun()) goToScene(state.activeIndex + 1, 'next');
+            }, state.autoplayDuration);
         }
     }
 
-    function tickAutoplay(now) {
-        const shouldRun = state.autoplay && !state.isStageHovered && state.isStageVisible && !state.modalOpen && !document.hidden && !prefersReducedMotion;
-        if (shouldRun) {
-            if (!autoplayStartTs) autoplayStartTs = now - autoplayPausedElapsed;
-            const elapsed = now - autoplayStartTs;
-            const progress = Math.min(elapsed / state.autoplayDuration, 1);
+    function syncAutoplayState() {
+        if (canAutoplayRun()) {
+            resetAutoplayClock();
+        } else {
+            if (autoplayTimerId) {
+                clearTimeout(autoplayTimerId);
+                autoplayTimerId = null;
+            }
             if (els.stageProgressFill) {
-                els.stageProgressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+                els.stageProgressFill.classList.add('is-paused');
             }
-            if (progress >= 1) {
-                goToScene(state.activeIndex + 1, 'next');
-            }
-        } else if (autoplayStartTs) {
-            autoplayPausedElapsed = Math.min(now - autoplayStartTs, state.autoplayDuration);
-            autoplayStartTs = 0;
         }
-        autoplayRafId = requestAnimationFrame(tickAutoplay);
     }
 
     /* ==========================================================================
@@ -1234,7 +1222,7 @@ document.addEventListener('DOMContentLoaded', () => {
         els.modalDesc.textContent = pCopy.desc;
 
         els.modalHighlights.innerHTML = pCopy.highlights
-            .map((h) => `<li><i class="fas fa-check-circle" aria-hidden="true"></i><span>${h}</span></li>`)
+            .map((h) => `<li><i class="fas fa-circle-check" aria-hidden="true"></i><span>${h}</span></li>`)
             .join('');
 
         els.modalTech.innerHTML = project.tech
@@ -1270,6 +1258,7 @@ document.addEventListener('DOMContentLoaded', () => {
         state.modalIndex = index;
         state.modalOpen = true;
         state.lastFocusedEl = triggerEl || document.activeElement;
+        syncAutoplayState();
 
         populateModal(index);
         els.modal.hidden = false;
@@ -1285,6 +1274,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeModal() {
         if (!state.modalOpen) return;
         state.modalOpen = false;
+        syncAutoplayState();
         els.modal.classList.remove('is-open');
         els.modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
@@ -1420,6 +1410,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 (entries) => {
                     entries.forEach((entry) => {
                         state.isStageVisible = entry.isIntersecting;
+                        syncAutoplayState();
                     });
                 },
                 { threshold: 0.15 }
@@ -1466,15 +1457,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, { passive: true });
 
-    els.stage.addEventListener('mouseenter', () => { state.isStageHovered = true; });
-    els.stage.addEventListener('mouseleave', () => { state.isStageHovered = false; });
-    els.stage.addEventListener('focusin', () => { state.isStageHovered = true; });
-    els.stage.addEventListener('focusout', () => { state.isStageHovered = false; });
+    els.stage.addEventListener('mouseenter', () => { state.isStageHovered = true; syncAutoplayState(); });
+    els.stage.addEventListener('mouseleave', () => { state.isStageHovered = false; syncAutoplayState(); });
+    els.stage.addEventListener('focusin', () => { state.isStageHovered = true; syncAutoplayState(); });
+    els.stage.addEventListener('focusout', () => { state.isStageHovered = false; syncAutoplayState(); });
+    document.addEventListener('visibilitychange', syncAutoplayState);
 
     els.stageAutoplayBtn.addEventListener('click', () => {
         state.autoplay = !state.autoplay;
         updateAutoplayButtonUI();
-        if (state.autoplay) resetAutoplayClock();
+        syncAutoplayState();
     });
 
     els.modeButtons.forEach((btn) => {
@@ -1558,81 +1550,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     /* ==========================================================================
-       11B. SMOOTH FLIP REFLOW ON WINDOW RESIZE (Co vào dãn ra mượt mà)
+       11B. LIGHTWEIGHT RESIZE SYNC (Nhẹ tuyệt đối, không ép reflow khi kéo cửa sổ)
        ========================================================================== */
-    const trackedReflowSelector = '.skill-group, .filmstrip-item, .project-card:not(.is-hidden)';
-    let prevReflowRects = new Map();
-    let resizeReflowRaf = null;
-
-    function snapshotReflowRects() {
-        prevReflowRects.clear();
-        document.querySelectorAll(trackedReflowSelector).forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            if (rect.width > 0 && rect.height > 0) {
-                prevReflowRects.set(el, { left: rect.left, top: rect.top });
-            }
-        });
-    }
-
-    function runSmoothResizeReflow() {
-        const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
-        positionFilterIndicator(activeTab);
-
-        if (prefersReducedMotion || prevReflowRects.size === 0) {
-            snapshotReflowRects();
-            return;
-        }
-
-        const moved = [];
-        document.querySelectorAll(trackedReflowSelector).forEach((el) => {
-            const oldPos = prevReflowRects.get(el);
-            if (!oldPos) return;
-            const rect = el.getBoundingClientRect();
-            const dx = oldPos.left - rect.left;
-            const dy = oldPos.top - rect.top;
-            // Chỉ trượt FLIP mượt khi phần tử thực sự đổi hàng / nhảy cột
-            if (Math.abs(dy) > 22 || Math.abs(dx) > 48) {
-                moved.push({ el, dx, dy });
-            }
-        });
-
-        moved.forEach(({ el, dx, dy }) => {
-            el.style.transition = 'none';
-            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-        });
-
-        if (moved.length > 0) {
-            void document.body.offsetWidth;
-            requestAnimationFrame(() => {
-                moved.forEach(({ el }) => {
-                    el.style.transition = 'transform 460ms cubic-bezier(0.16, 1, 0.3, 1)';
-                    el.style.transform = 'translate3d(0, 0, 0)';
-                    const done = () => {
-                        el.style.transition = '';
-                        el.style.transform = '';
-                        el.removeEventListener('transitionend', done);
-                    };
-                    el.addEventListener('transitionend', done);
-                });
-            });
-        }
-
-        snapshotReflowRects();
-    }
-
+    let resizeDebounceTimer = null;
     window.addEventListener('resize', () => {
-        if (resizeReflowRaf) cancelAnimationFrame(resizeReflowRaf);
-        resizeReflowRaf = requestAnimationFrame(() => {
-            runSmoothResizeReflow();
-            resizeReflowRaf = null;
-        });
-    });
+        if (resizeDebounceTimer) clearTimeout(resizeDebounceTimer);
+        resizeDebounceTimer = setTimeout(() => {
+            const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
+            positionFilterIndicator(activeTab);
+        }, 80);
+    }, { passive: true });
 
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
             const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
             positionFilterIndicator(activeTab);
-            snapshotReflowRects();
         });
     }
 
@@ -1644,6 +1576,4 @@ document.addEventListener('DOMContentLoaded', () => {
     updateScrollTelemetry();
     setupObservers();
     resetAutoplayClock();
-    requestAnimationFrame(snapshotReflowRects);
-    autoplayRafId = requestAnimationFrame(tickAutoplay);
 });

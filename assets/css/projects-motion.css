@@ -33,28 +33,24 @@
   will-change: transform;
 }
 
-/* ---------- Màn quét khi bấm menu chuyển mục ---------- */
+/* ---------- Màn quét khi bấm menu chuyển mục (không dùng backdrop-filter gây giật) ---------- */
 .section-curtain {
   position: fixed;
   inset: 0;
   z-index: 950;
   pointer-events: none;
   opacity: 0;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(201, 169, 110, 0.22), transparent 62%),
-    linear-gradient(120deg, rgba(8, 10, 14, 0.94) 0%, rgba(24, 20, 12, 0.9) 55%, rgba(8, 10, 14, 0.94) 100%);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(120deg, rgba(11, 13, 18, 0.92) 0%, rgba(28, 23, 14, 0.88) 55%, rgba(11, 13, 18, 0.92) 100%);
   clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
 }
 
 .section-curtain.is-sweeping {
-  animation: sectionCurtainSweep 560ms var(--pm-ease-out-expo) forwards;
+  animation: sectionCurtainSweep 480ms var(--pm-ease-out-expo) forwards;
 }
 
 @keyframes sectionCurtainSweep {
   0% { opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 0%, 0 0%); }
-  38% { opacity: 0.96; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 92%); }
+  38% { opacity: 0.92; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 92%); }
   100% { opacity: 0; clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
 }
 
@@ -62,53 +58,45 @@
 .site-content.is-lang-switching [data-i18n],
 .site-content.is-lang-switching [data-i18n-html] {
   opacity: 0.25;
-  transform: translateY(3px);
+  transform: translate3d(0, 3px, 0);
 }
 
 [data-i18n],
 [data-i18n-html] {
-  transition: opacity 220ms ease, transform 240ms var(--pm-ease-out-expo);
+  transition: opacity 200ms ease, transform 220ms var(--pm-ease-out-expo);
 }
 
-/* ---------- Hiện dần khi cuộn (mặc định vẫn hiển thị nếu không có JS) ---------- */
+/* ---------- Hiện dần khi cuộn (thuần GPU transform + opacity, không dùng filter blur nặng) ---------- */
 .js-motion-ready .reveal-card {
   opacity: 0;
-  transform: translateY(32px);
-  filter: blur(4px);
-  transition:
-    opacity 900ms var(--pm-ease-out-expo),
-    transform 1000ms var(--pm-ease-out-expo),
-    filter 800ms var(--pm-ease-out-expo);
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 620ms var(--pm-ease-out-expo), transform 680ms var(--pm-ease-out-expo);
 }
 
 .js-motion-ready .reveal-card.is-visible {
   opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .js-motion-ready .reveal-stagger {
   opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 800ms var(--pm-ease-out-expo),
-    transform 900ms var(--pm-ease-out-expo),
-    border-color 500ms ease;
-  transition-delay: calc(var(--stagger, 0) * 110ms);
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 560ms var(--pm-ease-out-expo), transform 620ms var(--pm-ease-out-expo), border-color 300ms ease;
+  transition-delay: calc(var(--stagger, 0) * 75ms);
 }
 
 .js-motion-ready .reveal-stagger.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .scene-section.is-nav-arrived .section-title {
-  animation: sectionTitleArrive 700ms var(--pm-ease-out-expo);
+  animation: sectionTitleArrive 520ms var(--pm-ease-out-expo);
 }
 
 @keyframes sectionTitleArrive {
-  0% { opacity: 0.4; transform: translateY(16px); filter: blur(4px); letter-spacing: 0.12em; }
-  100% { opacity: 1; transform: translateY(0); filter: blur(0); letter-spacing: 0.04em; }
+  0% { opacity: 0.45; transform: translate3d(0, 12px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* ==========================================================================
@@ -146,11 +134,9 @@
 .project-stage {
   position: relative;
   border-radius: 8px;
-  background: var(--pm-stage-bg);
+  background: rgba(14, 17, 24, 0.96);
   border: 1px solid var(--line);
-  box-shadow: 0 34px 80px -28px rgba(0, 0, 0, 0.85);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 72px -28px rgba(0, 0, 0, 0.85);
   overflow: hidden;
   margin-bottom: 40px;
   color: var(--text);
@@ -395,14 +381,12 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-soft);
-  background: rgba(8, 10, 14, 0.78);
+  background: rgba(8, 10, 14, 0.88);
   border: 1px solid var(--line-strong);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   padding: 5px 12px;
   border-radius: 999px;
   pointer-events: none;
-  transition: opacity 260ms ease, transform 260ms var(--pm-ease-out-expo);
+  transition: opacity 220ms ease;
 }
 
 /* Mũi tên điều hướng */
@@ -423,17 +407,17 @@
   height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
-  background: rgba(8, 10, 14, 0.7);
+  background: rgba(8, 10, 14, 0.86);
   color: var(--gold-soft);
   font-size: 0.95rem;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  transition: transform 250ms var(--pm-ease-out-expo), background-color 250ms ease, color 250ms ease;
+  transition: transform 220ms var(--pm-ease-out-expo), background-color 220ms ease, color 220ms ease;
 }
+.stage-arrow-btn i, .stage-autoplay-btn i { display: block; line-height: 1; }
 
 .stage-arrow-btn:hover {
   background: var(--gold);
@@ -642,13 +626,13 @@
 }
 
 @keyframes infoSlideNext {
-  0% { opacity: 0; transform: translate3d(26px, 0, 0); filter: blur(4px); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+  0% { opacity: 0; transform: translate3d(20px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes infoSlidePrev {
-  0% { opacity: 0; transform: translate3d(-26px, 0, 0); filter: blur(4px); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+  0% { opacity: 0; transform: translate3d(-20px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 .stage-project-title {
@@ -687,9 +671,14 @@
 }
 
 .stage-highlights li i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 1.6em;
   color: var(--gold);
-  margin-top: 5px;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
+  line-height: 1;
   flex-shrink: 0;
 }
 
@@ -704,21 +693,30 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  min-height: 34px;
   font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
   color: var(--text);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--line);
   padding: 5px 12px;
   border-radius: 999px;
 }
 
-/* Icon công nghệ đồng màu vàng (icon đen như GitHub/Unity sẽ không bị chìm) */
+/* Khung vuông đều cho icon công nghệ trong Stage & Modal */
 .stage-tech-pill i,
 .modal-tech-pill i {
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  font-size: 0.98rem;
+  line-height: 1;
   color: var(--gold) !important;
+  flex-shrink: 0;
 }
 
 .stage-actions {
@@ -780,7 +778,7 @@
   transform: translateY(-2px);
 }
 
-/* Thanh tiến độ tự chuyển cảnh */
+/* Thanh tiến độ tự chuyển cảnh (thuần CSS GPU — 0 JS rAF mỗi khung hình!) */
 .stage-progress-track {
   position: relative;
   z-index: 2;
@@ -795,6 +793,19 @@
   background: linear-gradient(90deg, var(--gold-deep), var(--gold-soft));
   transform-origin: left center;
   transform: scaleX(0);
+}
+
+.stage-progress-fill.is-running {
+  animation: stageProgressFill 6.2s linear forwards;
+}
+
+.stage-progress-fill.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes stageProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 /* Dải ảnh thu nhỏ chia cụm cân đối (4 trên + 3 giữa trên desktop, tự co thành 3/2 cột mượt trên tablet/mobile) */
@@ -914,10 +925,8 @@
   gap: 4px;
   padding: 5px;
   border-radius: 999px;
-  background: rgba(14, 17, 24, 0.7);
+  background: rgba(14, 17, 24, 0.94);
   border: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 
 .filter-active-indicator {
@@ -1028,9 +1037,24 @@
   letter-spacing: 0.02em;
 }
 
-.track-heading i {
-  font-size: 1.05rem;
+.track-heading .track-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(201, 169, 110, 0.08);
   color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.track-heading .track-icon i {
+  display: block;
+  line-height: 1;
 }
 
 .track-desc {
@@ -1110,9 +1134,14 @@
 }
 
 .card-featured-highlights li i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 1.55em;
   color: var(--gold);
-  font-size: 0.72rem;
-  margin-top: 5px;
+  font-size: 0.74rem;
+  line-height: 1;
   flex-shrink: 0;
 }
 
@@ -1127,48 +1156,26 @@
   border-radius: 6px;
   background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.78);
   overflow: hidden;
   cursor: pointer;
-  transition:
-    transform 450ms var(--pm-ease-out-expo),
-    box-shadow 400ms var(--pm-ease-out-quart),
-    border-color 300ms ease,
-    opacity 260ms ease;
-}
-
-/* Ánh sáng đi theo chuột (script.js ghi --mx / --my) */
-#projects .projects-showcase-grid .project-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 169, 110, 0.14), transparent 70%);
-  transition: opacity 300ms ease;
-  z-index: 3;
+  transition: transform 280ms var(--pm-ease-out-expo), border-color 250ms ease, opacity 220ms ease;
 }
 
 #projects .projects-showcase-grid .project-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 34px 60px -24px rgba(0, 0, 0, 0.9);
+  transform: translate3d(0, -6px, 0);
   border-color: var(--line-strong);
   z-index: 4;
-}
-
-#projects .projects-showcase-grid .project-card:hover::after {
-  opacity: 1;
 }
 
 #projects .projects-showcase-grid .project-card.is-stage-current {
   border-color: var(--gold);
 }
 
-/* Trạng thái vào / ra khi lọc */
+/* Trạng thái vào / ra khi lọc (không blur gây lag) */
 #projects .projects-showcase-grid .project-card.is-filtering-out {
   opacity: 0;
-  transform: scale(0.9) translateY(14px);
-  filter: blur(4px);
+  transform: scale(0.94) translate3d(0, 10px, 0);
   pointer-events: none;
 }
 
@@ -1177,13 +1184,13 @@
 }
 
 #projects .projects-showcase-grid .project-card.is-entering {
-  animation: cardClipEnter 600ms var(--pm-ease-out-expo) both;
+  animation: cardClipEnter 440ms var(--pm-ease-out-expo) both;
   animation-delay: var(--enter-delay, 0ms);
 }
 
 @keyframes cardClipEnter {
-  0% { opacity: 0; transform: translateY(24px) scale(0.95); clip-path: inset(12% 0 0 0 round 6px); filter: blur(5px); }
-  100% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0 0 round 6px); filter: blur(0); }
+  0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 .card-media {
@@ -1238,10 +1245,8 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-soft);
-  background: rgba(8, 10, 14, 0.78);
+  background: rgba(8, 10, 14, 0.88);
   border: 1px solid var(--line-strong);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   padding: 4px 11px;
   border-radius: 999px;
 }
@@ -1266,21 +1271,23 @@
   right: 12px;
   bottom: 12px;
   z-index: 2;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
-  background: rgba(8, 10, 14, 0.78);
+  background: rgba(8, 10, 14, 0.88);
   color: var(--gold-soft);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
+  line-height: 1;
   cursor: pointer;
   opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 250ms ease, transform 300ms var(--pm-ease-out-expo), background-color 250ms ease, color 250ms ease;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 220ms ease, transform 240ms var(--pm-ease-out-expo), background-color 220ms ease, color 220ms ease;
 }
+.card-stage-pin i { display: block; line-height: 1; }
 
 #projects .projects-showcase-grid .project-card:hover .card-stage-pin,
 #projects .projects-showcase-grid .project-card:focus-within .card-stage-pin {
@@ -1314,13 +1321,25 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
+/* Mỗi icon công nghệ trên thẻ nằm gọn trong ô vuông 32x32 cân giữa chuẩn xác */
 #projects .projects-showcase-grid .project-tech i {
-  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(201, 169, 110, 0.08);
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  color: var(--gold) !important;
+  font-size: 1rem;
+  line-height: 1;
   margin: 0;
+  flex-shrink: 0;
 }
 
 #projects .projects-showcase-grid .project-desc {
@@ -1422,11 +1441,9 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(4, 5, 8, 0.82);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(4, 5, 8, 0.88);
   opacity: 0;
-  transition: opacity 320ms var(--pm-ease-out-quart);
+  transition: opacity 240ms var(--pm-ease-out-quart);
 }
 
 .project-modal-backdrop[hidden] {
@@ -1499,13 +1516,13 @@
 }
 
 @keyframes modalSceneNext {
-  0% { opacity: 0.15; transform: translateX(22px); filter: blur(4px); }
-  100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+  0% { opacity: 0.2; transform: translate3d(18px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes modalScenePrev {
-  0% { opacity: 0.15; transform: translateX(-22px); filter: blur(4px); }
-  100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+  0% { opacity: 0.2; transform: translate3d(-18px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 .modal-media-pane {
@@ -1655,10 +1672,27 @@
 }
 
 .modal-highlights li i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 1.6em;
   color: var(--gold);
-  margin-top: 5px;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
+  line-height: 1;
   flex-shrink: 0;
+}
+
+.modal-close-btn i,
+.modal-step-btn i,
+.stage-btn i,
+.card-detail-btn i,
+#projects .projects-showcase-grid .project-link i,
+.modal-action-link i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .modal-tech-pills {

@@ -14,8 +14,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <link rel="stylesheet" href="./assets/css/main.css" />
-    <link rel="stylesheet" href="./assets/css/projects-motion.css" />
+    <link rel="stylesheet" href="./assets/css/main.css?v=7" />
+    <link rel="stylesheet" href="./assets/css/projects-motion.css?v=7" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <noscript><style>#preloader{display:none!important}</style></noscript>
 </head>
@@ -34,9 +34,6 @@
             <span class="pre-tagline">Full-Stack Web &amp; Game Developer</span>
         </div>
     </div>
-
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"></div>
 
     <div class="scroll-progress-track" aria-hidden="true">
         <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
@@ -80,7 +77,7 @@
         <main>
             <section id="about" class="section scene-section" data-scene="about">
                 <h2 class="section-title" data-i18n="aboutMeTitle">About Me</h2>
-                <div class="user-details modern-intro reveal-card spot">
+                <div class="user-details modern-intro reveal-card">
                     <div class="intro-avatar">
                         <img src="./assets/img/jpg/avt-me.jpg" alt="Nguyễn Đức Long" />
                     </div>
@@ -139,58 +136,58 @@
                     </p>
                 </div>
                 <div class="skills-grid">
-                    <div class="skill-group reveal-stagger spot" style="--stagger: 0;">
+                    <div class="skill-group reveal-stagger" style="--stagger: 0;">
                         <div class="skill-group-head">
-                            <i class="fas fa-window-maximize skill-group-icon" aria-hidden="true"></i>
+                            <span class="skill-group-icon"><i class="fas fa-window-maximize" aria-hidden="true"></i></span>
                             <h3 data-i18n="frontEnd">Front-End &amp; Web UI</h3>
                         </div>
                         <div class="skills-list">
-                            <span class="skill-badge"><i class="devicon-react-original colored" aria-hidden="true"></i> React</span>
-                            <span class="skill-badge"><i class="devicon-vitejs-plain colored" aria-hidden="true"></i> Vite</span>
-                            <span class="skill-badge"><i class="devicon-javascript-plain colored" aria-hidden="true"></i> JavaScript</span>
-                            <span class="skill-badge"><i class="devicon-html5-plain-wordmark colored" aria-hidden="true"></i> HTML5</span>
-                            <span class="skill-badge"><i class="devicon-css3-plain-wordmark colored" aria-hidden="true"></i> CSS3</span>
-                            <span class="skill-badge"><i class="devicon-bootstrap-plain-wordmark colored" aria-hidden="true"></i> Bootstrap</span>
+                            <span class="skill-badge"><i class="devicon-react-original" aria-hidden="true"></i><span>React</span></span>
+                            <span class="skill-badge"><i class="devicon-vitejs-plain" aria-hidden="true"></i><span>Vite</span></span>
+                            <span class="skill-badge"><i class="devicon-javascript-plain" aria-hidden="true"></i><span>JavaScript</span></span>
+                            <span class="skill-badge"><i class="devicon-html5-plain" aria-hidden="true"></i><span>HTML5</span></span>
+                            <span class="skill-badge"><i class="devicon-css3-plain" aria-hidden="true"></i><span>CSS3</span></span>
+                            <span class="skill-badge"><i class="devicon-bootstrap-plain" aria-hidden="true"></i><span>Bootstrap</span></span>
                         </div>
                     </div>
-                    <div class="skill-group reveal-stagger spot" style="--stagger: 1;">
+                    <div class="skill-group reveal-stagger" style="--stagger: 1;">
                         <div class="skill-group-head">
-                            <i class="fas fa-server skill-group-icon" aria-hidden="true"></i>
+                            <span class="skill-group-icon"><i class="fas fa-server" aria-hidden="true"></i></span>
                             <h3 data-i18n="backEndDb">Back-End, API &amp; Database</h3>
                         </div>
                         <div class="skills-list">
-                            <span class="skill-badge"><i class="devicon-dotnetcore-plain colored" aria-hidden="true"></i> .NET 9</span>
-                            <span class="skill-badge"><i class="devicon-csharp-plain colored" aria-hidden="true"></i> C#</span>
-                            <span class="skill-badge"><i class="fas fa-diagram-project" aria-hidden="true"></i> RESTful API</span>
-                            <span class="skill-badge"><i class="devicon-microsoftsqlserver-plain colored" aria-hidden="true"></i> SQL Server</span>
-                            <span class="skill-badge"><i class="devicon-mysql-plain-wordmark colored" aria-hidden="true"></i> MySQL</span>
-                            <span class="skill-badge"><i class="devicon-sqlite-plain-wordmark colored" aria-hidden="true"></i> SQLite</span>
+                            <span class="skill-badge"><i class="devicon-dotnetcore-plain" aria-hidden="true"></i><span>.NET 9</span></span>
+                            <span class="skill-badge"><i class="devicon-csharp-plain" aria-hidden="true"></i><span>C#</span></span>
+                            <span class="skill-badge"><i class="fas fa-diagram-project" aria-hidden="true"></i><span>RESTful API</span></span>
+                            <span class="skill-badge"><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i><span>SQL Server</span></span>
+                            <span class="skill-badge"><i class="devicon-mysql-plain" aria-hidden="true"></i><span>MySQL</span></span>
+                            <span class="skill-badge"><i class="devicon-sqlite-plain" aria-hidden="true"></i><span>SQLite</span></span>
                         </div>
                     </div>
-                    <div class="skill-group reveal-stagger spot" style="--stagger: 2;">
+                    <div class="skill-group reveal-stagger" style="--stagger: 2;">
                         <div class="skill-group-head">
-                            <i class="fas fa-gamepad skill-group-icon" aria-hidden="true"></i>
+                            <span class="skill-group-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></span>
                             <h3 data-i18n="gameMobileTitle">Game &amp; Mobile Development</h3>
                         </div>
                         <div class="skills-list">
-                            <span class="skill-badge"><i class="devicon-unity-plain" aria-hidden="true"></i> Unity URP 2D</span>
-                            <span class="skill-badge"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> ShaderLab</span>
-                            <span class="skill-badge"><i class="devicon-cplusplus-plain colored" aria-hidden="true"></i> C++</span>
-                            <span class="skill-badge"><i class="devicon-java-plain colored" aria-hidden="true"></i> Java</span>
-                            <span class="skill-badge"><i class="devicon-androidstudio-plain colored" aria-hidden="true"></i> Android Studio</span>
+                            <span class="skill-badge"><i class="devicon-unity-plain" aria-hidden="true"></i><span>Unity URP 2D</span></span>
+                            <span class="skill-badge"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>ShaderLab</span></span>
+                            <span class="skill-badge"><i class="devicon-cplusplus-plain" aria-hidden="true"></i><span>C++</span></span>
+                            <span class="skill-badge"><i class="devicon-java-plain" aria-hidden="true"></i><span>Java</span></span>
+                            <span class="skill-badge"><i class="devicon-androidstudio-plain" aria-hidden="true"></i><span>Android Studio</span></span>
                         </div>
                     </div>
-                    <div class="skill-group reveal-stagger spot" style="--stagger: 3;">
+                    <div class="skill-group reveal-stagger" style="--stagger: 3;">
                         <div class="skill-group-head">
-                            <i class="fas fa-compass-drafting skill-group-icon" aria-hidden="true"></i>
+                            <span class="skill-group-icon"><i class="fas fa-compass-drafting" aria-hidden="true"></i></span>
                             <h3 data-i18n="toolsSoftSkills">Công cụ &amp; Kỹ năng mềm</h3>
                         </div>
                         <div class="skills-list">
-                            <span class="skill-badge"><i class="devicon-windows8-plain colored" aria-hidden="true"></i> WinForms (.NET)</span>
-                            <span class="skill-badge"><i class="devicon-git-plain-wordmark colored" aria-hidden="true"></i> Git</span>
-                            <span class="skill-badge"><i class="devicon-github-plain-wordmark colored" aria-hidden="true"></i> GitHub</span>
-                            <span class="skill-badge"><i class="fas fa-users" aria-hidden="true"></i> <span data-i18n="teamwork">Teamwork</span></span>
-                            <span class="skill-badge"><i class="fas fa-comments" aria-hidden="true"></i> <span data-i18n="communication">Communication</span></span>
+                            <span class="skill-badge"><i class="devicon-windows8-plain" aria-hidden="true"></i><span>WinForms (.NET)</span></span>
+                            <span class="skill-badge"><i class="devicon-git-plain" aria-hidden="true"></i><span>Git</span></span>
+                            <span class="skill-badge"><i class="devicon-github-original" aria-hidden="true"></i><span>GitHub</span></span>
+                            <span class="skill-badge"><i class="fas fa-users" aria-hidden="true"></i><span data-i18n="teamwork">Teamwork</span></span>
+                            <span class="skill-badge"><i class="fas fa-comments" aria-hidden="true"></i><span data-i18n="communication">Communication</span></span>
                         </div>
                     </div>
                 </div>
@@ -425,7 +422,7 @@
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="./assets/js/sweet-scroll.min.js"></script>
     <script src="./assets/js/google-analytics.js"></script>
-    <script src="./assets/js/main.js"></script>
-    <script src="./assets/js/script.js"></script>
+    <script src="./assets/js/main.js?v=7"></script>
+    <script src="./assets/js/script.js?v=7"></script>
 </body>
 </html>
