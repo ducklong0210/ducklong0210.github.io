@@ -1,11 +1,10 @@
 /* =========================================================
    NGUYỄN ĐỨC LONG — Portfolio (base)
    Phong cách: Midnight & Champagne Gold
-   Font Awesome và Devicon đã tải từ CDN trong index.html,
-   nên không nhúng lại ở đây (file cũ nặng ~4000 dòng vì nhúng trùng).
+   Hệ font: Playfair Display (chữ ký) · Cormorant Garamond (tiêu đề) · Be Vietnam Pro (nội dung)
    ========================================================= */
 
-/* ---------- 1. Biến thiết kế ---------- */
+/* ---------- 1. Biến thiết kế & Nhịp khoảng cách ---------- */
 :root {
     --bg: #0b0d12;
     --bg-soft: #10131a;
@@ -16,14 +15,15 @@
     --gold-deep: #9c7f4a;
     --ink-on-gold: #14110a;
     --text: #ebe7de;
-    --text-dim: #9a9588;
+    --text-dim: #a8a296;
     --line: rgba(201, 169, 110, 0.22);
-    --line-strong: rgba(201, 169, 110, 0.55);
+    --line-strong: rgba(201, 169, 110, 0.52);
 
     --font-signature: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
     --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
-    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
+    --container-max: 1160px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -42,7 +42,7 @@ body {
     margin: 0;
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.72;
     color: var(--text);
     background: var(--bg);
     -webkit-font-smoothing: antialiased;
@@ -50,8 +50,8 @@ body {
     overflow-x: hidden;
 }
 
-h1, h2, h3, h4 { margin: 0; padding: 0; line-height: 1.2; color: var(--text); font-weight: 600; }
-p { margin: 0; }
+h1, h2, h3, h4 { margin: 0; padding: 0; line-height: 1.22; color: var(--text); font-weight: 600; }
+p { margin: 0; text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; border-style: none; }
 ul, ol { margin: 0; padding: 0; }
@@ -83,11 +83,11 @@ body::after {
     inset: 0;
     z-index: 9000;
     pointer-events: none;
-    opacity: 0.06;
+    opacity: 0.05;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---------- 3. Nền hạt + vệt sáng ---------- */
+/* ---------- 3. Nền hạt + ánh sáng nhẹ ---------- */
 #particles-js {
     position: fixed;
     inset: 0;
@@ -95,35 +95,40 @@ body::after {
     width: 100%;
     height: 100vh;
     background:
-        radial-gradient(900px 600px at 85% -10%, rgba(201, 169, 110, 0.10), transparent 60%),
-        radial-gradient(700px 500px at -10% 60%, rgba(201, 169, 110, 0.06), transparent 60%),
+        radial-gradient(920px 620px at 84% -8%, rgba(201, 169, 110, 0.10), transparent 60%),
+        radial-gradient(740px 520px at -8% 58%, rgba(201, 169, 110, 0.06), transparent 60%),
         var(--bg);
 }
 #particles-js canvas { width: 100% !important; height: 100% !important; }
 
 .site-content { position: relative; z-index: 1; }
 
-/* ---------- 4. Preloader (màn mở) ---------- */
+/* ---------- 4. Preloader & Hiệu ứng hiện từng chữ cái ---------- */
 #preloader {
     position: fixed;
     inset: 0;
     z-index: 10000;
     display: grid;
     place-items: center;
+    padding: 24px;
 }
 .pre-panel {
     position: absolute;
     left: 0; right: 0;
     height: 50.5%;
     background: var(--bg);
-    transition: transform 1.1s var(--ease-in-out);
+    transition: transform 1.15s var(--ease-in-out);
 }
 .pre-top { top: 0; border-bottom: 1px solid var(--line); }
 .pre-bottom { bottom: 0; }
 .pre-logo {
     position: relative;
+    z-index: 2;
     text-align: center;
-    transition: opacity 0.5s var(--ease), transform 0.8s var(--ease);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.55s var(--ease), transform 0.85s var(--ease), filter 0.55s var(--ease);
 }
 .pre-name {
     display: flex;
@@ -135,7 +140,7 @@ body::after {
     font-size: clamp(1.85rem, 5.4vw, 3.65rem);
     font-weight: 600;
     line-height: 1.45;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     color: var(--gold-soft);
 }
 .pre-name .word { display: inline-flex; white-space: nowrap; }
@@ -155,10 +160,22 @@ body::after {
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
     transform: scaleX(0);
     transform-origin: center;
-    animation: lineGrowScale 1.2s var(--ease) 1.25s forwards;
+    animation: lineGrowScale 1.2s var(--ease) 1.2s forwards;
+}
+.pre-tagline {
+    margin-top: 14px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    opacity: 0;
+    transform: translateY(8px);
+    animation: preTagFade 0.85s var(--ease) 1.35s forwards;
 }
 #preloader.done { pointer-events: none; }
-#preloader.done .pre-logo { opacity: 0; transform: scale(1.06); }
+#preloader.done .pre-logo { opacity: 0; transform: translateY(-6px) scale(1.04); filter: blur(4px); }
 #preloader.done .pre-top { transform: translateY(-101%); }
 #preloader.done .pre-bottom { transform: translateY(101%); }
 #preloader.gone { display: none; }
@@ -169,6 +186,7 @@ body::after {
     100% { opacity: 1; transform: none; filter: blur(0); color: var(--gold-soft); }
 }
 @keyframes lineGrowScale { to { transform: scaleX(1); } }
+@keyframes preTagFade { to { opacity: 0.9; transform: translateY(0); } }
 
 /* Hiệu ứng hiện từng chữ cái cho .site-title & .intro-title ngay khi màn mở */
 .letter-reveal-host {
@@ -238,50 +256,50 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 100;
-    background: rgba(11, 13, 18, 0.62);
+    background: rgba(11, 13, 18, 0.68);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
     border-bottom: 1px solid var(--line);
     transition: transform 0.6s var(--ease), background 0.4s, box-shadow 0.4s;
 }
 .main-header.hide { transform: translateY(-101%); }
-.main-header.is-scrolled { background: rgba(11, 13, 18, 0.86); box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.8); }
+.main-header.is-scrolled { background: rgba(11, 13, 18, 0.9); box-shadow: 0 16px 34px -20px rgba(0, 0, 0, 0.85); }
 
 .header-flex {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
-    max-width: 1280px;
+    gap: 20px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 14px 28px;
-    min-height: 76px;
+    min-height: 78px;
 }
-.logo-area { display: flex; flex-direction: column; }
+.logo-area { display: flex; flex-direction: column; flex-shrink: 0; }
 .site-title {
     font-family: var(--font-signature);
-    font-size: 1.58rem;
+    font-size: 1.54rem;
     font-weight: 600;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.025em;
     color: var(--gold-soft);
     line-height: 1.22;
 }
 .site-slogan {
     font-size: 0.7rem;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--text-dim);
-    margin-top: 4px;
+    margin-top: 3px;
 }
 
-.main-nav { display: flex; gap: 4px; }
+.main-nav { display: flex; align-items: center; gap: 6px; }
 .nav-link {
     position: relative;
-    padding: 8px 12px;
+    padding: 8px 13px;
     font-size: 0.76rem;
     font-weight: 500;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
     color: var(--text-dim);
     white-space: nowrap;
@@ -290,7 +308,7 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
 .nav-link::after {
     content: "";
     position: absolute;
-    left: 12px; right: 12px; bottom: 2px;
+    left: 13px; right: 13px; bottom: 2px;
     height: 1px;
     background: var(--gold);
     transform: scaleX(0);
@@ -300,35 +318,36 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
 .nav-link:hover, .nav-link.active { color: var(--gold-soft); }
 .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); transform-origin: left; }
 
-.header-social { display: flex; gap: 6px; }
+.header-social { display: flex; gap: 8px; flex-shrink: 0; }
 .header-social a, .intro-social a, .footer-social a {
     display: inline-grid;
     place-items: center;
-    width: 38px; height: 38px;
+    width: 40px; height: 40px;
     border-radius: 50%;
     border: 1px solid var(--line);
     color: var(--gold);
-    font-size: 1rem;
+    font-size: 0.98rem;
     transition: background 0.4s var(--ease), color 0.4s, border-color 0.4s, transform 0.35s var(--ease);
 }
 .header-social a:hover, .intro-social a:hover, .footer-social a:hover {
     background: var(--gold);
     color: var(--ink-on-gold);
     border-color: var(--gold);
+    transform: translateY(-2px);
 }
 
 .nav-toggle { display: none; }
 
 /* Dropdown ngôn ngữ */
-.header-lang-switch { display: flex; align-items: center; }
+.header-lang-switch { display: flex; align-items: center; flex-shrink: 0; }
 .lang-dropdown {
-    background-color: transparent;
+    background-color: rgba(255, 255, 255, 0.02);
     color: var(--gold-soft);
     border: 1px solid var(--line);
-    padding: 8px 32px 8px 14px;
+    padding: 8px 34px 8px 14px;
     border-radius: 999px;
     font-size: 0.78rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -337,53 +356,93 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
     background-position: right 10px center;
     background-size: 1em;
     cursor: pointer;
-    transition: border-color 0.3s;
+    transition: border-color 0.3s, background-color 0.3s;
 }
-.lang-dropdown:hover, .lang-dropdown:focus { outline: none; border-color: var(--gold); }
+.lang-dropdown:hover, .lang-dropdown:focus { outline: none; border-color: var(--gold); background-color: rgba(201, 169, 110, 0.08); }
 .lang-dropdown option { background: var(--surface); color: var(--text); }
 
-/* ---------- 7. Section ---------- */
+/* ---------- 7. Section & Đường ngăn thanh lịch ---------- */
 .section {
     position: relative;
-    max-width: 1100px;
+    max-width: var(--container-max);
     margin: 0 auto;
-    padding: 110px 24px 40px;
+    padding: 96px 28px 64px;
 }
-.scene-section { counter-increment: sec; scroll-margin-top: 70px; }
-#about { padding-top: 150px; }
+.scene-section { counter-increment: sec; scroll-margin-top: 84px; }
+#about { padding-top: 146px; padding-bottom: 68px; }
+
+.section-ornament {
+    position: relative;
+    max-width: 420px;
+    height: 12px;
+    margin: 8px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.section-ornament::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+.section-ornament span {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 6px var(--bg);
+}
+
+.section-intro-wrap {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 48px auto;
+}
+.section-intro-wrap .section-title {
+    margin-bottom: 16px;
+}
+.section-lead {
+    margin: 0 auto;
+    color: var(--text-dim);
+    font-size: 0.98rem;
+    line-height: 1.75;
+    max-width: 60ch;
+}
 
 .section-title {
     position: relative;
     text-align: center;
     font-family: var(--font-serif);
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-size: clamp(2.25rem, 4.8vw, 3.25rem);
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     color: var(--text);
-    margin-bottom: 60px;
-    padding-bottom: 26px;
+    margin-bottom: 52px;
+    padding-bottom: 22px;
+    text-wrap: balance;
 }
-/* Số thứ tự 01 / 02 / 03 tự đếm, không cần sửa HTML */
 .section-title::before {
     content: "0" counter(sec);
     display: block;
     font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 500;
-    letter-spacing: 0.4em;
+    letter-spacing: 0.36em;
     color: var(--gold);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 .section-title::after {
     content: "";
     position: absolute;
     left: 50%; bottom: 0;
-    width: 160px; height: 1px;
+    width: 140px; height: 1px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
     transform: translateX(-50%);
 }
 
-/* ---------- 8. About ---------- */
+/* ---------- 8. About / Hero ---------- */
 .spot { --mx: 50%; --my: 50%; }
 
 .modern-intro {
@@ -391,18 +450,17 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 680px;
+    max-width: 780px;
     margin: 0 auto;
-    padding: 56px 40px 44px;
+    padding: 58px 52px 48px;
     text-align: center;
-    border-radius: 6px;
+    border-radius: 8px;
     background:
-        radial-gradient(420px circle at var(--mx) var(--my), rgba(201, 169, 110, 0.09), transparent 60%),
+        radial-gradient(460px circle at var(--mx) var(--my), rgba(201, 169, 110, 0.09), transparent 60%),
         var(--surface);
     border: 1px solid var(--line);
-    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 32px 84px -32px rgba(0, 0, 0, 0.85);
 }
-/* Góc trang trí */
 .modern-intro::before, .modern-intro::after {
     content: "";
     position: absolute;
@@ -415,8 +473,8 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
 
 .intro-avatar {
     position: relative;
-    width: 144px; height: 144px;
-    margin-bottom: 28px;
+    width: 146px; height: 146px;
+    margin-bottom: 26px;
     padding: 5px;
     border-radius: 50%;
     background: conic-gradient(from 0deg, var(--gold-deep), var(--gold-soft), var(--gold-deep), var(--gold), var(--gold-deep));
@@ -435,9 +493,9 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
 
 .intro-title {
     font-family: var(--font-signature);
-    font-size: clamp(2.15rem, 5.2vw, 3.2rem);
+    font-size: clamp(2.15rem, 5vw, 3.25rem);
     font-weight: 600;
-    letter-spacing: 0.035em;
+    letter-spacing: 0.03em;
     line-height: 1.28;
     color: var(--text);
     perspective: 600px;
@@ -449,98 +507,340 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
     transform: translateY(-5px);
     color: var(--gold-soft);
 }
+
 .intro-role {
-    margin: 10px 0 0;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.3em;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-soft);
 }
-.intro-role::after {
+.intro-meta {
+    margin-top: 8px;
+    font-size: 0.86rem;
+    color: var(--text-dim);
+}
+.intro-divider {
+    position: relative;
+    width: 110px;
+    height: 10px;
+    margin: 24px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.intro-divider::before {
     content: "";
-    display: block;
-    width: 64px; height: 1px;
-    margin: 22px auto;
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
-.intro-desc {
-    font-size: 1.02rem;
-    color: var(--text-dim);
-    line-height: 1.9;
-    max-width: 520px;
+.intro-divider span {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
 }
-.intro-social { margin-top: 28px; display: flex; gap: 12px; justify-content: center; }
 
-/* ---------- 9. Skills ---------- */
+.intro-desc {
+    font-size: 0.99rem;
+    color: var(--text-dim);
+    line-height: 1.88;
+    max-width: 60ch;
+}
+.intro-desc strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* Hai trụ cột chuyên môn: Web Full-Stack & Game Development */
+.intro-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: 620px;
+    margin-top: 28px;
+}
+.pillar-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    text-align: left;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--line);
+    transition: border-color 0.35s var(--ease), background-color 0.35s ease, transform 0.35s var(--ease);
+}
+.pillar-item:hover {
+    border-color: var(--line-strong);
+    background: rgba(201, 169, 110, 0.06);
+    transform: translateY(-2px);
+}
+.pillar-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: rgba(201, 169, 110, 0.08);
+    color: var(--gold-soft);
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+}
+.pillar-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.pillar-title {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+}
+.pillar-stack {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.4;
+}
+
+/* Hành động chính trong Hero */
+.intro-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+.cta-primary, .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 11px 24px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background-color 0.35s var(--ease), color 0.35s ease, border-color 0.35s ease, transform 0.35s var(--ease);
+}
+.cta-primary {
+    background: var(--gold);
+    color: var(--ink-on-gold);
+    border: 1px solid var(--gold);
+}
+.cta-primary:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold-soft);
+    transform: translateY(-2px);
+}
+.cta-secondary {
+    background: transparent;
+    color: var(--gold-soft);
+    border: 1px solid var(--line-strong);
+}
+.cta-secondary:hover {
+    background: rgba(201, 169, 110, 0.12);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.intro-social {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    width: 100%;
+    max-width: 260px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* ---------- 9. Skills (Lưới 2x2 cân đối tuyệt đối) ---------- */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 22px;
-    max-width: 1040px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1080px;
     margin: 0 auto;
 }
 .skill-group {
     position: relative;
-    padding: 34px 24px 28px;
-    text-align: center;
-    border-radius: 6px;
+    padding: 32px 28px 30px;
+    text-align: left;
+    border-radius: 8px;
     background:
-        radial-gradient(320px circle at var(--mx) var(--my), rgba(201, 169, 110, 0.13), transparent 60%),
+        radial-gradient(340px circle at var(--mx) var(--my), rgba(201, 169, 110, 0.12), transparent 60%),
         var(--surface);
     border: 1px solid var(--line);
-    transition: border-color 0.5s var(--ease), transform 0.6s var(--ease);
+    transition: border-color 0.5s var(--ease), transform 0.5s var(--ease);
 }
-.skill-group:hover { border-color: var(--line-strong); transform: translateY(-6px); }
-/* độ ưu tiên cao hơn lớp reveal để hiệu ứng nâng khi hover vẫn chạy */
-.skill-group.reveal-stagger.is-visible:hover { transform: translateY(-6px); }
+.skill-group:hover { border-color: var(--line-strong); transform: translateY(-5px); }
+.skill-group.reveal-stagger.is-visible:hover { transform: translateY(-5px); }
+
+.skill-group-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+}
+.skill-group-icon {
+    color: var(--gold);
+    font-size: 1rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(201, 169, 110, 0.07);
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+}
 .skill-group h3 {
     font-family: var(--font-serif);
-    font-size: 1.35rem;
-    letter-spacing: 0.05em;
+    font-size: 1.48rem;
+    letter-spacing: 0.02em;
     color: var(--gold-soft);
-    margin-bottom: 22px;
+    margin: 0;
 }
-.skills-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.skills-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start; }
 .skill-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 7px 14px;
-    font-size: 0.82rem;
+    padding: 8px 15px;
+    font-size: 0.84rem;
     font-weight: 500;
-    letter-spacing: 0.04em;
     color: var(--text);
     border-radius: 999px;
     border: 1px solid var(--line);
     background: rgba(255, 255, 255, 0.02);
-    transition: background 0.4s var(--ease), color 0.4s, border-color 0.4s, transform 0.4s var(--ease);
+    transition: background 0.35s var(--ease), color 0.35s, border-color 0.35s, transform 0.35s var(--ease);
 }
-/* Icon đồng màu vàng cho sang và đồng bộ (GitHub/Unity màu đen sẽ không bị chìm trên nền tối) */
-.skill-badge i, .project-tech i { color: var(--gold) !important; font-size: 1.2em; transition: color 0.4s; }
+.skill-badge i, .project-tech i { color: var(--gold) !important; font-size: 1.15em; transition: color 0.35s; }
 .skill-badge:hover { background: var(--gold); color: var(--ink-on-gold); border-color: var(--gold); transform: translateY(-2px); }
 .skill-badge:hover i { color: var(--ink-on-gold) !important; }
 
-/* ---------- 10. Footer ---------- */
+/* ---------- 10. Footer sang trọng & Nút lên đầu trang ---------- */
 .footer {
     position: relative;
-    margin-top: 100px;
-    padding: 50px 20px 40px;
+    margin-top: 84px;
+    padding: 56px 24px 44px;
     text-align: center;
     color: var(--text-dim);
-    font-size: 0.82rem;
-    letter-spacing: 0.08em;
+    font-size: 0.86rem;
     border-top: 1px solid var(--line);
-    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.45));
+    background: linear-gradient(to bottom, rgba(16, 19, 26, 0.45), rgba(6, 7, 10, 0.92));
 }
-.footer-content { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.footer-social { display: flex; gap: 10px; }
+.footer-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.footer-name {
+    font-family: var(--font-signature);
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: var(--gold-soft);
+    letter-spacing: 0.03em;
+}
+.footer-tagline {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 22px;
+}
+.footer-nav a {
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 4px 2px;
+    transition: color 0.3s ease;
+}
+.footer-nav a:hover {
+    color: var(--gold-soft);
+}
+.footer-social { display: flex; gap: 12px; }
+.footer-bottom {
+    width: 100%;
+    max-width: 540px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+.footer-copy {
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    color: var(--text-dim);
+}
+
+.back-to-top {
+    position: fixed;
+    right: 26px;
+    bottom: 26px;
+    z-index: 900;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: rgba(14, 17, 24, 0.88);
+    color: var(--gold-soft);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.4s var(--ease), background-color 0.3s ease, color 0.3s ease;
+}
+.back-to-top.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+.back-to-top:hover {
+    background: var(--gold);
+    color: var(--ink-on-gold);
+    transform: translateY(-3px);
+}
 
 /* ---------- 11. Magnetic ---------- */
 .magnetic { transition: transform 0.35s var(--ease), background 0.4s var(--ease), color 0.4s, border-color 0.4s; }
 
 /* ---------- 12. Responsive ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1120px) {
     .header-social { display: none; }
 }
 @media (max-width: 900px) {
@@ -573,16 +873,20 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
     .nav-link { text-align: center; padding: 13px 0; }
     .nav-link::after { left: 38%; right: 38%; bottom: 8px; }
 
-    .section { padding: 84px 20px 30px; }
-    #about { padding-top: 130px; }
-    .modern-intro { padding: 44px 24px 36px; }
+    .section { padding: 72px 20px 44px; }
+    #about { padding-top: 126px; }
+    .modern-intro { padding: 44px 26px 38px; }
+    .skills-grid { grid-template-columns: 1fr; }
 }
 @keyframes menuIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
 
-@media (max-width: 600px) {
-    .site-title { font-size: 1.35rem; }
-    .site-slogan { font-size: 0.58rem; letter-spacing: 0.18em; }
-    .intro-avatar { width: 116px; height: 116px; }
+@media (max-width: 640px) {
+    .site-title { font-size: 1.32rem; }
+    .site-slogan { font-size: 0.7rem; letter-spacing: 0.1em; }
+    .intro-avatar { width: 118px; height: 118px; }
+    .intro-pillars { grid-template-columns: 1fr; }
+    .modern-intro { padding: 36px 20px 32px; }
+    .back-to-top { right: 16px; bottom: 16px; }
 }
 
 /* ---------- 13. Giảm chuyển động (trợ năng) ---------- */

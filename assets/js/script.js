@@ -11,24 +11,31 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================================================== */
     const uiCopy = {
         default: {
-            siteSlogan: 'Programmer & Game Developer',
+            siteSlogan: 'Full-Stack Web & Game Developer',
             navabout: 'About Me',
             navskill: 'Skills',
             navproject: 'Projects',
             aboutMeTitle: 'About Me',
-            introRole: 'Sinh viên & Lập trình viên về Game',
-            introDesc: `Tôi là sinh viên tại Học viện Nông nghiệp Việt Nam, chuyên ngành Công nghệ Phần mềm.<br>
-                        Đam mê lập trình, đặc biệt là phát triển game và trải nghiệm người dùng.<br>
-                        Luôn tìm kiếm cơ hội thực tập, dự án để học hỏi và đóng góp cho cộng đồng công nghệ.`,
+            introRole: 'Lập trình viên Web Full-Stack & Game Unity',
+            introMeta: 'Công nghệ Phần mềm · Học viện Nông nghiệp Việt Nam · Hà Nội',
+            introDesc: `Tôi là sinh viên chuyên ngành Công nghệ Phần mềm tại Học viện Nông nghiệp Việt Nam, phát triển song song hai mảng: <strong>Web Full-Stack</strong> (React, .NET RESTful API, SQL Server) và <strong>Game 2D</strong> trên Unity &amp; C#.<br>
+                        Tôi chú trọng kiến trúc mã nguồn rõ ràng, trải nghiệm người dùng mượt mà và luôn sẵn sàng đón nhận cơ hội thực tập, dự án thực tế để nâng cao chuyên môn.`,
+            pillarWebTitle: 'Web Full-Stack',
+            pillarWebStack: 'React 19 · .NET 9 API · SQL Server',
+            pillarGameTitle: 'Game Development',
+            pillarGameStack: 'Unity URP 2D · C# · ShaderLab',
+            ctaProjects: 'Khám phá Dự án',
+            ctaContact: 'Liên hệ hợp tác',
             skillsTitle: 'Skills',
-            programmingLanguages: 'Ngôn ngữ lập trình',
-            frontEnd: 'Front-End',
-            backEndDb: 'Back-End & Database',
-            toolsSoftSkills: 'Công cụ & Skills mềm',
+            skillsSubtitle: 'Bộ công nghệ nền tảng phục vụ xây dựng hệ thống Web Full-Stack hoàn chỉnh, trò chơi 2D trên Unity và ứng dụng đa nền tảng.',
+            frontEnd: 'Front-End & Web UI',
+            backEndDb: 'Back-End, API & Database',
+            gameMobileTitle: 'Game & Mobile Development',
+            toolsSoftSkills: 'Công cụ & Kỹ năng mềm',
             teamwork: 'Teamwork',
             communication: 'Communication',
             projectsTitle: 'Featured Projects',
-            projectsSubtitle: 'Các sản phẩm thực tế kết hợp hai mảng trọng tâm: Phát triển Game Unity & Hệ thống Web Fullstack / Ứng dụng phần mềm — kèm hiệu ứng chuyển cảnh mượt mà.',
+            projectsSubtitle: 'Các sản phẩm thực tế kết hợp hai mảng trọng tâm: Hệ thống Web Full-Stack / Ứng dụng phần mềm và Phát triển Game Unity — kèm hiệu ứng chuyển cảnh mượt mà.',
             transitionLabel: 'Hiệu ứng:',
             modeAuto: 'Đa hiệu ứng',
             modeWipe: 'Màn quét',
@@ -38,26 +45,27 @@ document.addEventListener('DOMContentLoaded', () => {
             modeShutter: 'Màn trập',
             filterAll: 'Tất cả',
             filterGame: 'Game Unity',
-            filterWeb: 'Web Fullstack',
+            filterWeb: 'Web Full-Stack',
             filterApp: 'Desktop & Mobile',
             trackGameTitle: 'Game Development — Unity & C#',
             trackGameDesc: 'Các tựa game 2D hành động, đi cảnh và giải đố được xây dựng kiến trúc gameplay, shader và chuyển màn trên Unity.',
             trackGameCount: '3 dự án Game',
-            trackWebAppTitle: 'Web Fullstack & Ứng Dụng Phần Mềm',
+            trackWebAppTitle: 'Web Full-Stack & Ứng Dụng Phần Mềm',
             trackWebAppDesc: 'Hệ thống Web React + .NET RESTful API cùng các phần mềm quản lý trên Windows (.NET) và thiết bị di động Android.',
             trackWebAppCount: '1 Web · 3 App',
-            btnDetails: 'Xem chi tiết',
+            btnDetails: 'Chi tiết',
             btnSpotlight: 'Chiếu trên sân khấu',
-            btnSource: 'Mã nguồn GitHub',
+            btnSource: 'GitHub',
+            btnSourceStage: 'Mã nguồn GitHub',
             btnLiveDemo: 'Xem bản Demo',
             btnBackend: 'Backend API',
             modalHighlightsTitle: 'Điểm nổi bật kỹ thuật',
             modalTechTitle: 'Công nghệ sử dụng',
-            myCvVn: 'My CV Vietnamese',
-            myCvEng: 'My CV English',
+            myCvVn: 'CV (VN)',
+            myCvEng: 'CV (EN)',
             footerText: '&copy; 2026 Nguyễn Đức Long. All rights reserved.',
             categories: {
-                web: 'Web Fullstack',
+                web: 'Web Full-Stack',
                 game: 'Game Unity',
                 desktop: 'Desktop .NET',
                 mobile: 'Mobile Android'
@@ -77,24 +85,31 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         },
         vn: {
-            siteSlogan: 'Lập trình viên & Nhà phát triển Game',
+            siteSlogan: 'Lập trình viên Web Full-Stack & Game',
             navabout: 'Về Tôi',
             navskill: 'Kỹ Năng',
             navproject: 'Dự Án',
             aboutMeTitle: 'Về Tôi',
-            introRole: 'Sinh viên & Lập trình viên về Game',
-            introDesc: `Tôi là sinh viên tại Học viện Nông nghiệp Việt Nam, chuyên ngành Công nghệ Phần mềm.<br>
-                        Đam mê lập trình, đặc biệt là phát triển game và trải nghiệm người dùng.<br>
-                        Luôn tìm kiếm cơ hội thực tập, dự án để học hỏi và đóng góp cho cộng đồng công nghệ.`,
+            introRole: 'Lập trình viên Web Full-Stack & Game Unity',
+            introMeta: 'Công nghệ Phần mềm · Học viện Nông nghiệp Việt Nam · Hà Nội',
+            introDesc: `Tôi là sinh viên chuyên ngành Công nghệ Phần mềm tại Học viện Nông nghiệp Việt Nam, phát triển song song hai mảng: <strong>Web Full-Stack</strong> (React, .NET RESTful API, SQL Server) và <strong>Game 2D</strong> trên Unity &amp; C#.<br>
+                        Tôi chú trọng kiến trúc mã nguồn rõ ràng, trải nghiệm người dùng mượt mà và luôn sẵn sàng đón nhận cơ hội thực tập, dự án thực tế để nâng cao chuyên môn.`,
+            pillarWebTitle: 'Web Full-Stack',
+            pillarWebStack: 'React 19 · .NET 9 API · SQL Server',
+            pillarGameTitle: 'Phát triển Game',
+            pillarGameStack: 'Unity URP 2D · C# · ShaderLab',
+            ctaProjects: 'Khám phá Dự án',
+            ctaContact: 'Liên hệ hợp tác',
             skillsTitle: 'Kỹ Năng',
-            programmingLanguages: 'Ngôn ngữ lập trình',
-            frontEnd: 'Front-End',
-            backEndDb: 'Back-End & Cơ sở dữ liệu',
+            skillsSubtitle: 'Bộ công nghệ nền tảng phục vụ xây dựng hệ thống Web Full-Stack hoàn chỉnh, trò chơi 2D trên Unity và ứng dụng đa nền tảng.',
+            frontEnd: 'Front-End & Giao diện Web',
+            backEndDb: 'Back-End, API & Cơ sở dữ liệu',
+            gameMobileTitle: 'Phát triển Game & Di động',
             toolsSoftSkills: 'Công cụ & Kỹ năng mềm',
             teamwork: 'Làm việc nhóm',
             communication: 'Giao tiếp',
             projectsTitle: 'Dự Án Nổi Bật',
-            projectsSubtitle: 'Tổng hợp 7 dự án thực tế chia rõ theo hai hướng phát triển chính: Game Unity 2D và Hệ thống Web Fullstack / Ứng dụng phần mềm.',
+            projectsSubtitle: 'Tổng hợp 7 dự án thực tế chia rõ theo hai hướng phát triển chính: Hệ thống Web Full-Stack / Phần mềm và Game Unity 2D.',
             transitionLabel: 'Chuyển cảnh:',
             modeAuto: 'Đa hiệu ứng',
             modeWipe: 'Màn quét',
@@ -104,26 +119,27 @@ document.addEventListener('DOMContentLoaded', () => {
             modeShutter: 'Màn trập',
             filterAll: 'Tất cả',
             filterGame: 'Game Unity',
-            filterWeb: 'Web Fullstack',
+            filterWeb: 'Web Full-Stack',
             filterApp: 'Desktop & Mobile',
             trackGameTitle: 'Phát Triển Game — Unity & C#',
             trackGameDesc: 'Các dự án game hành động phiêu lưu, đi cảnh và xếp khối giải đố tập trung vào trải nghiệm điều khiển và hiệu ứng trên Unity.',
             trackGameCount: '3 dự án Game',
-            trackWebAppTitle: 'Web Fullstack & Hệ Thống Ứng Dụng',
-            trackWebAppDesc: 'Hệ thống quản lý y tế Web Fullstack (React 19 + .NET 9) cùng các ứng dụng nghiệp vụ trên .NET WinForms và Android.',
+            trackWebAppTitle: 'Web Full-Stack & Hệ Thống Ứng Dụng',
+            trackWebAppDesc: 'Hệ thống quản lý y tế Web Full-Stack (React 19 + .NET 9) cùng các ứng dụng nghiệp vụ trên .NET WinForms và Android.',
             trackWebAppCount: '1 Web · 3 App',
-            btnDetails: 'Xem chi tiết',
+            btnDetails: 'Chi tiết',
             btnSpotlight: 'Chiếu trên sân khấu',
-            btnSource: 'Xem mã nguồn',
+            btnSource: 'GitHub',
+            btnSourceStage: 'Xem mã nguồn',
             btnLiveDemo: 'Trải nghiệm trực tiếp',
             btnBackend: 'API Backend',
             modalHighlightsTitle: 'Điểm nổi bật kỹ thuật',
             modalTechTitle: 'Công nghệ sử dụng',
-            myCvVn: 'CV Tiếng Việt',
-            myCvEng: 'CV Tiếng Anh',
+            myCvVn: 'CV Việt',
+            myCvEng: 'CV Anh',
             footerText: '&copy; 2026 Nguyễn Đức Long. Đã đăng ký bản quyền.',
             categories: {
-                web: 'Web Fullstack',
+                web: 'Web Full-Stack',
                 game: 'Game Unity',
                 desktop: 'Phần mềm .NET',
                 mobile: 'Ứng dụng Android'
@@ -143,24 +159,31 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         },
         en: {
-            siteSlogan: 'Programmer & Game Developer',
+            siteSlogan: 'Full-Stack Web & Game Developer',
             navabout: 'About Me',
             navskill: 'Skills',
             navproject: 'Projects',
             aboutMeTitle: 'About Me',
-            introRole: 'Student & Game Programmer',
-            introDesc: `I'm a student at Vietnam National University of Agriculture, majoring in Software Technology.<br>
-                        I'm passionate about programming, especially game development and user experience.<br>
-                        I'm always looking for internship opportunities and projects to learn and contribute to the tech community.`,
+            introRole: 'Full-Stack Web & Unity Game Developer',
+            introMeta: 'Software Engineering · Vietnam National University of Agriculture · Hanoi',
+            introDesc: `I'm a Software Engineering student at Vietnam National University of Agriculture building across two core crafts: <strong>Full-Stack Web Systems</strong> (React, .NET RESTful API, SQL Server) and <strong>2D Indie Games</strong> in Unity &amp; C#.<br>
+                        I care deeply about clean architecture, fluid user interaction, and hands-on engineering opportunities where I can grow and deliver real value.`,
+            pillarWebTitle: 'Full-Stack Web',
+            pillarWebStack: 'React 19 · .NET 9 API · SQL Server',
+            pillarGameTitle: 'Game Development',
+            pillarGameStack: 'Unity URP 2D · C# · ShaderLab',
+            ctaProjects: 'Explore Projects',
+            ctaContact: 'Get in Touch',
             skillsTitle: 'Skills',
-            programmingLanguages: 'Programming Languages',
-            frontEnd: 'Front-End',
-            backEndDb: 'Back-End & Database',
+            skillsSubtitle: 'Core technologies spanning full-stack web architecture, Unity 2D gameplay engineering, and cross-platform software.',
+            frontEnd: 'Front-End & Web UI',
+            backEndDb: 'Back-End, API & Database',
+            gameMobileTitle: 'Game & Mobile Development',
             toolsSoftSkills: 'Tools & Soft Skills',
             teamwork: 'Teamwork',
             communication: 'Communication',
             projectsTitle: 'Featured Projects',
-            projectsSubtitle: 'Curated across two core engineering pillars: Unity 2D Game Development and Fullstack Web & Desktop/Mobile Software — paired with fluid scene transitions.',
+            projectsSubtitle: 'Curated across two core engineering pillars: Full-Stack Web & Application Software and Unity 2D Game Development — paired with fluid scene transitions.',
             transitionLabel: 'Transition:',
             modeAuto: 'Auto Mix',
             modeWipe: 'Curtain Wipe',
@@ -170,26 +193,27 @@ document.addEventListener('DOMContentLoaded', () => {
             modeShutter: 'Shutter',
             filterAll: 'All',
             filterGame: 'Unity Games',
-            filterWeb: 'Fullstack Web',
+            filterWeb: 'Full-Stack Web',
             filterApp: 'Desktop & Mobile',
             trackGameTitle: 'Game Development — Unity & C#',
             trackGameDesc: 'Action-adventure, platformer, and puzzle titles crafted with modular gameplay systems, shaders, and level flows in Unity.',
             trackGameCount: '3 Game Titles',
-            trackWebAppTitle: 'Fullstack Web & Application Software',
+            trackWebAppTitle: 'Full-Stack Web & Application Software',
             trackWebAppDesc: 'Enterprise React 19 + .NET 9 healthcare web platform alongside Windows Forms (.NET) and native Android applications.',
             trackWebAppCount: '1 Web · 3 Apps',
             btnDetails: 'Details',
             btnSpotlight: 'Focus on Stage',
-            btnSource: 'GitHub Repo',
+            btnSource: 'GitHub',
+            btnSourceStage: 'GitHub Repo',
             btnLiveDemo: 'Live Demo',
             btnBackend: 'Backend API',
             modalHighlightsTitle: 'Key Technical Highlights',
             modalTechTitle: 'Tech Stack',
-            myCvVn: 'My CV Vietnamese',
-            myCvEng: 'My CV English',
+            myCvVn: 'CV (VN)',
+            myCvEng: 'CV (EN)',
             footerText: '&copy; 2026 Nguyễn Đức Long. All rights reserved.',
             categories: {
-                web: 'Fullstack Web',
+                web: 'Full-Stack Web',
                 game: 'Unity Game',
                 desktop: '.NET Desktop',
                 mobile: 'Android Mobile'
@@ -866,18 +890,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const fragment = document.createDocumentFragment();
 
-        // Track 1: Game Development (Unity & C#) — 3 balanced columns
-        fragment.appendChild(buildTrackSection({
-            trackId: 'game',
-            iconClass: 'fas fa-gamepad',
-            title: copy.trackGameTitle,
-            desc: copy.trackGameDesc,
-            countText: copy.trackGameCount,
-            items: gameItems,
-            copy
-        }));
-
-        // Track 2: Web Fullstack & Application Software — Flagship Web wide card + 3 App columns
+        // Track 1: Web Full-Stack & Application Software — Flagship Web wide card + 3 App columns
         fragment.appendChild(buildTrackSection({
             trackId: 'webapp',
             iconClass: 'fas fa-layer-group',
@@ -885,6 +898,17 @@ document.addEventListener('DOMContentLoaded', () => {
             desc: copy.trackWebAppDesc,
             countText: copy.trackWebAppCount,
             items: webAppItems,
+            copy
+        }));
+
+        // Track 2: Game Development (Unity & C#) — 3 balanced columns
+        fragment.appendChild(buildTrackSection({
+            trackId: 'game',
+            iconClass: 'fas fa-gamepad',
+            title: copy.trackGameTitle,
+            desc: copy.trackGameDesc,
+            countText: copy.trackGameCount,
+            items: gameItems,
             copy
         }));
 
@@ -952,10 +976,11 @@ document.addEventListener('DOMContentLoaded', () => {
             .join('');
 
         const primaryIcon = project.links.primary.type === 'demo' ? 'fas fa-arrow-up-right-from-square' : 'fab fa-github';
+        const primaryStageLabel = project.links.primary.labelKey === 'btnSource' ? copy.btnSourceStage : copy[project.links.primary.labelKey];
         let actionsHtml = `
             <a class="stage-btn stage-btn-primary" target="_blank" rel="noopener noreferrer" href="${project.links.primary.url}">
                 <i class="${primaryIcon}" aria-hidden="true"></i>
-                <span>${copy[project.links.primary.labelKey]}</span>
+                <span>${primaryStageLabel}</span>
             </a>
         `;
         if (project.links.extra) {
@@ -1215,10 +1240,11 @@ document.addEventListener('DOMContentLoaded', () => {
             .join('');
 
         const primaryIcon = project.links.primary.type === 'demo' ? 'fas fa-arrow-up-right-from-square' : 'fab fa-github';
+        const primaryModalLabel = project.links.primary.labelKey === 'btnSource' ? copy.btnSourceStage : copy[project.links.primary.labelKey];
         let linksHtml = `
             <a class="modal-action-link is-primary" target="_blank" rel="noopener noreferrer" href="${project.links.primary.url}">
                 <i class="${primaryIcon}" aria-hidden="true"></i>
-                <span>${copy[project.links.primary.labelKey]}</span>
+                <span>${primaryModalLabel}</span>
             </a>
         `;
         if (project.links.extra) {
@@ -1346,6 +1372,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (els.header) {
             els.header.classList.toggle('is-scrolled', scrollTop > 24);
+        }
+        const backToTop = document.getElementById('back-to-top');
+        if (backToTop) {
+            backToTop.classList.toggle('is-visible', scrollTop > 420);
         }
     }
 
@@ -1492,6 +1522,19 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    document.querySelectorAll('[data-section-jump]').forEach((jumpLink) => {
+        jumpLink.addEventListener('click', () => {
+            triggerSectionCurtain(jumpLink.getAttribute('data-section-jump'));
+        });
+    });
+
+    const backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+    }
 
     els.navToggle.addEventListener('click', () => {
         const isOpen = els.mainNav.classList.toggle('active');
