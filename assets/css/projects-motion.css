@@ -384,9 +384,9 @@
   left: 14px;
   bottom: 14px;
   z-index: 4;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-soft);
   background: rgba(8, 10, 14, 0.78);
@@ -791,12 +791,12 @@
   transform: scaleX(0);
 }
 
-/* Dải ảnh thu nhỏ (filmstrip) */
+/* Dải ảnh thu nhỏ (filmstrip — 7 dự án cân đối) */
 .stage-filmstrip {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(8, minmax(110px, 1fr));
+  grid-template-columns: repeat(7, minmax(116px, 1fr));
   gap: 10px;
   padding: 14px 22px 18px 22px;
   background: rgba(8, 10, 14, 0.55);
@@ -835,11 +835,28 @@
 }
 
 .filmstrip-thumb {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 3px;
   overflow: hidden;
   background: #0a0c10;
+}
+
+.filmstrip-domain-tag {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 2;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(8, 10, 14, 0.82);
+  color: var(--gold-soft);
+  border: 1px solid var(--line);
 }
 
 .filmstrip-thumb img {
@@ -936,7 +953,7 @@
 
 .filter-count {
   font-variant-numeric: tabular-nums;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 600;
   padding: 2px 7px;
   border-radius: 999px;
@@ -950,16 +967,140 @@
 }
 
 /* ==========================================================================
-   LƯỚI DỰ ÁN (animation FLIP khi lọc)
+   BỐ CỤC CHIA NHÓM RÕ RÀNG: GAME DEVELOPMENT vs WEB & HỆ THỐNG PHẦN MỀM
    ========================================================================== */
-#projects .projects-showcase-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
+#projects .projects-tracks-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
   max-width: 1180px;
   width: 100%;
   margin: 0 auto 24px auto;
+}
+
+.project-track-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transition: opacity 320ms ease, transform 380ms var(--pm-ease-out-expo);
+}
+
+.project-track-section.is-track-hidden {
+  display: none;
+}
+
+.track-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.track-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.track-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  font-weight: 600;
+  color: var(--gold-soft);
+  letter-spacing: 0.02em;
+}
+
+.track-heading i {
+  font-size: 1.05rem;
+  color: var(--gold);
+}
+
+.track-desc {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.track-count-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  background: rgba(201, 169, 110, 0.08);
+  border: 1px solid var(--line);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+#projects .projects-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0;
   align-items: stretch;
+}
+
+/* Dự án Web Fullstack chủ lực (VnuaCare): trải ngang 2 cột nổi bật */
+#projects .projects-showcase-grid .project-card.is-featured-wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+#projects .projects-showcase-grid .project-card.is-featured-wide .card-media {
+  height: 100%;
+  min-height: 280px;
+  aspect-ratio: auto;
+}
+
+#projects .projects-showcase-grid .project-card.is-featured-wide .card-body {
+  padding: 28px 30px;
+  justify-content: center;
+}
+
+#projects .projects-showcase-grid .project-card.is-featured-wide h3 {
+  font-size: clamp(1.55rem, 2.3vw, 1.95rem);
+  margin-bottom: 12px;
+}
+
+#projects .projects-showcase-grid .project-card.is-featured-wide .project-desc {
+  -webkit-line-clamp: 4;
+  font-size: 0.93rem;
+  margin-bottom: 16px;
+}
+
+.card-featured-highlights {
+  list-style: none;
+  margin: 0 0 20px 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.card-featured-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.card-featured-highlights li i {
+  color: var(--gold);
+  font-size: 0.72rem;
+  margin-top: 5px;
+  flex-shrink: 0;
 }
 
 #projects .projects-showcase-grid .project-card {
@@ -1079,9 +1220,9 @@
   top: 12px;
   left: 12px;
   z-index: 2;
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-soft);
   background: rgba(8, 10, 14, 0.78);
@@ -1098,9 +1239,9 @@
   right: 12px;
   z-index: 2;
   font-variant-numeric: tabular-nums;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--ink-on-gold);
   background: var(--gold);
   padding: 4px 10px;
@@ -1431,9 +1572,9 @@
 }
 
 .modal-cat-pill {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-soft);
   background: rgba(201, 169, 110, 0.1);
@@ -1474,7 +1615,7 @@
 .modal-subheading {
   margin: 0 0 10px 0;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--gold);
   letter-spacing: 0.22em;
@@ -1583,6 +1724,19 @@
     grid-template-columns: repeat(4, minmax(120px, 1fr));
   }
 
+  #projects .projects-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #projects .projects-showcase-grid .project-card.is-featured-wide {
+    grid-template-columns: 1fr;
+  }
+
+  #projects .projects-showcase-grid .project-card.is-featured-wide .card-media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
   .modal-scene-content {
     grid-template-columns: 1fr;
   }
@@ -1617,7 +1771,7 @@
   }
 
   .stage-filmstrip {
-    grid-template-columns: repeat(8, minmax(112px, 1fr));
+    grid-template-columns: repeat(7, minmax(112px, 1fr));
     padding: 12px 14px 16px 14px;
   }
 
@@ -1637,6 +1791,10 @@
   #projects .projects-showcase-grid {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  #projects .projects-showcase-grid .project-card.is-featured-wide .card-body {
+    padding: 20px 22px 22px 22px;
   }
 
   .modal-details-pane {

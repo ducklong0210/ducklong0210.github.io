@@ -20,6 +20,7 @@
     --line: rgba(201, 169, 110, 0.22);
     --line-strong: rgba(201, 169, 110, 0.55);
 
+    --font-signature: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
     --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
     --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -128,13 +129,13 @@ body::after {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.1em 0.75em;
+    gap: 0.1em 0.65em;
     max-width: 92vw;
-    font-family: var(--font-serif);
-    font-size: clamp(1.7rem, 5.4vw, 3.5rem);
+    font-family: var(--font-signature);
+    font-size: clamp(1.85rem, 5.4vw, 3.65rem);
     font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: 0.2em;
+    line-height: 1.45;
+    letter-spacing: 0.16em;
     color: var(--gold-soft);
 }
 .pre-name .word { display: inline-flex; white-space: nowrap; }
@@ -143,17 +144,18 @@ body::after {
     opacity: 0;
     transform: translateY(0.55em) scale(0.92);
     filter: blur(8px);
-    text-shadow: 0 0 22px rgba(201, 169, 110, 0.45);
     animation: letterIn 0.9s var(--ease) both;
-    animation-delay: calc(0.25s + var(--i) * 0.085s);
+    animation-delay: calc(0.2s + var(--i) * 0.08s);
 }
 .pre-logo i {
     display: block;
     height: 1px;
-    width: 0;
+    width: min(320px, 70vw);
     margin: 18px auto 0;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    animation: lineGrow 1.4s var(--ease) 1.5s forwards;
+    transform: scaleX(0);
+    transform-origin: center;
+    animation: lineGrowScale 1.2s var(--ease) 1.25s forwards;
 }
 #preloader.done { pointer-events: none; }
 #preloader.done .pre-logo { opacity: 0; transform: scale(1.06); }
@@ -162,11 +164,45 @@ body::after {
 #preloader.gone { display: none; }
 
 @keyframes letterIn {
-    0%   { opacity: 0; transform: translateY(0.55em) scale(0.92); filter: blur(8px); }
-    60%  { filter: blur(0); }
-    100% { opacity: 1; transform: none; filter: blur(0); }
+    0%   { opacity: 0; transform: translateY(0.55em) scale(0.92); filter: blur(8px); color: #fff8e6; }
+    60%  { filter: blur(0); color: #fff6dc; }
+    100% { opacity: 1; transform: none; filter: blur(0); color: var(--gold-soft); }
 }
-@keyframes lineGrow { to { width: min(320px, 70vw); } }
+@keyframes lineGrowScale { to { transform: scaleX(1); } }
+
+/* Hiệu ứng hiện từng chữ cái cho .site-title & .intro-title ngay khi màn mở */
+.letter-reveal-host {
+    display: inline-block;
+    font-kerning: normal;
+}
+.char-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+.char-space {
+    display: inline-block;
+    width: 0.28em;
+}
+.char-glyph {
+    display: inline-block;
+    padding: 0.1em 0.012em;
+    margin: -0.1em -0.012em;
+    will-change: transform, opacity, filter;
+}
+body.letter-split-ready [data-letter-reveal="page"] .char-glyph {
+    opacity: 0;
+    transform: translate3d(0, 0.55em, 0) rotateX(-24deg);
+    filter: blur(5px);
+}
+body.letter-split-ready.curtain-opened [data-letter-reveal="page"] .char-glyph {
+    animation: pageGlyphReveal 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(0.08s + var(--char-idx, 0) * 48ms);
+}
+@keyframes pageGlyphReveal {
+    0%   { opacity: 0; transform: translate3d(0, 0.55em, 0) rotateX(-24deg); filter: blur(5px); color: var(--gold-soft); }
+    60%  { opacity: 1; color: var(--gold-soft); filter: blur(0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); filter: blur(0); color: inherit; }
+}
 
 /* ---------- 5. Con trỏ tùy biến (chỉ máy có chuột) ---------- */
 .cursor-dot, .cursor-ring { display: none; }
@@ -224,16 +260,16 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
 }
 .logo-area { display: flex; flex-direction: column; }
 .site-title {
-    font-family: var(--font-serif);
-    font-size: 1.7rem;
+    font-family: var(--font-signature);
+    font-size: 1.58rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.03em;
     color: var(--gold-soft);
-    line-height: 1.1;
+    line-height: 1.22;
 }
 .site-slogan {
-    font-size: 0.66rem;
-    letter-spacing: 0.26em;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--text-dim);
     margin-top: 4px;
@@ -398,11 +434,20 @@ body.has-cursor.cursor-on .cursor-ring { opacity: 1; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .intro-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2rem, 5vw, 2.9rem);
+    font-family: var(--font-signature);
+    font-size: clamp(2.15rem, 5.2vw, 3.2rem);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.035em;
+    line-height: 1.28;
     color: var(--text);
+    perspective: 600px;
+}
+.intro-title .char-glyph {
+    transition: transform 0.35s var(--ease), color 0.35s var(--ease);
+}
+.intro-title:hover .char-glyph:hover {
+    transform: translateY(-5px);
+    color: var(--gold-soft);
 }
 .intro-role {
     margin: 10px 0 0;

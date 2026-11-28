@@ -12,7 +12,7 @@
     <title>Nguyễn Đức Long — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="./assets/css/main.css" />
     <link rel="stylesheet" href="./assets/css/projects-motion.css" />
@@ -39,7 +39,7 @@
         <header class="main-header">
             <div class="container header-flex">
                 <div class="logo-area">
-                    <span class="site-title">Nguyễn Đức Long</span>
+                    <span class="site-title" data-letter-reveal="page">Nguyễn Đức Long</span>
                     <span class="site-slogan" data-i18n="siteSlogan">Programmer &amp; Game Developer</span>
                 </div>
                 <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
@@ -75,7 +75,7 @@
                     <div class="intro-avatar">
                         <img src="./assets/img/jpg/avt-me.jpg" alt="Nguyễn Đức Long" />
                     </div>
-                    <h1 class="intro-title">Nguyễn Đức Long</h1>
+                    <h1 class="intro-title" data-letter-reveal="page">Nguyễn Đức Long</h1>
                     <div class="intro-role" data-i18n="introRole">Sinh viên &amp; Lập trình viên về Game</div>
                     <p class="intro-desc" data-i18n-html="introDesc">
                         Tôi là sinh viên tại Học viện Nông nghiệp Việt Nam, chuyên ngành Công nghệ Phần mềm.<br />
@@ -148,7 +148,7 @@
 
                     <div class="stage-topbar">
                         <div class="stage-meta-left">
-                            <span class="stage-counter" id="stage-counter">01 / 08</span>
+                            <span class="stage-counter" id="stage-counter">01 / 07</span>
                             <span class="stage-category-pill" id="stage-category">Web Fullstack</span>
                             <span class="stage-year-pill" id="stage-year">2026</span>
                         </div>
@@ -222,30 +222,26 @@
                         <span class="filter-active-indicator" id="filter-active-indicator" aria-hidden="true"></span>
                         <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
                             <span data-i18n="filterAll">Tất cả</span>
-                            <span class="filter-count" data-count="all">8</span>
-                        </button>
-                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="web">
-                            <span data-i18n="filterWeb">Web</span>
-                            <span class="filter-count" data-count="web">2</span>
+                            <span class="filter-count" data-count="all">7</span>
                         </button>
                         <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="game">
                             <span data-i18n="filterGame">Game Unity</span>
                             <span class="filter-count" data-count="game">3</span>
                         </button>
-                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="desktop">
-                            <span data-i18n="filterDesktop">Desktop .NET</span>
-                            <span class="filter-count" data-count="desktop">2</span>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="web">
+                            <span data-i18n="filterWeb">Web Fullstack</span>
+                            <span class="filter-count" data-count="web">1</span>
                         </button>
-                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="mobile">
-                            <span data-i18n="filterMobile">Mobile</span>
-                            <span class="filter-count" data-count="mobile">1</span>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="app">
+                            <span data-i18n="filterApp">Desktop &amp; Mobile</span>
+                            <span class="filter-count" data-count="app">3</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- FLIP-Animated Projects Gallery Grid -->
-                <div class="projects-grid projects-showcase-grid" id="projects-grid">
-                    <!-- Static noscript/initial fallback rendered dynamically & hydrated seamlessly by script.js -->
+                <!-- Structured Dual-Domain Projects Showcase (Game + Web & Software) -->
+                <div class="projects-tracks-wrap" id="projects-grid">
+                    <!-- Static initial fallback hydrated dynamically by script.js -->
                     <article class="project-card" data-project-id="vnuacare" data-category="web">
                         <div class="card-media">
                             <img src="./assets/img/projects/vnuacare.jpg" alt="VnuaCare — Quản Lý Hồ Sơ Sức Khỏe VNUA" loading="lazy" />
@@ -313,7 +309,7 @@
                         <button type="button" class="modal-step-btn" id="modal-prev-btn" aria-label="Previous project">
                             <i class="fas fa-arrow-left" aria-hidden="true"></i>
                         </button>
-                        <span class="modal-counter" id="modal-counter">01 / 08</span>
+                        <span class="modal-counter" id="modal-counter">01 / 07</span>
                         <button type="button" class="modal-step-btn" id="modal-next-btn" aria-label="Next project">
                             <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </button>

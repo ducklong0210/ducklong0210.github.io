@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
             teamwork: 'Teamwork',
             communication: 'Communication',
             projectsTitle: 'Featured Projects',
-            projectsSubtitle: 'Tuyển tập các dự án Web Fullstack, Game Unity, Desktop .NET và Mobile Android từ GitHub của tôi — trải nghiệm chuyển cảnh mượt mà theo từng dự án.',
+            projectsSubtitle: 'Các sản phẩm thực tế kết hợp hai mảng trọng tâm: Phát triển Game Unity & Hệ thống Web Fullstack / Ứng dụng phần mềm — kèm hiệu ứng chuyển cảnh mượt mà.',
             transitionLabel: 'Hiệu ứng:',
             modeAuto: 'Đa hiệu ứng',
             modeWipe: 'Màn quét',
@@ -37,10 +37,15 @@ document.addEventListener('DOMContentLoaded', () => {
             modeZoom: 'Thu phóng',
             modeShutter: 'Màn trập',
             filterAll: 'Tất cả',
-            filterWeb: 'Web',
             filterGame: 'Game Unity',
-            filterDesktop: 'Desktop .NET',
-            filterMobile: 'Mobile',
+            filterWeb: 'Web Fullstack',
+            filterApp: 'Desktop & Mobile',
+            trackGameTitle: 'Game Development — Unity & C#',
+            trackGameDesc: 'Các tựa game 2D hành động, đi cảnh và giải đố được xây dựng kiến trúc gameplay, shader và chuyển màn trên Unity.',
+            trackGameCount: '3 dự án Game',
+            trackWebAppTitle: 'Web Fullstack & Ứng Dụng Phần Mềm',
+            trackWebAppDesc: 'Hệ thống Web React + .NET RESTful API cùng các phần mềm quản lý trên Windows (.NET) và thiết bị di động Android.',
+            trackWebAppCount: '1 Web · 3 App',
             btnDetails: 'Xem chi tiết',
             btnSpotlight: 'Chiếu trên sân khấu',
             btnSource: 'Mã nguồn GitHub',
@@ -52,10 +57,16 @@ document.addEventListener('DOMContentLoaded', () => {
             myCvEng: 'My CV English',
             footerText: '&copy; 2026 Nguyễn Đức Long. All rights reserved.',
             categories: {
-                web: 'Web',
+                web: 'Web Fullstack',
                 game: 'Game Unity',
                 desktop: 'Desktop .NET',
                 mobile: 'Mobile Android'
+            },
+            shortTags: {
+                web: 'WEB',
+                game: 'GAME',
+                desktop: '.NET',
+                mobile: 'APP'
             },
             effectNames: {
                 wipe: 'Curtain Wipe',
@@ -83,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
             teamwork: 'Làm việc nhóm',
             communication: 'Giao tiếp',
             projectsTitle: 'Dự Án Nổi Bật',
-            projectsSubtitle: 'Khám phá 8 dự án thực tế về Web Fullstack, Game Unity, Desktop .NET và Mobile Android từ GitHub của tôi với nhiều hiệu ứng chuyển cảnh mượt mà.',
+            projectsSubtitle: 'Tổng hợp 7 dự án thực tế chia rõ theo hai hướng phát triển chính: Game Unity 2D và Hệ thống Web Fullstack / Ứng dụng phần mềm.',
             transitionLabel: 'Chuyển cảnh:',
             modeAuto: 'Đa hiệu ứng',
             modeWipe: 'Màn quét',
@@ -92,10 +103,15 @@ document.addEventListener('DOMContentLoaded', () => {
             modeZoom: 'Thu phóng',
             modeShutter: 'Màn trập',
             filterAll: 'Tất cả',
-            filterWeb: 'Web',
             filterGame: 'Game Unity',
-            filterDesktop: 'Desktop .NET',
-            filterMobile: 'Mobile',
+            filterWeb: 'Web Fullstack',
+            filterApp: 'Desktop & Mobile',
+            trackGameTitle: 'Phát Triển Game — Unity & C#',
+            trackGameDesc: 'Các dự án game hành động phiêu lưu, đi cảnh và xếp khối giải đố tập trung vào trải nghiệm điều khiển và hiệu ứng trên Unity.',
+            trackGameCount: '3 dự án Game',
+            trackWebAppTitle: 'Web Fullstack & Hệ Thống Ứng Dụng',
+            trackWebAppDesc: 'Hệ thống quản lý y tế Web Fullstack (React 19 + .NET 9) cùng các ứng dụng nghiệp vụ trên .NET WinForms và Android.',
+            trackWebAppCount: '1 Web · 3 App',
             btnDetails: 'Xem chi tiết',
             btnSpotlight: 'Chiếu trên sân khấu',
             btnSource: 'Xem mã nguồn',
@@ -107,10 +123,16 @@ document.addEventListener('DOMContentLoaded', () => {
             myCvEng: 'CV Tiếng Anh',
             footerText: '&copy; 2026 Nguyễn Đức Long. Đã đăng ký bản quyền.',
             categories: {
-                web: 'Ứng dụng Web',
+                web: 'Web Fullstack',
                 game: 'Game Unity',
-                desktop: 'Phần mềm Desktop',
-                mobile: 'Ứng dụng Mobile'
+                desktop: 'Phần mềm .NET',
+                mobile: 'Ứng dụng Android'
+            },
+            shortTags: {
+                web: 'WEB',
+                game: 'GAME',
+                desktop: '.NET',
+                mobile: 'APP'
             },
             effectNames: {
                 wipe: 'Màn quét chéo',
@@ -138,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
             teamwork: 'Teamwork',
             communication: 'Communication',
             projectsTitle: 'Featured Projects',
-            projectsSubtitle: 'A curated showcase of my Fullstack Web, Unity Game, .NET Desktop, and Android Mobile projects from GitHub — crafted with fluid multi-mode scene transitions.',
+            projectsSubtitle: 'Curated across two core engineering pillars: Unity 2D Game Development and Fullstack Web & Desktop/Mobile Software — paired with fluid scene transitions.',
             transitionLabel: 'Transition:',
             modeAuto: 'Auto Mix',
             modeWipe: 'Curtain Wipe',
@@ -147,10 +169,15 @@ document.addEventListener('DOMContentLoaded', () => {
             modeZoom: 'Zoom Blur',
             modeShutter: 'Shutter',
             filterAll: 'All',
-            filterWeb: 'Web',
             filterGame: 'Unity Games',
-            filterDesktop: '.NET Desktop',
-            filterMobile: 'Mobile',
+            filterWeb: 'Fullstack Web',
+            filterApp: 'Desktop & Mobile',
+            trackGameTitle: 'Game Development — Unity & C#',
+            trackGameDesc: 'Action-adventure, platformer, and puzzle titles crafted with modular gameplay systems, shaders, and level flows in Unity.',
+            trackGameCount: '3 Game Titles',
+            trackWebAppTitle: 'Fullstack Web & Application Software',
+            trackWebAppDesc: 'Enterprise React 19 + .NET 9 healthcare web platform alongside Windows Forms (.NET) and native Android applications.',
+            trackWebAppCount: '1 Web · 3 Apps',
             btnDetails: 'Details',
             btnSpotlight: 'Focus on Stage',
             btnSource: 'GitHub Repo',
@@ -162,10 +189,16 @@ document.addEventListener('DOMContentLoaded', () => {
             myCvEng: 'My CV English',
             footerText: '&copy; 2026 Nguyễn Đức Long. All rights reserved.',
             categories: {
-                web: 'Web App',
+                web: 'Fullstack Web',
                 game: 'Unity Game',
                 desktop: '.NET Desktop',
                 mobile: 'Android Mobile'
+            },
+            shortTags: {
+                web: 'WEB',
+                game: 'GAME',
+                desktop: '.NET',
+                mobile: 'APP'
             },
             effectNames: {
                 wipe: 'Curtain Wipe',
@@ -178,12 +211,14 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     /* ==========================================================================
-       2. COMPLETE REAL PROJECTS CATALOG (from github.com/ducklong0210)
+       2. CURATED 7-PROJECT CATALOG (Web Fullstack + Unity Games + Desktop/Mobile)
        ========================================================================== */
     const projectsData = [
         {
             id: 'vnuacare',
             category: 'web',
+            track: 'webapp',
+            featuredWide: true,
             year: '2026',
             accent: '#0f766e',
             accentSoft: 'rgba(15, 118, 110, 0.34)',
@@ -236,6 +271,8 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'dark-elf',
             category: 'game',
+            track: 'game',
+            featuredWide: false,
             year: '2026',
             accent: '#6d28d9',
             accentSoft: 'rgba(109, 40, 217, 0.34)',
@@ -285,6 +322,8 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'heroversion',
             category: 'game',
+            track: 'game',
+            featuredWide: false,
             year: '2026',
             accent: '#0369a1',
             accentSoft: 'rgba(3, 105, 161, 0.34)',
@@ -334,6 +373,8 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'block-puzzle',
             category: 'game',
+            track: 'game',
+            featuredWide: false,
             year: '2026',
             accent: '#b45309',
             accentSoft: 'rgba(180, 83, 9, 0.3)',
@@ -383,6 +424,8 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'qlbansach',
             category: 'desktop',
+            track: 'webapp',
+            featuredWide: false,
             year: '2026',
             accent: '#be123c',
             accentSoft: 'rgba(190, 18, 60, 0.3)',
@@ -430,59 +473,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         },
         {
-            id: 'website-computer',
-            category: 'web',
-            year: '2024',
-            accent: '#1d4ed8',
-            accentSoft: 'rgba(29, 78, 216, 0.34)',
-            image: './assets/img/jpg/Website-Computer.jpg',
-            webp: './assets/img/webp/Website-Computer.webp',
-            links: {
-                primary: { url: 'https://ducklong0210.github.io/shoppc/banhangonl/', type: 'demo', labelKey: 'btnLiveDemo' },
-                extra: { url: 'https://github.com/ducklong0210/shoppc', icon: 'fab fa-github', labelKey: 'btnSource' }
-            },
-            tech: [
-                { name: 'HTML5', icon: 'devicon-html5-plain-wordmark colored' },
-                { name: 'CSS3', icon: 'devicon-css3-plain-wordmark colored' },
-                { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
-                { name: 'Bootstrap', icon: 'devicon-bootstrap-plain colored' }
-            ],
-            copy: {
-                default: {
-                    shortTitle: 'ShopPC Web',
-                    title: 'Website Computer — ShopPC E-Commerce',
-                    desc: 'Trang web thương mại điện tử bán máy tính, laptop và linh kiện công nghệ xây dựng bằng HTML5, CSS3, JavaScript và Bootstrap, triển khai trực tiếp trên GitHub Pages với trải nghiệm mua sắm trực quan.',
-                    highlights: [
-                        'Giao diện danh mục sản phẩm đa dạng: Laptop gaming, văn phòng, PC lắp ráp & linh kiện.',
-                        'Banner khuyến mãi động, thẻ sản phẩm rõ thông số, giá bán và nút thao tác nhanh.',
-                        'Triển khai trực tuyến miễn phí và truy cập nhanh qua GitHub Pages.'
-                    ]
-                },
-                vn: {
-                    shortTitle: 'ShopPC Web',
-                    title: 'Website Bán Máy Tính (ShopPC)',
-                    desc: 'Trang web thương mại điện tử bán máy tính, laptop và linh kiện công nghệ xây dựng bằng HTML5, CSS3, JavaScript và Bootstrap, triển khai trực tiếp trên GitHub Pages với trải nghiệm mua sắm trực quan.',
-                    highlights: [
-                        'Bố cục danh mục sản phẩm khoa học: Laptop gaming, văn phòng, PC và phụ kiện.',
-                        'Thiết kế banner khuyến mãi nổi bật, hiển thị rõ giá bán và đánh giá sản phẩm.',
-                        'Triển khai trực tuyến ổn định ngay trên GitHub Pages.'
-                    ]
-                },
-                en: {
-                    shortTitle: 'ShopPC Web',
-                    title: 'Website Computer — ShopPC Storefront',
-                    desc: 'An e-commerce front-end storefront for laptops, PCs, and hardware accessories crafted with HTML5, CSS3, JavaScript, and Bootstrap, deployed live on GitHub Pages.',
-                    highlights: [
-                        'Organized multi-category navigation covering gaming laptops, desktops, and components.',
-                        'Promotional hero carousel, structured product cards, pricing badges, and quick actions.',
-                        'Hosted live on GitHub Pages with clean responsive storefront layout.'
-                    ]
-                }
-            }
-        },
-        {
             id: 'electronics-store',
             category: 'desktop',
+            track: 'webapp',
+            featuredWide: false,
             year: '2025',
             accent: '#4338ca',
             accentSoft: 'rgba(67, 56, 202, 0.34)',
@@ -532,6 +526,8 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'petcare-mobile',
             category: 'mobile',
+            track: 'webapp',
+            featuredWide: false,
             year: '2025',
             accent: '#0e7490',
             accentSoft: 'rgba(14, 116, 144, 0.34)',
@@ -588,7 +584,7 @@ document.addEventListener('DOMContentLoaded', () => {
         activeIndex: 0,
         transitionMode: 'auto', // auto | wipe | iris | flip | zoom | shutter
         autoCycleStep: 0,
-        activeFilter: 'all',
+        activeFilter: 'all', // all | game | web | app
         autoplay: !prefersReducedMotion,
         autoplayDuration: 6200,
         isStageHovered: false,
@@ -663,14 +659,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const getCopy = () => uiCopy[state.lang] || uiCopy.default;
     const getProjectCopy = (project) => project.copy[state.lang] || project.copy.default;
 
+    function projectMatchesFilter(project, filterKey) {
+        if (filterKey === 'all') return true;
+        if (filterKey === 'app') return project.category === 'desktop' || project.category === 'mobile';
+        return project.category === filterKey;
+    }
+
     /* ==========================================================================
-       4. RENDER GALLERY CARDS & STAGE FILMSTRIP
+       4. RENDER STRUCTURED TWO-TRACK SHOWCASE (GAME vs WEB & APP) + FILMSTRIP
        ========================================================================== */
     function renderFilmstrip() {
         if (!els.stageFilmstrip) return;
+        const copy = getCopy();
         const fragment = document.createDocumentFragment();
         projectsData.forEach((project, idx) => {
             const pCopy = getProjectCopy(project);
+            const tag = (copy.shortTags && copy.shortTags[project.category]) || project.category.toUpperCase();
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'filmstrip-item' + (idx === state.activeIndex ? ' is-active' : '');
@@ -679,6 +683,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.dataset.index = String(idx);
             btn.innerHTML = `
                 <div class="filmstrip-thumb">
+                    <span class="filmstrip-domain-tag">${tag}</span>
                     <img src="${project.image}" alt="${pCopy.title}" loading="lazy" />
                 </div>
                 <span class="filmstrip-label">${padTwo(idx + 1)}. ${pCopy.shortTitle}</span>
@@ -706,112 +711,182 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function createCardElement(project, idx, copy) {
+        const pCopy = getProjectCopy(project);
+        const catLabel = copy.categories[project.category] || project.category;
+        const matchesFilter = projectMatchesFilter(project, state.activeFilter);
+
+        const card = document.createElement('article');
+        card.className = 'project-card' +
+            (project.featuredWide ? ' is-featured-wide' : '') +
+            (idx === state.activeIndex ? ' is-stage-current' : '') +
+            (matchesFilter ? '' : ' is-hidden');
+        card.dataset.projectId = project.id;
+        card.dataset.category = project.category;
+        card.dataset.track = project.track;
+        card.dataset.index = String(idx);
+        card.setAttribute('tabindex', '0');
+
+        const mediaMarkup = project.webp
+            ? `<picture>
+                   <source type="image/webp" srcset="${project.webp}" />
+                   <img src="${project.image}" alt="${pCopy.title}" loading="lazy" />
+               </picture>`
+            : `<img src="${project.image}" alt="${pCopy.title}" loading="lazy" />`;
+
+        const techIcons = project.tech
+            .map((t) => `<i class="${t.icon}" title="${t.name}" aria-hidden="true"></i>`)
+            .join('');
+
+        const featuredList = project.featuredWide
+            ? `<ul class="card-featured-highlights">
+                   ${pCopy.highlights.map((h) => `<li><i class="fas fa-circle-check" aria-hidden="true"></i><span>${h}</span></li>`).join('')}
+               </ul>`
+            : '';
+
+        const primaryIcon = project.links.primary.type === 'demo' ? 'fas fa-arrow-up-right-from-square' : 'fab fa-github';
+        const extraAction = (project.featuredWide && project.links.extra)
+            ? `<a class="project-link" target="_blank" rel="noopener noreferrer" href="${project.links.extra.url}">
+                   <i class="${project.links.extra.icon}" aria-hidden="true"></i>
+                   <span>${copy[project.links.extra.labelKey]}</span>
+               </a>`
+            : '';
+
+        card.innerHTML = `
+            <div class="card-media">
+                ${mediaMarkup}
+                <span class="card-badge">${catLabel}</span>
+                <span class="card-year">${project.year}</span>
+                <button type="button" class="card-stage-pin" title="${copy.btnSpotlight}" aria-label="${copy.btnSpotlight}: ${pCopy.title}">
+                    <i class="fas fa-film" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="card-body">
+                <h3>${pCopy.title}</h3>
+                <div class="project-tech" aria-label="${project.tech.map((t) => t.name).join(', ')}">
+                    ${techIcons}
+                </div>
+                <p class="project-desc">${pCopy.desc}</p>
+                ${featuredList}
+                <div class="card-actions">
+                    <button type="button" class="card-detail-btn" data-open-modal="${idx}">
+                        <i class="fas fa-expand" aria-hidden="true"></i>
+                        <span>${copy.btnDetails}</span>
+                    </button>
+                    <a class="project-link" target="_blank" rel="noopener noreferrer" href="${project.links.primary.url}">
+                        <i class="${primaryIcon}" aria-hidden="true"></i>
+                        <span>${copy[project.links.primary.labelKey]}</span>
+                    </a>
+                    ${extraAction}
+                </div>
+            </div>
+        `;
+
+        const pinBtn = card.querySelector('.card-stage-pin');
+        pinBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const dir = idx >= state.activeIndex ? 'next' : 'prev';
+            goToScene(idx, dir);
+            els.stage.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+        });
+
+        const detailBtn = card.querySelector('.card-detail-btn');
+        detailBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openModal(idx, detailBtn);
+        });
+
+        card.querySelectorAll('.project-link').forEach((extLink) => {
+            extLink.addEventListener('click', (e) => e.stopPropagation());
+        });
+
+        card.addEventListener('click', () => openModal(idx, card));
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal(idx, card);
+            }
+        });
+
+        if (isFinePointer && !prefersReducedMotion) {
+            const maxDeg = project.featuredWide ? 3.5 : 7;
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const px = (e.clientX - rect.left) / rect.width;
+                const py = (e.clientY - rect.top) / rect.height;
+                const rotY = (px - 0.5) * maxDeg;
+                const rotX = (0.5 - py) * (maxDeg * 0.85);
+                card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+                card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+                card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
+            });
+            card.addEventListener('pointerleave', () => {
+                card.style.transform = '';
+            });
+        }
+
+        return card;
+    }
+
+    function buildTrackSection({ trackId, iconClass, title, desc, countText, items, copy }) {
+        const hasVisible = items.some(({ project }) => projectMatchesFilter(project, state.activeFilter));
+        const section = document.createElement('div');
+        section.className = 'project-track-section' + (hasVisible ? '' : ' is-track-hidden');
+        section.dataset.trackSection = trackId;
+
+        section.innerHTML = `
+            <div class="track-header">
+                <div class="track-title-group">
+                    <h3 class="track-heading"><i class="${iconClass}" aria-hidden="true"></i><span>${title}</span></h3>
+                    <p class="track-desc">${desc}</p>
+                </div>
+                <span class="track-count-pill">${countText}</span>
+            </div>
+            <div class="projects-grid projects-showcase-grid"></div>
+        `;
+
+        const grid = section.querySelector('.projects-showcase-grid');
+        items.forEach(({ project, idx }) => {
+            grid.appendChild(createCardElement(project, idx, copy));
+        });
+
+        return section;
+    }
+
     function renderProjectCards() {
         if (!els.projectsGrid) return;
         const copy = getCopy();
-        const fragment = document.createDocumentFragment();
+        const gameItems = [];
+        const webAppItems = [];
 
         projectsData.forEach((project, idx) => {
-            const pCopy = getProjectCopy(project);
-            const catLabel = copy.categories[project.category] || project.category;
-            const matchesFilter = state.activeFilter === 'all' || project.category === state.activeFilter;
-
-            const card = document.createElement('article');
-            card.className = 'project-card' +
-                (idx === state.activeIndex ? ' is-stage-current' : '') +
-                (matchesFilter ? '' : ' is-hidden');
-            card.dataset.projectId = project.id;
-            card.dataset.category = project.category;
-            card.dataset.index = String(idx);
-            card.setAttribute('tabindex', '0');
-
-            const mediaMarkup = project.webp
-                ? `<picture>
-                       <source type="image/webp" srcset="${project.webp}" />
-                       <img src="${project.image}" alt="${pCopy.title}" loading="lazy" />
-                   </picture>`
-                : `<img src="${project.image}" alt="${pCopy.title}" loading="lazy" />`;
-
-            const techIcons = project.tech
-                .map((t) => `<i class="${t.icon}" title="${t.name}" aria-hidden="true"></i>`)
-                .join('');
-
-            const primaryIcon = project.links.primary.type === 'demo' ? 'fas fa-arrow-up-right-from-square' : 'fab fa-github';
-
-            card.innerHTML = `
-                <div class="card-media">
-                    ${mediaMarkup}
-                    <span class="card-badge">${catLabel}</span>
-                    <span class="card-year">${project.year}</span>
-                    <button type="button" class="card-stage-pin" title="${copy.btnSpotlight}" aria-label="${copy.btnSpotlight}: ${pCopy.title}">
-                        <i class="fas fa-film" aria-hidden="true"></i>
-                    </button>
-                </div>
-                <div class="card-body">
-                    <h3>${pCopy.title}</h3>
-                    <div class="project-tech" aria-label="${project.tech.map((t) => t.name).join(', ')}">
-                        ${techIcons}
-                    </div>
-                    <p class="project-desc">${pCopy.desc}</p>
-                    <div class="card-actions">
-                        <button type="button" class="card-detail-btn" data-open-modal="${idx}">
-                            <i class="fas fa-expand" aria-hidden="true"></i>
-                            <span>${copy.btnDetails}</span>
-                        </button>
-                        <a class="project-link" target="_blank" rel="noopener noreferrer" href="${project.links.primary.url}">
-                            <i class="${primaryIcon}" aria-hidden="true"></i>
-                            <span>${copy[project.links.primary.labelKey]}</span>
-                        </a>
-                    </div>
-                </div>
-            `;
-
-            // Clicking the pin jumps the Spotlight Stage directly to this project with scene transition
-            const pinBtn = card.querySelector('.card-stage-pin');
-            pinBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const dir = idx >= state.activeIndex ? 'next' : 'prev';
-                goToScene(idx, dir);
-                els.stage.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
-            });
-
-            // Clicking Details or the card opens the Project Scene Inspector Modal
-            const detailBtn = card.querySelector('.card-detail-btn');
-            detailBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                openModal(idx, detailBtn);
-            });
-
-            const extLink = card.querySelector('.project-link');
-            extLink.addEventListener('click', (e) => e.stopPropagation());
-
-            card.addEventListener('click', () => openModal(idx, card));
-            card.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openModal(idx, card);
-                }
-            });
-
-            // Subtle 3D tilt + pointer spotlight glare on fine-pointer desktops
-            if (isFinePointer && !prefersReducedMotion) {
-                card.addEventListener('pointermove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const px = (e.clientX - rect.left) / rect.width;
-                    const py = (e.clientY - rect.top) / rect.height;
-                    const rotY = (px - 0.5) * 8;
-                    const rotX = (0.5 - py) * 7;
-                    card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-                    card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-                    card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
-                });
-                card.addEventListener('pointerleave', () => {
-                    card.style.transform = '';
-                });
-            }
-
-            fragment.appendChild(card);
+            if (project.track === 'game') gameItems.push({ project, idx });
+            else webAppItems.push({ project, idx });
         });
+
+        const fragment = document.createDocumentFragment();
+
+        // Track 1: Game Development (Unity & C#) — 3 balanced columns
+        fragment.appendChild(buildTrackSection({
+            trackId: 'game',
+            iconClass: 'fas fa-gamepad',
+            title: copy.trackGameTitle,
+            desc: copy.trackGameDesc,
+            countText: copy.trackGameCount,
+            items: gameItems,
+            copy
+        }));
+
+        // Track 2: Web Fullstack & Application Software — Flagship Web wide card + 3 App columns
+        fragment.appendChild(buildTrackSection({
+            trackId: 'webapp',
+            iconClass: 'fas fa-layer-group',
+            title: copy.trackWebAppTitle,
+            desc: copy.trackWebAppDesc,
+            countText: copy.trackWebAppCount,
+            items: webAppItems,
+            copy
+        }));
 
         els.projectsGrid.innerHTML = '';
         els.projectsGrid.appendChild(fragment);
@@ -819,9 +894,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateFilterCounts() {
-        const counts = { all: projectsData.length, web: 0, game: 0, desktop: 0, mobile: 0 };
+        const counts = { all: projectsData.length, game: 0, web: 0, app: 0 };
         projectsData.forEach((p) => {
-            if (counts[p.category] !== undefined) counts[p.category] += 1;
+            if (p.category === 'game') counts.game += 1;
+            else if (p.category === 'web') counts.web += 1;
+            else if (p.category === 'desktop' || p.category === 'mobile') counts.app += 1;
         });
         document.querySelectorAll('.filter-count[data-count]').forEach((badge) => {
             const key = badge.dataset.count;
@@ -851,24 +928,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const copy = getCopy();
         const pCopy = getProjectCopy(project);
 
-        // Update ambient scene color tokens
         els.stage.style.setProperty('--pm-scene-accent', project.accent);
         els.stage.style.setProperty('--pm-scene-accent-soft', project.accentSoft);
 
-        // Top metadata
         els.stageCounter.textContent = `${padTwo(index + 1)} / ${padTwo(projectsData.length)}`;
         els.stageCategory.textContent = copy.categories[project.category] || project.category;
         els.stageYear.textContent = project.year;
 
-        // Current effect tag
         const effectKey = chosenEffect || (state.transitionMode === 'auto' ? effectOrder[0] : state.transitionMode);
         els.stageEffectTag.textContent = copy.effectNames[effectKey] || effectKey;
 
-        // Image source
         els.stageCurrImg.src = project.image;
         els.stageCurrImg.alt = pCopy.title;
 
-        // Text & highlights
         els.stageTitle.textContent = pCopy.title;
         els.stageDesc.textContent = pCopy.desc;
         els.stageHighlights.innerHTML = pCopy.highlights
@@ -879,7 +951,6 @@ document.addEventListener('DOMContentLoaded', () => {
             .map((t) => `<span class="stage-tech-pill"><i class="${t.icon}" aria-hidden="true"></i> ${t.name}</span>`)
             .join('');
 
-        // Actions
         const primaryIcon = project.links.primary.type === 'demo' ? 'fas fa-arrow-up-right-from-square' : 'fab fa-github';
         let actionsHtml = `
             <a class="stage-btn stage-btn-primary" target="_blank" rel="noopener noreferrer" href="${project.links.primary.url}">
@@ -908,7 +979,6 @@ document.addEventListener('DOMContentLoaded', () => {
             openBtn.addEventListener('click', () => openModal(index, openBtn));
         }
 
-        // Directional kinetic typography entrance
         if (animateDirection && !prefersReducedMotion) {
             els.stageInfoInner.classList.remove('is-entering-next', 'is-entering-prev');
             void els.stageInfoInner.offsetWidth;
@@ -940,7 +1010,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Prepare overlapping previous layer for seamless zero-flash transition
         const prevImgEl = els.stageLayerPrev.querySelector('img');
         if (prevImgEl) prevImgEl.src = prevProject.image;
 
@@ -949,7 +1018,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderStageContent(normalized, direction, effectKey);
 
-        // Force reflow so rapid consecutive clicks interrupt and restart smoothly
         void els.stageViewport.offsetWidth;
         isAnimatingStage = true;
         els.stageViewport.classList.add('is-animating', `anim-${effectKey}-${direction}`);
@@ -961,7 +1029,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       6. AUTOPLAY PROGRESS LOOP (Pauses on hover, modal, hidden tab, offscreen)
+       6. AUTOPLAY PROGRESS LOOP
        ========================================================================== */
     function updateAutoplayButtonUI() {
         if (!els.stageAutoplayBtn) return;
@@ -1000,7 +1068,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       7. FLIP CATEGORY FILTERING & SLIDING TAB INDICATOR
+       7. FLIP CATEGORY FILTERING & TRACK VISIBILITY
        ========================================================================== */
     function positionFilterIndicator(activeTab) {
         if (!els.filterIndicator || !els.filterTabsWrap || !activeTab) return;
@@ -1012,13 +1080,20 @@ document.addEventListener('DOMContentLoaded', () => {
         els.filterIndicator.style.transform = `translate3d(${offsetX}px, 0, 0)`;
     }
 
+    function syncTrackHeadersVisibility() {
+        const trackSections = els.projectsGrid.querySelectorAll('.project-track-section');
+        trackSections.forEach((sec) => {
+            const visibleCards = sec.querySelectorAll('.project-card:not(.is-hidden)');
+            sec.classList.toggle('is-track-hidden', visibleCards.length === 0);
+        });
+    }
+
     function applyCategoryFilter(filterKey) {
         if (state.activeFilter === filterKey) return;
         state.activeFilter = filterKey;
 
         const cards = Array.from(els.projectsGrid.querySelectorAll('.project-card'));
 
-        // Update tab ARIA & sliding pill
         els.filterTabs.forEach((tab) => {
             const active = tab.dataset.filter === filterKey;
             tab.classList.toggle('is-active', active);
@@ -1026,24 +1101,35 @@ document.addEventListener('DOMContentLoaded', () => {
             if (active) positionFilterIndicator(tab);
         });
 
+        // Also smoothly transition the Spotlight Stage to a matching project if needed
+        const currentProj = projectsData[state.activeIndex];
+        if (!projectMatchesFilter(currentProj, filterKey)) {
+            const firstMatchIdx = projectsData.findIndex((p) => projectMatchesFilter(p, filterKey));
+            if (firstMatchIdx !== -1) {
+                goToScene(firstMatchIdx, firstMatchIdx > state.activeIndex ? 'next' : 'prev');
+            }
+        }
+
         if (prefersReducedMotion) {
             cards.forEach((card) => {
-                const match = filterKey === 'all' || card.dataset.category === filterKey;
+                const proj = projectsData[Number(card.dataset.index)];
+                const match = projectMatchesFilter(proj, filterKey);
                 card.classList.toggle('is-hidden', !match);
                 card.classList.remove('is-filtering-out', 'is-entering');
             });
+            syncTrackHeadersVisibility();
             return;
         }
 
-        // FIRST: capture current geometry of visible cards
         const firstRects = new Map();
         const outgoing = [];
         const surviving = [];
         const incoming = [];
 
         cards.forEach((card) => {
+            const proj = projectsData[Number(card.dataset.index)];
             const isCurrentlyVisible = !card.classList.contains('is-hidden');
-            const willBeVisible = filterKey === 'all' || card.dataset.category === filterKey;
+            const willBeVisible = projectMatchesFilter(proj, filterKey);
             if (isCurrentlyVisible) {
                 firstRects.set(card, card.getBoundingClientRect());
             }
@@ -1052,13 +1138,17 @@ document.addEventListener('DOMContentLoaded', () => {
             else if (!isCurrentlyVisible && willBeVisible) incoming.push(card);
         });
 
-        // Animate outgoing cards out cleanly first (exit faster than enter: 210ms)
         outgoing.forEach((card) => card.classList.add('is-filtering-out'));
 
         const finishSwap = () => {
             outgoing.forEach((card) => {
                 card.classList.add('is-hidden');
                 card.classList.remove('is-filtering-out');
+            });
+
+            // Unhide incoming track sections before measuring LAST positions
+            els.projectsGrid.querySelectorAll('.project-track-section').forEach((sec) => {
+                sec.classList.remove('is-track-hidden');
             });
 
             incoming.forEach((card, i) => {
@@ -1068,7 +1158,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.classList.add('is-entering');
             });
 
-            // LAST + INVERT + PLAY for surviving cards
+            syncTrackHeadersVisibility();
+
             surviving.forEach((card) => {
                 const prev = firstRects.get(card);
                 if (!prev) return;
@@ -1111,7 +1202,6 @@ document.addEventListener('DOMContentLoaded', () => {
         els.modalImg.alt = pCopy.title;
         els.modalCounter.textContent = `${padTwo(index + 1)} / ${padTwo(projectsData.length)}`;
         els.modalCat.textContent = copy.categories[project.category] || project.category;
-        els.modalCat.style.backgroundColor = project.accent;
         els.modalYear.textContent = project.year;
         els.modalTitle.textContent = pCopy.title;
         els.modalDesc.textContent = pCopy.desc;
@@ -1184,7 +1274,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const total = projectsData.length;
         state.modalIndex = ((state.modalIndex + delta) % total + total) % total;
         populateModal(state.modalIndex, delta > 0 ? 'next' : 'prev');
-        // Keep stage synced softly behind the modal
         goToScene(state.modalIndex, delta > 0 ? 'next' : 'prev');
     }
 
@@ -1280,7 +1369,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('.reveal-card, .reveal-stagger').forEach((el) => revealObserver.observe(el));
 
-        // Track active section in header nav
         const sectionObserver = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
@@ -1295,7 +1383,6 @@ document.addEventListener('DOMContentLoaded', () => {
         );
         document.querySelectorAll('.scene-section').forEach((sec) => sectionObserver.observe(sec));
 
-        // Pause stage autoplay cleanly when scrolled off-screen
         if (els.stage) {
             const stageVisibilityObserver = new IntersectionObserver(
                 (entries) => {
@@ -1308,7 +1395,6 @@ document.addEventListener('DOMContentLoaded', () => {
             stageVisibilityObserver.observe(els.stage);
         }
 
-        // Fallback safety so nothing ever stays hidden
         setTimeout(() => {
             document.querySelectorAll('.reveal-card:not(.is-visible), .reveal-stagger:not(.is-visible)').forEach((el) => {
                 const rect = el.getBoundingClientRect();
@@ -1320,18 +1406,15 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==========================================================================
        11. EVENT WIRING
        ========================================================================== */
-    // Stage navigation controls
     els.stagePrevBtn.addEventListener('click', () => goToScene(state.activeIndex - 1, 'prev'));
     els.stageNextBtn.addEventListener('click', () => goToScene(state.activeIndex + 1, 'next'));
 
-    // Click stage visual to inspect project modal (skip right after touch swipe)
     let justSwiped = false;
     els.stageViewport.addEventListener('click', () => {
         if (justSwiped) return;
         openModal(state.activeIndex, els.stageViewport);
     });
 
-    // Touch swipe on stage visual
     let touchStartX = 0;
     let touchStartY = 0;
     els.stageViewport.addEventListener('touchstart', (e) => {
@@ -1351,36 +1434,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, { passive: true });
 
-    // Pause autoplay while user inspects stage
     els.stage.addEventListener('mouseenter', () => { state.isStageHovered = true; });
     els.stage.addEventListener('mouseleave', () => { state.isStageHovered = false; });
     els.stage.addEventListener('focusin', () => { state.isStageHovered = true; });
     els.stage.addEventListener('focusout', () => { state.isStageHovered = false; });
 
-    // Autoplay play/pause button
     els.stageAutoplayBtn.addEventListener('click', () => {
         state.autoplay = !state.autoplay;
         updateAutoplayButtonUI();
         if (state.autoplay) resetAutoplayClock();
     });
 
-    // Transition effect selector pills
     els.modeButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
             const mode = btn.dataset.mode;
             state.transitionMode = mode;
             els.modeButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-            // Immediately demonstrate the newly chosen scene transition!
             goToScene(state.activeIndex + 1, 'next');
         });
     });
 
-    // Category filter tabs
     els.filterTabs.forEach((tab) => {
         tab.addEventListener('click', () => applyCategoryFilter(tab.dataset.filter));
     });
 
-    // Modal interactions
     els.modalCloseBtn.addEventListener('click', closeModal);
     els.modalPrevBtn.addEventListener('click', () => stepModal(-1));
     els.modalNextBtn.addEventListener('click', () => stepModal(1));
@@ -1388,7 +1465,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target === els.modal) closeModal();
     });
 
-    // Keyboard shortcuts (Escape for modal, Left/Right arrows for modal or focused stage)
     document.addEventListener('keydown', (e) => {
         if (state.modalOpen) {
             if (e.key === 'Escape') closeModal();
@@ -1407,7 +1483,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Navigation link smooth scene curtain + mobile menu auto-close
     els.navLinks.forEach((link) => {
         link.addEventListener('click', () => {
             triggerSectionCurtain(link.dataset.section);
@@ -1418,18 +1493,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Mobile hamburger toggle
     els.navToggle.addEventListener('click', () => {
         const isOpen = els.mainNav.classList.toggle('active');
         els.navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
 
-    // Language select
     els.langSelect.addEventListener('change', (e) => {
         updateLanguage(e.target.value, true);
     });
 
-    // Scroll & resize listeners
     let scrollTicking = false;
     window.addEventListener('scroll', () => {
         if (scrollTicking) return;
