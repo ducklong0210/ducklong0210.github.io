@@ -679,7 +679,6 @@ document.addEventListener('DOMContentLoaded', () => {
         modalActions: document.getElementById('modal-actions')
     };
 
-    const padTwo = (n) => String(n).padStart(2, '0');
     const getCopy = () => uiCopy[state.lang] || uiCopy.default;
     const getProjectCopy = (project) => project.copy[state.lang] || project.copy.default;
 
@@ -710,7 +709,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="filmstrip-domain-tag">${tag}</span>
                     <img src="${project.image}" alt="${pCopy.title}" loading="lazy" />
                 </div>
-                <span class="filmstrip-label">${padTwo(idx + 1)}. ${pCopy.shortTitle}</span>
+                <span class="filmstrip-label">${pCopy.shortTitle}</span>
             `;
             btn.addEventListener('click', () => {
                 if (idx === state.activeIndex) return;
@@ -915,6 +914,9 @@ document.addEventListener('DOMContentLoaded', () => {
         els.projectsGrid.innerHTML = '';
         els.projectsGrid.appendChild(fragment);
         updateFilterCounts();
+        if (typeof snapshotReflowRects === 'function') {
+            requestAnimationFrame(snapshotReflowRects);
+        }
     }
 
     function updateFilterCounts() {
@@ -955,7 +957,7 @@ document.addEventListener('DOMContentLoaded', () => {
         els.stage.style.setProperty('--pm-scene-accent', project.accent);
         els.stage.style.setProperty('--pm-scene-accent-soft', project.accentSoft);
 
-        els.stageCounter.textContent = `${padTwo(index + 1)} / ${padTwo(projectsData.length)}`;
+        els.stageCounter.textContent = `${index + 1} / ${projectsData.length}`;
         els.stageCategory.textContent = copy.categories[project.category] || project.category;
         els.stageYear.textContent = project.year;
 
@@ -1225,7 +1227,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         els.modalImg.src = project.image;
         els.modalImg.alt = pCopy.title;
-        els.modalCounter.textContent = `${padTwo(index + 1)} / ${padTwo(projectsData.length)}`;
+        els.modalCounter.textContent = `${index + 1} / ${projectsData.length}`;
         els.modalCat.textContent = copy.categories[project.category] || project.category;
         els.modalYear.textContent = project.year;
         els.modalTitle.textContent = pCopy.title;
@@ -1555,15 +1557,82 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, { passive: true });
 
-    window.addEventListener('resize', () => {
+    /* ==========================================================================
+       11B. SMOOTH FLIP REFLOW ON WINDOW RESIZE (Co vào dãn ra mượt mà)
+       ========================================================================== */
+    const trackedReflowSelector = '.skill-group, .filmstrip-item, .project-card:not(.is-hidden)';
+    let prevReflowRects = new Map();
+    let resizeReflowRaf = null;
+
+    function snapshotReflowRects() {
+        prevReflowRects.clear();
+        document.querySelectorAll(trackedReflowSelector).forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+                prevReflowRects.set(el, { left: rect.left, top: rect.top });
+            }
+        });
+    }
+
+    function runSmoothResizeReflow() {
         const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
         positionFilterIndicator(activeTab);
+
+        if (prefersReducedMotion || prevReflowRects.size === 0) {
+            snapshotReflowRects();
+            return;
+        }
+
+        const moved = [];
+        document.querySelectorAll(trackedReflowSelector).forEach((el) => {
+            const oldPos = prevReflowRects.get(el);
+            if (!oldPos) return;
+            const rect = el.getBoundingClientRect();
+            const dx = oldPos.left - rect.left;
+            const dy = oldPos.top - rect.top;
+            // Chỉ trượt FLIP mượt khi phần tử thực sự đổi hàng / nhảy cột
+            if (Math.abs(dy) > 22 || Math.abs(dx) > 48) {
+                moved.push({ el, dx, dy });
+            }
+        });
+
+        moved.forEach(({ el, dx, dy }) => {
+            el.style.transition = 'none';
+            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+
+        if (moved.length > 0) {
+            void document.body.offsetWidth;
+            requestAnimationFrame(() => {
+                moved.forEach(({ el }) => {
+                    el.style.transition = 'transform 460ms cubic-bezier(0.16, 1, 0.3, 1)';
+                    el.style.transform = 'translate3d(0, 0, 0)';
+                    const done = () => {
+                        el.style.transition = '';
+                        el.style.transform = '';
+                        el.removeEventListener('transitionend', done);
+                    };
+                    el.addEventListener('transitionend', done);
+                });
+            });
+        }
+
+        snapshotReflowRects();
+    }
+
+    window.addEventListener('resize', () => {
+        if (resizeReflowRaf) cancelAnimationFrame(resizeReflowRaf);
+        resizeReflowRaf = requestAnimationFrame(() => {
+            runSmoothResizeReflow();
+            resizeReflowRaf = null;
+        });
     });
 
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
             const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
             positionFilterIndicator(activeTab);
+            snapshotReflowRects();
         });
     }
 
@@ -1575,5 +1644,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateScrollTelemetry();
     setupObservers();
     resetAutoplayClock();
+    requestAnimationFrame(snapshotReflowRects);
     autoplayRafId = requestAnimationFrame(tickAutoplay);
 });

@@ -117,14 +117,14 @@
 #projects {
   width: 100%;
   max-width: var(--container-max);
-  padding: 92px 28px 64px 28px;
+  padding: clamp(56px, 7vw, 92px) clamp(16px, 3vw, 28px) clamp(40px, 5vw, 64px);
   margin: 0 auto;
 }
 
 .projects-header {
   text-align: center;
   max-width: 720px;
-  margin: 0 auto 44px auto;
+  margin: 0 auto clamp(28px, 3.8vw, 44px) auto;
 }
 
 #projects .section-title {
@@ -189,7 +189,8 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 16px;
-  padding: 15px 24px;
+  padding: 15px 22px;
+  padding: clamp(12px, 1.8vw, 16px) clamp(16px, 2.4vw, 24px);
   border-bottom: 1px solid var(--line);
   background: rgba(8, 10, 14, 0.56);
 }
@@ -258,12 +259,13 @@
 .transition-mode-buttons {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   flex-wrap: wrap;
   background: rgba(8, 10, 14, 0.6);
   border: 1px solid var(--line);
   padding: 4px;
-  border-radius: 999px;
+  border-radius: 16px;
 }
 
 .mode-btn {
@@ -274,11 +276,11 @@
   font-family: inherit;
   font-size: 0.74rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: 11px;
   cursor: pointer;
-  min-height: 32px;
+  min-height: 34px;
   transition: background-color 250ms ease, color 250ms ease;
 }
 
@@ -312,14 +314,16 @@
   color: var(--ink-on-gold);
 }
 
-/* Stage body: chia 2 cột */
+/* Stage body: chia 2 cột co giãn mượt */
 .stage-body {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-  gap: 32px;
-  padding: 28px;
+  gap: 24px;
+  gap: clamp(18px, 2.8vw, 32px);
+  padding: 24px;
+  padding: clamp(16px, 2.6vw, 28px);
   align-items: center;
 }
 
@@ -337,6 +341,7 @@
   background: #0a0c10;
   border: 1px solid var(--line);
   perspective: 1200px;
+  touch-action: pan-y;
   cursor: pointer;
 }
 
@@ -792,27 +797,31 @@
   transform: scaleX(0);
 }
 
-/* Dải ảnh thu nhỏ (filmstrip — 7 dự án cân đối) */
+/* Dải ảnh thu nhỏ chia cụm cân đối (4 trên + 3 giữa trên desktop, tự co thành 3/2 cột mượt trên tablet/mobile) */
 .stage-filmstrip {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(7, minmax(116px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
-  padding: 14px 22px 18px 22px;
+  gap: clamp(8px, 1.2vw, 12px);
+  padding: 16px 20px;
+  padding: clamp(14px, 2vw, 18px) clamp(14px, 2.2vw, 22px);
   background: rgba(8, 10, 14, 0.55);
   border-top: 1px solid var(--line);
-  overflow-x: auto;
-  scrollbar-width: thin;
 }
 
 .filmstrip-item {
   appearance: none;
-  border: none;
+  flex: 1 1 clamp(142px, 21%, 235px);
+  max-width: 248px;
+  min-width: 132px;
+  border: 1px solid rgba(201, 169, 110, 0.14);
   border-bottom: 2px solid transparent;
-  background: transparent;
-  border-radius: 4px;
-  padding: 6px;
+  background: rgba(255, 255, 255, 0.015);
+  border-radius: 6px;
+  padding: 7px;
   text-align: left;
   cursor: pointer;
   color: var(--text-dim);
@@ -820,18 +829,20 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: transform 300ms var(--pm-ease-out-expo), border-color 300ms ease, background-color 300ms ease, color 300ms ease;
+  transition: transform 320ms var(--pm-ease-out-expo), border-color 300ms ease, background-color 300ms ease, color 300ms ease;
 }
 
 .filmstrip-item:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.035);
   color: var(--gold-soft);
 }
 
 .filmstrip-item.is-active {
+  border-color: var(--line-strong);
   border-bottom-color: var(--gold);
-  background: rgba(201, 169, 110, 0.1);
+  background: rgba(201, 169, 110, 0.12);
   color: var(--gold-soft);
 }
 
@@ -973,8 +984,8 @@
 #projects .projects-tracks-wrap {
   display: flex;
   flex-direction: column;
-  gap: 52px;
-  max-width: 1180px;
+  gap: clamp(36px, 4.8vw, 54px);
+  max-width: var(--container-max);
   width: 100%;
   margin: 0 auto 24px auto;
 }
@@ -1042,12 +1053,13 @@
 
 #projects .projects-showcase-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  max-width: 1180px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
+  max-width: var(--container-max);
   width: 100%;
   margin: 0;
   align-items: stretch;
+  container-type: inline-size;
 }
 
 /* Dự án Web Fullstack chủ lực (VnuaCare): trải ngang 2 cột nổi bật */
@@ -1714,21 +1726,26 @@
 }
 
 /* ==========================================================================
-   RESPONSIVE
+   RESPONSIVE (Co giãn mượt theo nội dung, không nén thành 1 hàng chật hẹp)
    ========================================================================== */
-@media (max-width: 980px) {
+@media (max-width: 1020px) {
+  .stage-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .stage-meta-left {
+    justify-content: space-between;
+  }
+
+  .stage-controls-right {
+    justify-content: space-between;
+    width: 100%;
+  }
+
   .stage-body {
     grid-template-columns: 1fr;
-    gap: 22px;
-    padding: 20px;
-  }
-
-  .stage-filmstrip {
-    grid-template-columns: repeat(4, minmax(120px, 1fr));
-  }
-
-  #projects .projects-showcase-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   #projects .projects-showcase-grid .project-card.is-featured-wide {
@@ -1750,62 +1767,136 @@
   }
 }
 
-@media (max-width: 680px) {
-  #projects {
+@media (max-width: 760px) {
+  .transition-picker {
     width: 100%;
-    padding: 68px 18px 36px 18px;
-  }
-
-  .stage-topbar {
-    padding: 14px 16px;
+    flex: 1 1 auto;
   }
 
   .transition-picker-label {
     display: none;
   }
 
+  /* Chia 6 nút hiệu ứng thành lưới 3x2 gọn gàng, đều tăm tắp */
+  .transition-mode-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 5px;
+    padding: 5px;
+    border-radius: 14px;
+  }
+
   .mode-btn {
-    font-size: 0.7rem;
-    padding: 5px 9px;
+    font-size: 0.72rem;
+    padding: 7px 6px;
+    min-height: 38px;
+    text-align: center;
   }
 
-  .stage-body {
-    padding: 16px;
+  .stage-controls-right {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
   }
 
-  .stage-filmstrip {
-    grid-template-columns: repeat(7, minmax(112px, 1fr));
-    padding: 12px 14px 16px 14px;
+  .stage-autoplay-btn {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+  }
+
+  /* Filmstrip: 2 cột đều nhau, hàng cuối tự căn giữa */
+  .filmstrip-item {
+    flex: 1 1 calc(50% - 8px);
+    max-width: calc(50% - 4px);
+    min-width: 0;
+  }
+
+  /* Thanh lọc danh mục: chia lưới 2x2 cân xứng thay vì 1 hàng bị chật */
+  .projects-filter-bar {
+    width: 100%;
   }
 
   .filter-tabs {
-    border-radius: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
     padding: 6px;
+    border-radius: 16px;
   }
 
   .filter-active-indicator {
     display: none;
   }
 
-  .filter-tab.is-active {
-    background: var(--gold);
+  .filter-tab {
+    justify-content: center;
+    padding: 10px 10px;
+    min-height: 44px;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(201, 169, 110, 0.12);
   }
 
-  #projects .projects-showcase-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+  .filter-tab.is-active {
+    background: var(--gold);
+    border-color: var(--gold);
   }
 
   #projects .projects-showcase-grid .project-card.is-featured-wide .card-body {
-    padding: 20px 22px 22px 22px;
+    padding: 20px 20px 22px 20px;
   }
 
   .modal-details-pane {
-    padding: 14px 8px 18px 8px;
+    padding: 14px 4px 16px 4px;
   }
 
   .modal-project-title {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .transition-mode-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stage-actions {
+    flex-direction: column;
+  }
+
+  .stage-btn {
+    width: 100%;
+  }
+
+  .card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-detail-btn,
+  #projects .projects-showcase-grid .project-link {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .card-actions > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (hover: none) {
+  .card-stage-pin {
+    opacity: 0.92;
+    transform: none;
+  }
+
+  #projects .projects-showcase-grid .project-card:hover {
+    transform: none;
   }
 }
 
