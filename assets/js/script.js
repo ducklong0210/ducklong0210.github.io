@@ -1,6 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Language content object (unchanged)
-    const content = {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (!prefersReducedMotion) {
+        document.documentElement.classList.add('js-motion-ready');
+    }
+
+    /* ==========================================================================
+       1. TRILINGUAL UI COPY
+       ========================================================================== */
+    const uiCopy = {
         default: {
             siteSlogan: 'Programmer & Game Developer',
             navabout: 'About Me',
@@ -19,14 +28,42 @@ document.addEventListener('DOMContentLoaded', () => {
             teamwork: 'Teamwork',
             communication: 'Communication',
             projectsTitle: 'Featured Projects',
-            project1Title: 'Website Computer',
-            project1Desc: `Tôi đã phát triển và thiết kế một trang web sử dụng HTML, CSS, JavaScript và Bootstrap, lưu trữ trên GitHub Pages, để thực hành Skills lập trình front-end. Hiện tại, tôi đang phát triển giao diện (front-end) cho một website bán máy tính, tập trung vào thiết kế trải nghiệm người dùng và bố cục hiển thị sản phẩm.`,
-            project2Title: 'App Books',
-            project2Desc: `Tôi đã phát triển một ứng dụng Windows Forms bằng C# để xây dựng giao diện người dùng cho một cửa hàng bán máy tính. Ứng dụng cho phép người dùng duyệt sản phẩm, xem thông số kỹ thuật và mô phỏng trải nghiệm mua hàng. Dự án tập trung vào thiết kế giao diện người dùng (UI/UX) và đóng vai trò như một nguyên mẫu cho phiên bản máy tính để bàn của một website thương mại điện tử.`,
-            projectLink: 'Check it out!',
+            projectsSubtitle: 'Tuyển tập các dự án Web Fullstack, Game Unity, Desktop .NET và Mobile Android từ GitHub của tôi — trải nghiệm chuyển cảnh mượt mà theo từng dự án.',
+            transitionLabel: 'Hiệu ứng:',
+            modeAuto: 'Đa hiệu ứng',
+            modeWipe: 'Màn quét',
+            modeIris: 'Vòng mở',
+            modeFlip: 'Lật 3D',
+            modeZoom: 'Thu phóng',
+            modeShutter: 'Màn trập',
+            filterAll: 'Tất cả',
+            filterWeb: 'Web',
+            filterGame: 'Game Unity',
+            filterDesktop: 'Desktop .NET',
+            filterMobile: 'Mobile',
+            btnDetails: 'Xem chi tiết',
+            btnSpotlight: 'Chiếu trên sân khấu',
+            btnSource: 'Mã nguồn GitHub',
+            btnLiveDemo: 'Xem bản Demo',
+            btnBackend: 'Backend API',
+            modalHighlightsTitle: 'Điểm nổi bật kỹ thuật',
+            modalTechTitle: 'Công nghệ sử dụng',
             myCvVn: 'My CV Vietnamese',
             myCvEng: 'My CV English',
-            footerText: '&copy; 2025 Nguyễn Đức Long. All rights reserved.',
+            footerText: '&copy; 2026 Nguyễn Đức Long. All rights reserved.',
+            categories: {
+                web: 'Web',
+                game: 'Game Unity',
+                desktop: 'Desktop .NET',
+                mobile: 'Mobile Android'
+            },
+            effectNames: {
+                wipe: 'Curtain Wipe',
+                iris: 'Iris Portal',
+                flip: '3D Stage Flip',
+                zoom: 'Depth Zoom Blur',
+                shutter: 'Cinema Shutter'
+            }
         },
         vn: {
             siteSlogan: 'Lập trình viên & Nhà phát triển Game',
@@ -46,18 +83,46 @@ document.addEventListener('DOMContentLoaded', () => {
             teamwork: 'Làm việc nhóm',
             communication: 'Giao tiếp',
             projectsTitle: 'Dự Án Nổi Bật',
-            project1Title: 'Website Máy Tính',
-            project1Desc: `Tôi đã phát triển và thiết kế một trang web sử dụng HTML, CSS, JavaScript và Bootstrap, được lưu trữ trên GitHub Pages, để thực hành các kỹ năng lập trình front-end. Hiện tại, tôi đang phát triển giao diện người dùng (front-end) cho một trang web bán máy tính, tập trung vào thiết kế trải nghiệm người dùng và bố cục sản phẩm.`,
-            project2Title: 'Ứng dụng Quản lý Sách',
-            project2Desc: `Tôi đã phát triển một ứng dụng Windows Forms bằng C# để xây dựng giao diện người dùng cho một cửa hàng sách. Ứng dụng này cho phép người dùng duyệt sản phẩm, xem thông số kỹ thuật và mô phỏng trải nghiệm mua hàng. Dự án tập trung vào thiết kế giao diện người dùng (UI/UX) và đóng vai trò như một nguyên mẫu cho phiên bản máy tính để bàn của một trang web thương mại điện tử.`,
-            projectLink: 'Xem chi tiết!',
+            projectsSubtitle: 'Khám phá 8 dự án thực tế về Web Fullstack, Game Unity, Desktop .NET và Mobile Android từ GitHub của tôi với nhiều hiệu ứng chuyển cảnh mượt mà.',
+            transitionLabel: 'Chuyển cảnh:',
+            modeAuto: 'Đa hiệu ứng',
+            modeWipe: 'Màn quét',
+            modeIris: 'Vòng mở',
+            modeFlip: 'Lật 3D',
+            modeZoom: 'Thu phóng',
+            modeShutter: 'Màn trập',
+            filterAll: 'Tất cả',
+            filterWeb: 'Web',
+            filterGame: 'Game Unity',
+            filterDesktop: 'Desktop .NET',
+            filterMobile: 'Mobile',
+            btnDetails: 'Xem chi tiết',
+            btnSpotlight: 'Chiếu trên sân khấu',
+            btnSource: 'Xem mã nguồn',
+            btnLiveDemo: 'Trải nghiệm trực tiếp',
+            btnBackend: 'API Backend',
+            modalHighlightsTitle: 'Điểm nổi bật kỹ thuật',
+            modalTechTitle: 'Công nghệ sử dụng',
             myCvVn: 'CV Tiếng Việt',
             myCvEng: 'CV Tiếng Anh',
-            footerText: '&copy; 2025 Nguyễn Đức Long. Đã đăng ký bản quyền.',
+            footerText: '&copy; 2026 Nguyễn Đức Long. Đã đăng ký bản quyền.',
+            categories: {
+                web: 'Ứng dụng Web',
+                game: 'Game Unity',
+                desktop: 'Phần mềm Desktop',
+                mobile: 'Ứng dụng Mobile'
+            },
+            effectNames: {
+                wipe: 'Màn quét chéo',
+                iris: 'Vòng mở tâm',
+                flip: 'Lật không gian 3D',
+                zoom: 'Thu phóng chiều sâu',
+                shutter: 'Màn trập điện ảnh'
+            }
         },
         en: {
             siteSlogan: 'Programmer & Game Developer',
-             navabout: 'About Me',
+            navabout: 'About Me',
             navskill: 'Skills',
             navproject: 'Projects',
             aboutMeTitle: 'About Me',
@@ -73,62 +138,1327 @@ document.addEventListener('DOMContentLoaded', () => {
             teamwork: 'Teamwork',
             communication: 'Communication',
             projectsTitle: 'Featured Projects',
-            project1Title: 'Computer Website',
-            project1Desc: `I developed and designed a website using HTML, CSS, JavaScript, and Bootstrap, hosted on GitHub Pages, to practice my front-end programming skills. I'm currently working on the user interface (front-end) for a computer sales website, focusing on user experience design and product layout.`,
-            project2Title: 'Book Management App',
-            project2Desc: `I developed a Windows Forms application using C# to create a user interface for a bookstore. The app allows users to browse products, view specifications, and simulate a shopping experience. This project focuses on UI/UX design and serves as a prototype for a desktop version of an e-commerce website.`,
-            projectLink: 'Check it out!',
+            projectsSubtitle: 'A curated showcase of my Fullstack Web, Unity Game, .NET Desktop, and Android Mobile projects from GitHub — crafted with fluid multi-mode scene transitions.',
+            transitionLabel: 'Transition:',
+            modeAuto: 'Auto Mix',
+            modeWipe: 'Curtain Wipe',
+            modeIris: 'Iris Portal',
+            modeFlip: '3D Flip',
+            modeZoom: 'Zoom Blur',
+            modeShutter: 'Shutter',
+            filterAll: 'All',
+            filterWeb: 'Web',
+            filterGame: 'Unity Games',
+            filterDesktop: '.NET Desktop',
+            filterMobile: 'Mobile',
+            btnDetails: 'Details',
+            btnSpotlight: 'Focus on Stage',
+            btnSource: 'GitHub Repo',
+            btnLiveDemo: 'Live Demo',
+            btnBackend: 'Backend API',
+            modalHighlightsTitle: 'Key Technical Highlights',
+            modalTechTitle: 'Tech Stack',
             myCvVn: 'My CV Vietnamese',
             myCvEng: 'My CV English',
-            footerText: '&copy; 2025 Nguyễn Đức Long. All rights reserved.',
+            footerText: '&copy; 2026 Nguyễn Đức Long. All rights reserved.',
+            categories: {
+                web: 'Web App',
+                game: 'Unity Game',
+                desktop: '.NET Desktop',
+                mobile: 'Android Mobile'
+            },
+            effectNames: {
+                wipe: 'Curtain Wipe',
+                iris: 'Iris Portal',
+                flip: '3D Stage Flip',
+                zoom: 'Depth Zoom Blur',
+                shutter: 'Cinema Shutter'
+            }
         }
     };
-    
-    // DOM elements
-    const langSelect = document.getElementById('lang-select');
-    const navToggle = document.querySelector('.nav-toggle');
-    const mainNav = document.querySelector('.main-nav');
 
-    // Function to update the page content based on the selected language (unchanged)
-    const updateContent = (lang) => {
-        const data = content[lang];
-        document.querySelector('.nav-about').innerHTML = data.navabout;
-        document.querySelector('.nav-skill').innerHTML = data.navskill;
-        document.querySelector('.nav-project').innerHTML = data.navproject;
-        document.querySelector('.site-slogan').innerHTML = data.siteSlogan;
-        document.querySelector('a[href="mycvvn.html"]').innerHTML = data.myCvVn;
-        document.querySelector('a[href="mycveng.html"]').innerHTML = data.myCvEng;
-        document.querySelector('#about .section-title').innerHTML = data.aboutMeTitle;
-        document.querySelector('.intro-role').innerHTML = data.introRole;
-        document.querySelector('.intro-desc').innerHTML = data.introDesc;
-        document.querySelector('#skills .section-title').innerHTML = data.skillsTitle;
-        document.querySelector('.skill-group:nth-child(1) h3').innerHTML = data.programmingLanguages;
-        document.querySelector('.skill-group:nth-child(2) h3').innerHTML = data.frontEnd;
-        document.querySelector('.skill-group:nth-child(3) h3').innerHTML = data.backEndDb;
-        document.querySelector('.skill-group:nth-child(4) h3').innerHTML = data.toolsSoftSkills;
-        document.querySelector('.skill-badge:nth-last-child(2)').innerHTML = `<i class="fas fa-users"></i> ${data.teamwork}`;
-        document.querySelector('.skill-badge:last-child').innerHTML = `<i class="fas fa-comments"></i> ${data.communication}`;
-        document.querySelector('#projects .section-title').innerHTML = data.projectsTitle;
-        document.querySelector('.project-card:nth-child(1) h3').innerHTML = data.project1Title;
-        document.querySelector('.project-card:nth-child(1) .project-desc').innerHTML = data.project1Desc;
-        document.querySelector('.project-card:nth-child(1) .project-link').innerHTML = data.projectLink;
-        document.querySelector('.project-card:nth-child(2) h3').innerHTML = data.project2Title;
-        document.querySelector('.project-card:nth-child(2) .project-desc').innerHTML = data.project2Desc;
-        document.querySelector('.project-card:nth-child(2) .project-link').innerHTML = data.projectLink;
-        document.querySelector('.footer-content span:first-child').innerHTML = data.footerText;
+    /* ==========================================================================
+       2. COMPLETE REAL PROJECTS CATALOG (from github.com/ducklong0210)
+       ========================================================================== */
+    const projectsData = [
+        {
+            id: 'vnuacare',
+            category: 'web',
+            year: '2026',
+            accent: '#0f766e',
+            accentSoft: 'rgba(15, 118, 110, 0.34)',
+            image: './assets/img/projects/vnuacare.jpg',
+            webp: null,
+            links: {
+                primary: { url: 'https://github.com/ducklong0210/VnuaCare-UI', type: 'source', labelKey: 'btnSource' },
+                extra: { url: 'https://github.com/ducklong0210/VnuaCare-API', icon: 'fas fa-server', labelKey: 'btnBackend' }
+            },
+            tech: [
+                { name: 'React 19', icon: 'devicon-react-original colored' },
+                { name: 'Vite 8', icon: 'devicon-vitejs-plain colored' },
+                { name: '.NET 9 API', icon: 'devicon-dotnetcore-plain colored' },
+                { name: 'C#', icon: 'devicon-csharp-plain colored' },
+                { name: 'SQL Server', icon: 'devicon-microsoftsqlserver-plain colored' }
+            ],
+            copy: {
+                default: {
+                    shortTitle: 'VnuaCare',
+                    title: 'VnuaCare — Quản Lý Sức Khỏe VNUA',
+                    desc: 'Hệ thống web fullstack quản trị và tra cứu hồ sơ khám sức khỏe định kỳ cho cán bộ, giảng viên Học viện Nông nghiệp Việt Nam. Xây dựng bằng React 19 + Vite 8 kết nối RESTful API .NET 9 và cơ sở dữ liệu SQL Server (24 bảng).',
+                    highlights: [
+                        'Kiến trúc 4-Layer rõ ràng giữa VnuaCare-UI (React 19) và VnuaCare-API (.NET 9).',
+                        'Xác thực JWT và phân quyền RBAC 3 lớp cho 4 vai trò người dùng.',
+                        'Tự động tính BMI, đánh giá huyết áp, xếp loại sức khỏe I–V và lưu độc lập 4 tab khám chuyên môn.'
+                    ]
+                },
+                vn: {
+                    shortTitle: 'VnuaCare',
+                    title: 'VnuaCare — Quản Lý Sức Khỏe VNUA',
+                    desc: 'Hệ thống web fullstack quản trị và tra cứu hồ sơ khám sức khỏe định kỳ cho cán bộ, giảng viên Học viện Nông nghiệp Việt Nam. Xây dựng bằng React 19 + Vite 8 kết nối RESTful API .NET 9 và cơ sở dữ liệu SQL Server (24 bảng).',
+                    highlights: [
+                        'Kiến trúc 4 tầng rõ ràng giữa VnuaCare-UI (React 19) và VnuaCare-API (.NET 9).',
+                        'Xác thực JWT kết hợp phân quyền RBAC 3 lớp cho 4 vai trò nghiệp vụ.',
+                        'Tự động tính BMI, đánh giá huyết áp, xếp loại sức khỏe I–V và lưu độc lập 4 tab khám.'
+                    ]
+                },
+                en: {
+                    shortTitle: 'VnuaCare',
+                    title: 'VnuaCare — Staff Health Records System',
+                    desc: 'A fullstack healthcare management web system for periodic checkup records of Vietnam National University of Agriculture staff. Built with React 19 + Vite 8 connected to a .NET 9 RESTful API and a 24-table SQL Server database.',
+                    highlights: [
+                        'Clean 4-Layer architecture across VnuaCare-UI (React 19) and VnuaCare-API (.NET 9).',
+                        'JWT authentication paired with 3-layer RBAC authorization across 4 distinct roles.',
+                        'Auto-computed BMI & blood pressure analysis, Type I–V classification, and 4 independent clinical tabs.'
+                    ]
+                }
+            }
+        },
+        {
+            id: 'dark-elf',
+            category: 'game',
+            year: '2026',
+            accent: '#6d28d9',
+            accentSoft: 'rgba(109, 40, 217, 0.34)',
+            image: './assets/img/projects/dark-elf.jpg',
+            webp: null,
+            links: {
+                primary: { url: 'https://github.com/ducklong0210/Dark-Elf', type: 'source', labelKey: 'btnSource' }
+            },
+            tech: [
+                { name: 'Unity', icon: 'devicon-unity-plain' },
+                { name: 'C#', icon: 'devicon-csharp-plain colored' },
+                { name: 'ShaderLab / HLSL', icon: 'fas fa-wand-magic-sparkles' }
+            ],
+            copy: {
+                default: {
+                    shortTitle: 'Dark Elf',
+                    title: "The Dark Elf's Descent",
+                    desc: 'Hành Trình Chạm Đáy Của Yêu Tinh Bóng Tối — tựa game hành động phiêu lưu xây dựng trên Unity và C# với nhiều bản đồ (Map1–Map3), hệ thống chiến đấu, kỹ năng, vũ khí, cửa hàng và hiệu ứng hình ảnh CFXR.',
+                    highlights: [
+                        'Cấu trúc module gameplay hoàn chỉnh: Player, Enemies, Weapons, Projectiles, Skill & Shop.',
+                        'Hỗ trợ hệ thống túi đồ (Bag/Inventory), thu thập xu, lưu tiến trình DataPersistence và âm thanh.',
+                        'Đa cảnh chuyển màn mượt mà (Launch, Loading, MenuNew, MapMain, Map1–Map3).'
+                    ]
+                },
+                vn: {
+                    shortTitle: 'Dark Elf',
+                    title: "The Dark Elf's Descent",
+                    desc: 'Hành Trình Chạm Đáy Của Yêu Tinh Bóng Tối — tựa game hành động phiêu lưu xây dựng trên Unity và C# với nhiều bản đồ (Map1–Map3), hệ thống chiến đấu, kỹ năng, vũ khí, cửa hàng và hiệu ứng hình ảnh CFXR.',
+                    highlights: [
+                        'Cấu trúc mã nguồn gameplay theo module: Nhân vật, Quái vật, Vũ khí, Kỹ năng và Cửa hàng.',
+                        'Tích hợp túi đồ (Inventory), lưu dữ liệu DataPersistence, Joystick và quản lý âm thanh.',
+                        'Chuyển cảnh liền mạch qua các màn chơi Launch, Loading, MenuNew, MapMain và Map1–Map3.'
+                    ]
+                },
+                en: {
+                    shortTitle: 'Dark Elf',
+                    title: "The Dark Elf's Descent",
+                    desc: 'An atmospheric 2D action-adventure indie game built with Unity and C#, featuring multi-map exploration (Map1–Map3), combat weapons, skills, inventory & shop systems, data persistence, and CFXR visual effects.',
+                    highlights: [
+                        'Modular C# architecture covering Player, Enemies, Weapons, Projectiles, Skills, and Shop.',
+                        'Integrated Bag/Inventory UI, coin progression, DataPersistence save system, and AudioManager.',
+                        'Structured scene flow across Launch, Loading, MenuNew, MapMain, and Map1–Map3.'
+                    ]
+                }
+            }
+        },
+        {
+            id: 'heroversion',
+            category: 'game',
+            year: '2026',
+            accent: '#0369a1',
+            accentSoft: 'rgba(3, 105, 161, 0.34)',
+            image: './assets/img/projects/heroversion.jpg',
+            webp: null,
+            links: {
+                primary: { url: 'https://github.com/ducklong0210/HeroVersion', type: 'source', labelKey: 'btnSource' }
+            },
+            tech: [
+                { name: 'Unity URP 2D', icon: 'devicon-unity-plain' },
+                { name: 'C#', icon: 'devicon-csharp-plain colored' },
+                { name: 'ShaderLab', icon: 'fas fa-layer-group' }
+            ],
+            copy: {
+                default: {
+                    shortTitle: 'HeroVersion',
+                    title: 'HeroVersion — 2D Action Platformer',
+                    desc: 'Trò chơi đi cảnh 2D (Action Platformer) phát triển trên Unity URP 2D và C#, mang đến cảm giác điều khiển linh hoạt với nhiều màn chơi, nền tảng di động, kẻ địch và hệ thống chuyển màn mượt mà.',
+                    highlights: [
+                        'Điều khiển nhân vật mượt mà với PlayerController, phát hiện va chạm chính xác (PlayerCollision).',
+                        'Cơ chế màn chơi đa dạng gồm nền tảng chuyển động (MovingPlatforms), kẻ địch và cổng NextLevel.',
+                        'Tích hợp GameManager, AudioManager và Menu chuyển cảnh trên pipeline URP 2D.'
+                    ]
+                },
+                vn: {
+                    shortTitle: 'HeroVersion',
+                    title: 'HeroVersion — Game Đi Cảnh 2D',
+                    desc: 'Trò chơi đi cảnh 2D (Action Platformer) phát triển trên Unity URP 2D và C#, mang đến cảm giác điều khiển linh hoạt với nhiều màn chơi, nền tảng di động, kẻ địch và hệ thống chuyển màn mượt mà.',
+                    highlights: [
+                        'Điều khiển nhân vật nhạy bén (PlayerController) kết hợp xử lý va chạm chính xác.',
+                        'Thiết kế màn chơi đa tầng với nền tảng di động (MovingPlatforms), kẻ địch và cổng qua màn.',
+                        'Quản lý trạng thái game, âm thanh và menu mượt mà trên Unity URP 2D.'
+                    ]
+                },
+                en: {
+                    shortTitle: 'HeroVersion',
+                    title: 'HeroVersion — 2D Action Platformer',
+                    desc: 'A crisp 2D side-scrolling platformer built on Unity URP 2D and C#, featuring responsive player controls, moving platforms, enemy patrols, audio feedback, and multi-level progression.',
+                    highlights: [
+                        'Responsive character movement and collision handling via PlayerController & PlayerCollision.',
+                        'Dynamic platforming elements including MovingPlatforms, enemies, and NextLevel portals.',
+                        'Complete GameManager, AudioManager, and menu scene transitions built with URP 2D.'
+                    ]
+                }
+            }
+        },
+        {
+            id: 'block-puzzle',
+            category: 'game',
+            year: '2026',
+            accent: '#b45309',
+            accentSoft: 'rgba(180, 83, 9, 0.3)',
+            image: './assets/img/projects/block-puzzle.jpg',
+            webp: null,
+            links: {
+                primary: { url: 'https://github.com/ducklong0210/Puzzle', type: 'source', labelKey: 'btnSource' }
+            },
+            tech: [
+                { name: 'Unity', icon: 'devicon-unity-plain' },
+                { name: 'C#', icon: 'devicon-csharp-plain colored' },
+                { name: 'ShaderLab', icon: 'fas fa-cubes' }
+            ],
+            copy: {
+                default: {
+                    shortTitle: 'Block Puzzle',
+                    title: 'Block Puzzle — Game Xếp Khối Unity',
+                    desc: 'Game giải đố xếp khối theo cơ chế Polyomino được xây dựng bằng Unity và C#. Tập trung vào thuật toán bảng lưới (Board/Cell), sinh hình khối đa dạng và phản hồi trực quan khi ghi điểm.',
+                    highlights: [
+                        'Thiết kế hệ thống bảng lưới Board & Cell tối ưu kiểm tra vị trí đặt khối hợp lệ.',
+                        'Quản lý tập khối đa dạng thông qua cấu trúc Polyominos, Block và Blocks.',
+                        'Tối ưu hiệu năng 2D với Unity URP giúp trải nghiệm kéo thả mượt mà.'
+                    ]
+                },
+                vn: {
+                    shortTitle: 'Block Puzzle',
+                    title: 'Block Puzzle — Game Xếp Khối Unity',
+                    desc: 'Game giải đố xếp khối theo cơ chế Polyomino được xây dựng bằng Unity và C#. Tập trung vào thuật toán bảng lưới (Board/Cell), sinh hình khối đa dạng và phản hồi trực quan khi ghi điểm.',
+                    highlights: [
+                        'Hệ thống bảng lưới Board & Cell xử lý kiểm tra va chạm và xóa hàng/cột chính xác.',
+                        'Định nghĩa đa dạng hình khối xếp hình bằng module Polyominos, Block và Blocks.',
+                        'Vận hành nhẹ, phản hồi nhanh trên Unity URP 2D.'
+                    ]
+                },
+                en: {
+                    shortTitle: 'Block Puzzle',
+                    title: 'Block Puzzle — Polyomino Unity Game',
+                    desc: 'A clean polyomino block-matching puzzle game developed in Unity and C#, built around a modular grid system (Board & Cell) and custom shape definitions for fluid drag-and-clear gameplay.',
+                    highlights: [
+                        'Grid validation and line-clearing mechanics built with clean Board & Cell scripts.',
+                        'Extensible block-shape catalog powered by Polyominos, Block, and Blocks components.',
+                        'Lightweight Unity URP 2D rendering for smooth, responsive puzzle interaction.'
+                    ]
+                }
+            }
+        },
+        {
+            id: 'qlbansach',
+            category: 'desktop',
+            year: '2026',
+            accent: '#be123c',
+            accentSoft: 'rgba(190, 18, 60, 0.3)',
+            image: './assets/img/jpg/app-books.jpg',
+            webp: './assets/img/webp/app-books.webp',
+            links: {
+                primary: { url: 'https://github.com/ducklong0210/QLBanSach', type: 'source', labelKey: 'btnSource' }
+            },
+            tech: [
+                { name: 'C#', icon: 'devicon-csharp-plain colored' },
+                { name: '.NET WinForms', icon: 'devicon-windows8-plain colored' },
+                { name: 'SQL Server', icon: 'devicon-microsoftsqlserver-plain colored' }
+            ],
+            copy: {
+                default: {
+                    shortTitle: 'QLBanSach',
+                    title: 'App Books — Quản Lý Bán Sách (.NET)',
+                    desc: 'Ứng dụng desktop Windows Forms phát triển bằng C# (.NET Framework) kết nối SQL Server, hỗ trợ quản lý kho sách, khách hàng, đơn hàng và thống kê doanh thu với giao diện trực quan.',
+                    highlights: [
+                        'Quản lý đầy đủ danh mục sách, thông tin khách hàng và lịch sử đơn hàng.',
+                        'Tích hợp đăng nhập phân quyền, tìm kiếm nhanh và báo cáo doanh thu trực quan.',
+                        'Kết nối cơ sở dữ liệu SQL Server ổn định qua App.config.'
+                    ]
+                },
+                vn: {
+                    shortTitle: 'QLBanSach',
+                    title: 'Ứng Dụng Quản Lý Bán Sách (QLBanSach)',
+                    desc: 'Ứng dụng desktop Windows Forms phát triển bằng C# (.NET Framework) kết nối SQL Server, hỗ trợ quản lý kho sách, khách hàng, đơn hàng và thống kê doanh thu với giao diện trực quan.',
+                    highlights: [
+                        'Quản lý đồng bộ đầu sách, khách hàng, giỏ hàng và hóa đơn bán hàng.',
+                        'Có màn hình đăng nhập bảo mật, tìm kiếm nhanh và thống kê doanh thu.',
+                        'Kết nối cơ sở dữ liệu SQL Server cấu hình linh hoạt trên Windows.'
+                    ]
+                },
+                en: {
+                    shortTitle: 'Book Store App',
+                    title: 'QLBanSach — Bookstore Management App',
+                    desc: 'A C# .NET Windows Forms desktop application backed by SQL Server for managing bookstore inventory, customers, orders, and sales analytics through a clean user interface.',
+                    highlights: [
+                        'End-to-end management of book catalog, customer records, and sales orders.',
+                        'Includes secure sign-in workflow, quick search, and revenue reporting.',
+                        'Configurable SQL Server database integration built for Windows desktops.'
+                    ]
+                }
+            }
+        },
+        {
+            id: 'website-computer',
+            category: 'web',
+            year: '2024',
+            accent: '#1d4ed8',
+            accentSoft: 'rgba(29, 78, 216, 0.34)',
+            image: './assets/img/jpg/Website-Computer.jpg',
+            webp: './assets/img/webp/Website-Computer.webp',
+            links: {
+                primary: { url: 'https://ducklong0210.github.io/shoppc/banhangonl/', type: 'demo', labelKey: 'btnLiveDemo' },
+                extra: { url: 'https://github.com/ducklong0210/shoppc', icon: 'fab fa-github', labelKey: 'btnSource' }
+            },
+            tech: [
+                { name: 'HTML5', icon: 'devicon-html5-plain-wordmark colored' },
+                { name: 'CSS3', icon: 'devicon-css3-plain-wordmark colored' },
+                { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
+                { name: 'Bootstrap', icon: 'devicon-bootstrap-plain colored' }
+            ],
+            copy: {
+                default: {
+                    shortTitle: 'ShopPC Web',
+                    title: 'Website Computer — ShopPC E-Commerce',
+                    desc: 'Trang web thương mại điện tử bán máy tính, laptop và linh kiện công nghệ xây dựng bằng HTML5, CSS3, JavaScript và Bootstrap, triển khai trực tiếp trên GitHub Pages với trải nghiệm mua sắm trực quan.',
+                    highlights: [
+                        'Giao diện danh mục sản phẩm đa dạng: Laptop gaming, văn phòng, PC lắp ráp & linh kiện.',
+                        'Banner khuyến mãi động, thẻ sản phẩm rõ thông số, giá bán và nút thao tác nhanh.',
+                        'Triển khai trực tuyến miễn phí và truy cập nhanh qua GitHub Pages.'
+                    ]
+                },
+                vn: {
+                    shortTitle: 'ShopPC Web',
+                    title: 'Website Bán Máy Tính (ShopPC)',
+                    desc: 'Trang web thương mại điện tử bán máy tính, laptop và linh kiện công nghệ xây dựng bằng HTML5, CSS3, JavaScript và Bootstrap, triển khai trực tiếp trên GitHub Pages với trải nghiệm mua sắm trực quan.',
+                    highlights: [
+                        'Bố cục danh mục sản phẩm khoa học: Laptop gaming, văn phòng, PC và phụ kiện.',
+                        'Thiết kế banner khuyến mãi nổi bật, hiển thị rõ giá bán và đánh giá sản phẩm.',
+                        'Triển khai trực tuyến ổn định ngay trên GitHub Pages.'
+                    ]
+                },
+                en: {
+                    shortTitle: 'ShopPC Web',
+                    title: 'Website Computer — ShopPC Storefront',
+                    desc: 'An e-commerce front-end storefront for laptops, PCs, and hardware accessories crafted with HTML5, CSS3, JavaScript, and Bootstrap, deployed live on GitHub Pages.',
+                    highlights: [
+                        'Organized multi-category navigation covering gaming laptops, desktops, and components.',
+                        'Promotional hero carousel, structured product cards, pricing badges, and quick actions.',
+                        'Hosted live on GitHub Pages with clean responsive storefront layout.'
+                    ]
+                }
+            }
+        },
+        {
+            id: 'electronics-store',
+            category: 'desktop',
+            year: '2025',
+            accent: '#4338ca',
+            accentSoft: 'rgba(67, 56, 202, 0.34)',
+            image: './assets/img/projects/electronics-store.jpg',
+            webp: null,
+            links: {
+                primary: { url: 'https://github.com/ducklong0210/XDPTPM_QLCHBTBDT', type: 'source', labelKey: 'btnSource' }
+            },
+            tech: [
+                { name: 'C#', icon: 'devicon-csharp-plain colored' },
+                { name: '.NET WinForms', icon: 'devicon-windows8-plain colored' },
+                { name: 'SQL Server', icon: 'devicon-microsoftsqlserver-plain colored' }
+            ],
+            copy: {
+                default: {
+                    shortTitle: 'QL Thiết Bị',
+                    title: 'Quản Lý Cửa Hàng Thiết Bị Điện Tử',
+                    desc: 'Phần mềm quản lý bán hàng thiết bị điện tử xây dựng trên C# .NET Framework WinForms (đồ án Xây dựng & Phát triển Phần mềm), hỗ trợ quản trị nhân viên, kho hàng, hóa đơn và thống kê.',
+                    highlights: [
+                        'Phân hệ chức năng đầy đủ: Đăng nhập, Admin, Nhân viên, Sản phẩm và Đơn hàng.',
+                        'Theo dõi trạng thái đơn hàng theo thời gian thực và xem/in chi tiết hóa đơn (XemHoaDonForm).',
+                        'Màn hình thống kê doanh thu hỗ trợ quản lý cửa hàng nắm bắt hiệu quả kinh doanh.'
+                    ]
+                },
+                vn: {
+                    shortTitle: 'QL Thiết Bị',
+                    title: 'Quản Lý Cửa Hàng Thiết Bị Điện Tử',
+                    desc: 'Phần mềm quản lý bán hàng thiết bị điện tử xây dựng trên C# .NET Framework WinForms (đồ án Xây dựng & Phát triển Phần mềm), hỗ trợ quản trị nhân viên, kho hàng, hóa đơn và thống kê.',
+                    highlights: [
+                        'Phân hệ nghiệp vụ đầy đủ: Đăng nhập, Quản trị, Nhân viên, Sản phẩm và Đơn hàng.',
+                        'Quản lý trạng thái đơn hàng và tích hợp biểu mẫu xem hóa đơn chi tiết.',
+                        'Hệ thống thống kê doanh số trực quan giúp theo dõi hoạt động bán hàng.'
+                    ]
+                },
+                en: {
+                    shortTitle: 'Electronics POS',
+                    title: 'Electronics Store Management System',
+                    desc: 'A C# .NET Framework Windows Forms management application for electronics retail stores, supporting staff administration, inventory control, order tracking, invoicing, and revenue analytics.',
+                    highlights: [
+                        'Complete operational views: Login, Admin, Staff (NhanVien), Products, and Orders.',
+                        'Order status workflow paired with dedicated invoice preview forms (XemHoaDonForm).',
+                        'Built-in revenue statistics view (ThongKe) backed by centralized DB connection.'
+                    ]
+                }
+            }
+        },
+        {
+            id: 'petcare-mobile',
+            category: 'mobile',
+            year: '2025',
+            accent: '#0e7490',
+            accentSoft: 'rgba(14, 116, 144, 0.34)',
+            image: './assets/img/projects/petcare-mobile.jpg',
+            webp: null,
+            links: {
+                primary: { url: 'https://github.com/ducklong0210/AppMobile', type: 'source', labelKey: 'btnSource' }
+            },
+            tech: [
+                { name: 'Java', icon: 'devicon-java-plain colored' },
+                { name: 'Android Studio', icon: 'devicon-androidstudio-plain colored' },
+                { name: 'SQL / SQLite', icon: 'devicon-sqlite-plain colored' }
+            ],
+            copy: {
+                default: {
+                    shortTitle: 'Thú Cưng App',
+                    title: 'Thú Cưng — Ứng Dụng Android (AppMobile)',
+                    desc: 'Ứng dụng di động Android viết bằng Java trên Android Studio cho chủ đề chăm sóc & quản lý thú cưng, áp dụng kiến trúc Fragment & ViewModel kèm cơ sở dữ liệu SQL.',
+                    highlights: [
+                        'Tổ chức luồng xác thực LoginActivity kết hợp LoginRepository & LoginDataSource.',
+                        'Điều hướng đa màn hình với HomeFragment, DashboardFragment và NotificationsFragment.',
+                        'Thiết kế theo mô hình ViewModel tách biệt dữ liệu và giao diện Android.'
+                    ]
+                },
+                vn: {
+                    shortTitle: 'Thú Cưng App',
+                    title: 'Thú Cưng — Ứng Dụng Android (AppMobile)',
+                    desc: 'Ứng dụng di động Android viết bằng Java trên Android Studio cho chủ đề chăm sóc & quản lý thú cưng, áp dụng kiến trúc Fragment & ViewModel kèm cơ sở dữ liệu SQL.',
+                    highlights: [
+                        'Luồng đăng nhập hoàn chỉnh với LoginActivity, LoginRepository và LoginDataSource.',
+                        'Thanh điều hướng mượt giữa 3 màn hình: Trang chủ, Bảng điều khiển và Thông báo.',
+                        'Áp dụng mô hình Fragment + ViewModel kèm cấu trúc cơ sở dữ liệu thú cưng (SQL).'
+                    ]
+                },
+                en: {
+                    shortTitle: 'Pet Care App',
+                    title: 'Pet Care — Android Mobile Application',
+                    desc: 'A native Android mobile application developed in Java with Android Studio for pet care services, structured with Fragment & ViewModel architecture and SQL database schema.',
+                    highlights: [
+                        'Structured authentication flow using LoginActivity, LoginRepository, and LoginDataSource.',
+                        'Bottom-navigation experience across Home, Dashboard, and Notifications fragments.',
+                        'Clean separation of UI and state using Android ViewModel components and SQL storage.'
+                    ]
+                }
+            }
+        }
+    ];
+
+    /* ==========================================================================
+       3. STATE & DOM REFERENCES
+       ========================================================================== */
+    const state = {
+        lang: 'default',
+        activeIndex: 0,
+        transitionMode: 'auto', // auto | wipe | iris | flip | zoom | shutter
+        autoCycleStep: 0,
+        activeFilter: 'all',
+        autoplay: !prefersReducedMotion,
+        autoplayDuration: 6200,
+        isStageHovered: false,
+        isStageVisible: true,
+        modalOpen: false,
+        modalIndex: 0,
+        lastFocusedEl: null
     };
-    
-    // Add event listener to the dropdown menu (unchanged)
-    langSelect.addEventListener('change', (event) => {
-        const selectedLang = event.target.value;
-        updateContent(selectedLang);
+
+    const effectOrder = ['wipe', 'iris', 'flip', 'zoom', 'shutter'];
+    let autoplayRafId = null;
+    let autoplayStartTs = 0;
+    let autoplayPausedElapsed = 0;
+    let isAnimatingStage = false;
+    let stageAnimTimer = null;
+
+    const els = {
+        siteContent: document.querySelector('.site-content'),
+        header: document.querySelector('.main-header'),
+        scrollBar: document.getElementById('scroll-progress-bar'),
+        curtain: document.getElementById('section-curtain'),
+        langSelect: document.getElementById('lang-select'),
+        navToggle: document.querySelector('.nav-toggle'),
+        mainNav: document.querySelector('.main-nav'),
+        navLinks: document.querySelectorAll('.main-nav .nav-link[data-section]'),
+
+        stage: document.getElementById('project-stage'),
+        stageViewport: document.getElementById('stage-media-viewport'),
+        stageLayerPrev: document.getElementById('stage-layer-prev'),
+        stageLayerCurr: document.getElementById('stage-layer-curr'),
+        stageCurrImg: document.getElementById('stage-curr-img'),
+        stageEffectTag: document.getElementById('stage-effect-tag'),
+        stageCounter: document.getElementById('stage-counter'),
+        stageCategory: document.getElementById('stage-category'),
+        stageYear: document.getElementById('stage-year'),
+        stageInfoInner: document.getElementById('stage-info-inner'),
+        stageTitle: document.getElementById('stage-title'),
+        stageDesc: document.getElementById('stage-desc'),
+        stageHighlights: document.getElementById('stage-highlights'),
+        stageTechList: document.getElementById('stage-tech-list'),
+        stageActions: document.getElementById('stage-actions'),
+        stagePrevBtn: document.getElementById('stage-prev-btn'),
+        stageNextBtn: document.getElementById('stage-next-btn'),
+        stageAutoplayBtn: document.getElementById('stage-autoplay-btn'),
+        stageProgressFill: document.getElementById('stage-progress-fill'),
+        stageFilmstrip: document.getElementById('stage-filmstrip'),
+        modeButtons: document.querySelectorAll('#transition-mode-buttons .mode-btn'),
+
+        filterTabsWrap: document.getElementById('project-filter-tabs'),
+        filterTabs: document.querySelectorAll('#project-filter-tabs .filter-tab'),
+        filterIndicator: document.getElementById('filter-active-indicator'),
+        projectsGrid: document.getElementById('projects-grid'),
+
+        modal: document.getElementById('project-modal'),
+        modalDialog: document.getElementById('project-modal-dialog'),
+        modalContent: document.getElementById('modal-scene-content'),
+        modalCloseBtn: document.getElementById('modal-close-btn'),
+        modalPrevBtn: document.getElementById('modal-prev-btn'),
+        modalNextBtn: document.getElementById('modal-next-btn'),
+        modalImg: document.getElementById('modal-img'),
+        modalCounter: document.getElementById('modal-counter'),
+        modalCat: document.getElementById('modal-cat'),
+        modalYear: document.getElementById('modal-year'),
+        modalTitle: document.getElementById('modal-title'),
+        modalDesc: document.getElementById('modal-desc'),
+        modalHighlights: document.getElementById('modal-highlights'),
+        modalTech: document.getElementById('modal-tech'),
+        modalActions: document.getElementById('modal-actions')
+    };
+
+    const padTwo = (n) => String(n).padStart(2, '0');
+    const getCopy = () => uiCopy[state.lang] || uiCopy.default;
+    const getProjectCopy = (project) => project.copy[state.lang] || project.copy.default;
+
+    /* ==========================================================================
+       4. RENDER GALLERY CARDS & STAGE FILMSTRIP
+       ========================================================================== */
+    function renderFilmstrip() {
+        if (!els.stageFilmstrip) return;
+        const fragment = document.createDocumentFragment();
+        projectsData.forEach((project, idx) => {
+            const pCopy = getProjectCopy(project);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'filmstrip-item' + (idx === state.activeIndex ? ' is-active' : '');
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', idx === state.activeIndex ? 'true' : 'false');
+            btn.dataset.index = String(idx);
+            btn.innerHTML = `
+                <div class="filmstrip-thumb">
+                    <img src="${project.image}" alt="${pCopy.title}" loading="lazy" />
+                </div>
+                <span class="filmstrip-label">${padTwo(idx + 1)}. ${pCopy.shortTitle}</span>
+            `;
+            btn.addEventListener('click', () => {
+                if (idx === state.activeIndex) return;
+                const dir = idx > state.activeIndex ? 'next' : 'prev';
+                goToScene(idx, dir);
+            });
+            fragment.appendChild(btn);
+        });
+        els.stageFilmstrip.innerHTML = '';
+        els.stageFilmstrip.appendChild(fragment);
+    }
+
+    function updateFilmstripActive() {
+        const items = els.stageFilmstrip.querySelectorAll('.filmstrip-item');
+        items.forEach((item, idx) => {
+            const active = idx === state.activeIndex;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active && els.stageFilmstrip.scrollWidth > els.stageFilmstrip.clientWidth) {
+                item.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+            }
+        });
+    }
+
+    function renderProjectCards() {
+        if (!els.projectsGrid) return;
+        const copy = getCopy();
+        const fragment = document.createDocumentFragment();
+
+        projectsData.forEach((project, idx) => {
+            const pCopy = getProjectCopy(project);
+            const catLabel = copy.categories[project.category] || project.category;
+            const matchesFilter = state.activeFilter === 'all' || project.category === state.activeFilter;
+
+            const card = document.createElement('article');
+            card.className = 'project-card' +
+                (idx === state.activeIndex ? ' is-stage-current' : '') +
+                (matchesFilter ? '' : ' is-hidden');
+            card.dataset.projectId = project.id;
+            card.dataset.category = project.category;
+            card.dataset.index = String(idx);
+            card.setAttribute('tabindex', '0');
+
+            const mediaMarkup = project.webp
+                ? `<picture>
+                       <source type="image/webp" srcset="${project.webp}" />
+                       <img src="${project.image}" alt="${pCopy.title}" loading="lazy" />
+                   </picture>`
+                : `<img src="${project.image}" alt="${pCopy.title}" loading="lazy" />`;
+
+            const techIcons = project.tech
+                .map((t) => `<i class="${t.icon}" title="${t.name}" aria-hidden="true"></i>`)
+                .join('');
+
+            const primaryIcon = project.links.primary.type === 'demo' ? 'fas fa-arrow-up-right-from-square' : 'fab fa-github';
+
+            card.innerHTML = `
+                <div class="card-media">
+                    ${mediaMarkup}
+                    <span class="card-badge">${catLabel}</span>
+                    <span class="card-year">${project.year}</span>
+                    <button type="button" class="card-stage-pin" title="${copy.btnSpotlight}" aria-label="${copy.btnSpotlight}: ${pCopy.title}">
+                        <i class="fas fa-film" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <h3>${pCopy.title}</h3>
+                    <div class="project-tech" aria-label="${project.tech.map((t) => t.name).join(', ')}">
+                        ${techIcons}
+                    </div>
+                    <p class="project-desc">${pCopy.desc}</p>
+                    <div class="card-actions">
+                        <button type="button" class="card-detail-btn" data-open-modal="${idx}">
+                            <i class="fas fa-expand" aria-hidden="true"></i>
+                            <span>${copy.btnDetails}</span>
+                        </button>
+                        <a class="project-link" target="_blank" rel="noopener noreferrer" href="${project.links.primary.url}">
+                            <i class="${primaryIcon}" aria-hidden="true"></i>
+                            <span>${copy[project.links.primary.labelKey]}</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            // Clicking the pin jumps the Spotlight Stage directly to this project with scene transition
+            const pinBtn = card.querySelector('.card-stage-pin');
+            pinBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const dir = idx >= state.activeIndex ? 'next' : 'prev';
+                goToScene(idx, dir);
+                els.stage.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+            });
+
+            // Clicking Details or the card opens the Project Scene Inspector Modal
+            const detailBtn = card.querySelector('.card-detail-btn');
+            detailBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openModal(idx, detailBtn);
+            });
+
+            const extLink = card.querySelector('.project-link');
+            extLink.addEventListener('click', (e) => e.stopPropagation());
+
+            card.addEventListener('click', () => openModal(idx, card));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModal(idx, card);
+                }
+            });
+
+            // Subtle 3D tilt + pointer spotlight glare on fine-pointer desktops
+            if (isFinePointer && !prefersReducedMotion) {
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width;
+                    const py = (e.clientY - rect.top) / rect.height;
+                    const rotY = (px - 0.5) * 8;
+                    const rotX = (0.5 - py) * 7;
+                    card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+                    card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+                    card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
+                });
+                card.addEventListener('pointerleave', () => {
+                    card.style.transform = '';
+                });
+            }
+
+            fragment.appendChild(card);
+        });
+
+        els.projectsGrid.innerHTML = '';
+        els.projectsGrid.appendChild(fragment);
+        updateFilterCounts();
+    }
+
+    function updateFilterCounts() {
+        const counts = { all: projectsData.length, web: 0, game: 0, desktop: 0, mobile: 0 };
+        projectsData.forEach((p) => {
+            if (counts[p.category] !== undefined) counts[p.category] += 1;
+        });
+        document.querySelectorAll('.filter-count[data-count]').forEach((badge) => {
+            const key = badge.dataset.count;
+            if (counts[key] !== undefined) badge.textContent = String(counts[key]);
+        });
+    }
+
+    function syncActiveCardHighlight() {
+        const cards = els.projectsGrid.querySelectorAll('.project-card');
+        cards.forEach((card) => {
+            card.classList.toggle('is-stage-current', Number(card.dataset.index) === state.activeIndex);
+        });
+    }
+
+    /* ==========================================================================
+       5. CINEMATIC SPOTLIGHT STAGE SCENE TRANSITIONS
+       ========================================================================== */
+    function resolveEffectKey() {
+        if (state.transitionMode !== 'auto') return state.transitionMode;
+        const chosen = effectOrder[state.autoCycleStep % effectOrder.length];
+        state.autoCycleStep += 1;
+        return chosen;
+    }
+
+    function renderStageContent(index, animateDirection = null, chosenEffect = null) {
+        const project = projectsData[index];
+        const copy = getCopy();
+        const pCopy = getProjectCopy(project);
+
+        // Update ambient scene color tokens
+        els.stage.style.setProperty('--pm-scene-accent', project.accent);
+        els.stage.style.setProperty('--pm-scene-accent-soft', project.accentSoft);
+
+        // Top metadata
+        els.stageCounter.textContent = `${padTwo(index + 1)} / ${padTwo(projectsData.length)}`;
+        els.stageCategory.textContent = copy.categories[project.category] || project.category;
+        els.stageYear.textContent = project.year;
+
+        // Current effect tag
+        const effectKey = chosenEffect || (state.transitionMode === 'auto' ? effectOrder[0] : state.transitionMode);
+        els.stageEffectTag.textContent = copy.effectNames[effectKey] || effectKey;
+
+        // Image source
+        els.stageCurrImg.src = project.image;
+        els.stageCurrImg.alt = pCopy.title;
+
+        // Text & highlights
+        els.stageTitle.textContent = pCopy.title;
+        els.stageDesc.textContent = pCopy.desc;
+        els.stageHighlights.innerHTML = pCopy.highlights
+            .map((item) => `<li><i class="fas fa-circle-check" aria-hidden="true"></i><span>${item}</span></li>`)
+            .join('');
+
+        els.stageTechList.innerHTML = project.tech
+            .map((t) => `<span class="stage-tech-pill"><i class="${t.icon}" aria-hidden="true"></i> ${t.name}</span>`)
+            .join('');
+
+        // Actions
+        const primaryIcon = project.links.primary.type === 'demo' ? 'fas fa-arrow-up-right-from-square' : 'fab fa-github';
+        let actionsHtml = `
+            <a class="stage-btn stage-btn-primary" target="_blank" rel="noopener noreferrer" href="${project.links.primary.url}">
+                <i class="${primaryIcon}" aria-hidden="true"></i>
+                <span>${copy[project.links.primary.labelKey]}</span>
+            </a>
+        `;
+        if (project.links.extra) {
+            actionsHtml += `
+                <a class="stage-btn stage-btn-ghost" target="_blank" rel="noopener noreferrer" href="${project.links.extra.url}">
+                    <i class="${project.links.extra.icon}" aria-hidden="true"></i>
+                    <span>${copy[project.links.extra.labelKey]}</span>
+                </a>
+            `;
+        }
+        actionsHtml += `
+            <button type="button" class="stage-btn stage-btn-secondary" id="stage-open-modal-btn">
+                <i class="fas fa-expand" aria-hidden="true"></i>
+                <span>${copy.btnDetails}</span>
+            </button>
+        `;
+        els.stageActions.innerHTML = actionsHtml;
+
+        const openBtn = document.getElementById('stage-open-modal-btn');
+        if (openBtn) {
+            openBtn.addEventListener('click', () => openModal(index, openBtn));
+        }
+
+        // Directional kinetic typography entrance
+        if (animateDirection && !prefersReducedMotion) {
+            els.stageInfoInner.classList.remove('is-entering-next', 'is-entering-prev');
+            void els.stageInfoInner.offsetWidth;
+            els.stageInfoInner.classList.add(animateDirection === 'next' ? 'is-entering-next' : 'is-entering-prev');
+        }
+
+        updateFilmstripActive();
+        syncActiveCardHighlight();
+    }
+
+    function clearStageAnimationClasses() {
+        const classes = Array.from(els.stageViewport.classList).filter((c) => c.startsWith('anim-') || c === 'is-animating');
+        classes.forEach((c) => els.stageViewport.classList.remove(c));
+    }
+
+    function goToScene(nextIndex, direction = 'next') {
+        const total = projectsData.length;
+        const normalized = ((nextIndex % total) + total) % total;
+        if (normalized === state.activeIndex && !isAnimatingStage) return;
+
+        const prevProject = projectsData[state.activeIndex];
+        const effectKey = resolveEffectKey();
+
+        state.activeIndex = normalized;
+        resetAutoplayClock();
+
+        if (prefersReducedMotion) {
+            renderStageContent(normalized, null, effectKey);
+            return;
+        }
+
+        // Prepare overlapping previous layer for seamless zero-flash transition
+        const prevImgEl = els.stageLayerPrev.querySelector('img');
+        if (prevImgEl) prevImgEl.src = prevProject.image;
+
+        clearStageAnimationClasses();
+        if (stageAnimTimer) clearTimeout(stageAnimTimer);
+
+        renderStageContent(normalized, direction, effectKey);
+
+        // Force reflow so rapid consecutive clicks interrupt and restart smoothly
+        void els.stageViewport.offsetWidth;
+        isAnimatingStage = true;
+        els.stageViewport.classList.add('is-animating', `anim-${effectKey}-${direction}`);
+
+        stageAnimTimer = setTimeout(() => {
+            clearStageAnimationClasses();
+            isAnimatingStage = false;
+        }, 700);
+    }
+
+    /* ==========================================================================
+       6. AUTOPLAY PROGRESS LOOP (Pauses on hover, modal, hidden tab, offscreen)
+       ========================================================================== */
+    function updateAutoplayButtonUI() {
+        if (!els.stageAutoplayBtn) return;
+        els.stageAutoplayBtn.setAttribute('aria-pressed', state.autoplay ? 'true' : 'false');
+        els.stageAutoplayBtn.setAttribute('aria-label', state.autoplay ? 'Pause auto scene transition' : 'Resume auto scene transition');
+        els.stageAutoplayBtn.innerHTML = state.autoplay
+            ? '<i class="fas fa-pause" aria-hidden="true"></i>'
+            : '<i class="fas fa-play" aria-hidden="true"></i>';
+    }
+
+    function resetAutoplayClock() {
+        autoplayStartTs = performance.now();
+        autoplayPausedElapsed = 0;
+        if (els.stageProgressFill) {
+            els.stageProgressFill.style.transform = 'scaleX(0)';
+        }
+    }
+
+    function tickAutoplay(now) {
+        const shouldRun = state.autoplay && !state.isStageHovered && state.isStageVisible && !state.modalOpen && !document.hidden && !prefersReducedMotion;
+        if (shouldRun) {
+            if (!autoplayStartTs) autoplayStartTs = now - autoplayPausedElapsed;
+            const elapsed = now - autoplayStartTs;
+            const progress = Math.min(elapsed / state.autoplayDuration, 1);
+            if (els.stageProgressFill) {
+                els.stageProgressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+            }
+            if (progress >= 1) {
+                goToScene(state.activeIndex + 1, 'next');
+            }
+        } else if (autoplayStartTs) {
+            autoplayPausedElapsed = Math.min(now - autoplayStartTs, state.autoplayDuration);
+            autoplayStartTs = 0;
+        }
+        autoplayRafId = requestAnimationFrame(tickAutoplay);
+    }
+
+    /* ==========================================================================
+       7. FLIP CATEGORY FILTERING & SLIDING TAB INDICATOR
+       ========================================================================== */
+    function positionFilterIndicator(activeTab) {
+        if (!els.filterIndicator || !els.filterTabsWrap || !activeTab) return;
+        const wrapRect = els.filterTabsWrap.getBoundingClientRect();
+        const tabRect = activeTab.getBoundingClientRect();
+        if (tabRect.width === 0) return;
+        const offsetX = tabRect.left - wrapRect.left;
+        els.filterIndicator.style.width = `${tabRect.width}px`;
+        els.filterIndicator.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+    }
+
+    function applyCategoryFilter(filterKey) {
+        if (state.activeFilter === filterKey) return;
+        state.activeFilter = filterKey;
+
+        const cards = Array.from(els.projectsGrid.querySelectorAll('.project-card'));
+
+        // Update tab ARIA & sliding pill
+        els.filterTabs.forEach((tab) => {
+            const active = tab.dataset.filter === filterKey;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) positionFilterIndicator(tab);
+        });
+
+        if (prefersReducedMotion) {
+            cards.forEach((card) => {
+                const match = filterKey === 'all' || card.dataset.category === filterKey;
+                card.classList.toggle('is-hidden', !match);
+                card.classList.remove('is-filtering-out', 'is-entering');
+            });
+            return;
+        }
+
+        // FIRST: capture current geometry of visible cards
+        const firstRects = new Map();
+        const outgoing = [];
+        const surviving = [];
+        const incoming = [];
+
+        cards.forEach((card) => {
+            const isCurrentlyVisible = !card.classList.contains('is-hidden');
+            const willBeVisible = filterKey === 'all' || card.dataset.category === filterKey;
+            if (isCurrentlyVisible) {
+                firstRects.set(card, card.getBoundingClientRect());
+            }
+            if (isCurrentlyVisible && !willBeVisible) outgoing.push(card);
+            else if (isCurrentlyVisible && willBeVisible) surviving.push(card);
+            else if (!isCurrentlyVisible && willBeVisible) incoming.push(card);
+        });
+
+        // Animate outgoing cards out cleanly first (exit faster than enter: 210ms)
+        outgoing.forEach((card) => card.classList.add('is-filtering-out'));
+
+        const finishSwap = () => {
+            outgoing.forEach((card) => {
+                card.classList.add('is-hidden');
+                card.classList.remove('is-filtering-out');
+            });
+
+            incoming.forEach((card, i) => {
+                card.classList.remove('is-hidden', 'is-filtering-out', 'is-entering');
+                card.style.setProperty('--enter-delay', `${Math.min(i * 55, 240)}ms`);
+                void card.offsetWidth;
+                card.classList.add('is-entering');
+            });
+
+            // LAST + INVERT + PLAY for surviving cards
+            surviving.forEach((card) => {
+                const prev = firstRects.get(card);
+                if (!prev) return;
+                const next = card.getBoundingClientRect();
+                const dx = prev.left - next.left;
+                const dy = prev.top - next.top;
+                if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+
+                card.style.transition = 'none';
+                card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+                requestAnimationFrame(() => {
+                    card.style.transition = 'transform 480ms cubic-bezier(0.16, 1, 0.3, 1)';
+                    card.style.transform = 'translate3d(0, 0, 0)';
+                    const cleanup = () => {
+                        card.style.transition = '';
+                        card.style.transform = '';
+                        card.removeEventListener('transitionend', cleanup);
+                    };
+                    card.addEventListener('transitionend', cleanup);
+                });
+            });
+        };
+
+        if (outgoing.length > 0) {
+            setTimeout(finishSwap, 200);
+        } else {
+            finishSwap();
+        }
+    }
+
+    /* ==========================================================================
+       8. PROJECT SCENE INSPECTOR MODAL
+       ========================================================================== */
+    function populateModal(index, direction = null) {
+        const project = projectsData[index];
+        const copy = getCopy();
+        const pCopy = getProjectCopy(project);
+
+        els.modalImg.src = project.image;
+        els.modalImg.alt = pCopy.title;
+        els.modalCounter.textContent = `${padTwo(index + 1)} / ${padTwo(projectsData.length)}`;
+        els.modalCat.textContent = copy.categories[project.category] || project.category;
+        els.modalCat.style.backgroundColor = project.accent;
+        els.modalYear.textContent = project.year;
+        els.modalTitle.textContent = pCopy.title;
+        els.modalDesc.textContent = pCopy.desc;
+
+        els.modalHighlights.innerHTML = pCopy.highlights
+            .map((h) => `<li><i class="fas fa-check-circle" aria-hidden="true"></i><span>${h}</span></li>`)
+            .join('');
+
+        els.modalTech.innerHTML = project.tech
+            .map((t) => `<span class="modal-tech-pill"><i class="${t.icon}" aria-hidden="true"></i> ${t.name}</span>`)
+            .join('');
+
+        const primaryIcon = project.links.primary.type === 'demo' ? 'fas fa-arrow-up-right-from-square' : 'fab fa-github';
+        let linksHtml = `
+            <a class="modal-action-link is-primary" target="_blank" rel="noopener noreferrer" href="${project.links.primary.url}">
+                <i class="${primaryIcon}" aria-hidden="true"></i>
+                <span>${copy[project.links.primary.labelKey]}</span>
+            </a>
+        `;
+        if (project.links.extra) {
+            linksHtml += `
+                <a class="modal-action-link is-secondary" target="_blank" rel="noopener noreferrer" href="${project.links.extra.url}">
+                    <i class="${project.links.extra.icon}" aria-hidden="true"></i>
+                    <span>${copy[project.links.extra.labelKey]}</span>
+                </a>
+            `;
+        }
+        els.modalActions.innerHTML = linksHtml;
+
+        if (direction && !prefersReducedMotion) {
+            els.modalContent.classList.remove('is-switching-next', 'is-switching-prev');
+            void els.modalContent.offsetWidth;
+            els.modalContent.classList.add(direction === 'next' ? 'is-switching-next' : 'is-switching-prev');
+        }
+    }
+
+    function openModal(index, triggerEl) {
+        state.modalIndex = index;
+        state.modalOpen = true;
+        state.lastFocusedEl = triggerEl || document.activeElement;
+
+        populateModal(index);
+        els.modal.hidden = false;
+        els.modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        requestAnimationFrame(() => {
+            els.modal.classList.add('is-open');
+            els.modalCloseBtn.focus();
+        });
+    }
+
+    function closeModal() {
+        if (!state.modalOpen) return;
+        state.modalOpen = false;
+        els.modal.classList.remove('is-open');
+        els.modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+
+        setTimeout(() => {
+            if (!state.modalOpen) els.modal.hidden = true;
+        }, prefersReducedMotion ? 0 : 280);
+
+        if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+            state.lastFocusedEl.focus();
+        }
+    }
+
+    function stepModal(delta) {
+        const total = projectsData.length;
+        state.modalIndex = ((state.modalIndex + delta) % total + total) % total;
+        populateModal(state.modalIndex, delta > 0 ? 'next' : 'prev');
+        // Keep stage synced softly behind the modal
+        goToScene(state.modalIndex, delta > 0 ? 'next' : 'prev');
+    }
+
+    /* ==========================================================================
+       9. LANGUAGE SWITCHER WITH SMOOTH CROSSFADE
+       ========================================================================== */
+    function updateLanguage(lang, animate = true) {
+        state.lang = uiCopy[lang] ? lang : 'default';
+        const data = getCopy();
+
+        const applyUpdates = () => {
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (data[key] !== undefined) el.textContent = data[key];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-html');
+                if (data[key] !== undefined) el.innerHTML = data[key];
+            });
+
+            renderStageContent(state.activeIndex);
+            renderFilmstrip();
+            renderProjectCards();
+            if (state.modalOpen) populateModal(state.modalIndex);
+
+            const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
+            requestAnimationFrame(() => positionFilterIndicator(activeTab));
+        };
+
+        if (!animate || prefersReducedMotion) {
+            applyUpdates();
+            return;
+        }
+
+        els.siteContent.classList.add('is-lang-switching');
+        setTimeout(() => {
+            applyUpdates();
+            requestAnimationFrame(() => {
+                els.siteContent.classList.remove('is-lang-switching');
+            });
+        }, 140);
+    }
+
+    /* ==========================================================================
+       10. SECTION SCENE CURTAIN, SCROLL PROGRESS & INTERSECTION OBSERVERS
+       ========================================================================== */
+    function triggerSectionCurtain(targetId) {
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        if (!prefersReducedMotion && els.curtain) {
+            els.curtain.classList.remove('is-sweeping');
+            void els.curtain.offsetWidth;
+            els.curtain.classList.add('is-sweeping');
+        }
+
+        target.classList.remove('is-nav-arrived');
+        setTimeout(() => {
+            target.classList.add('is-nav-arrived');
+        }, 220);
+    }
+
+    function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        const progress = Math.min(Math.max(scrollTop / maxScroll, 0), 1);
+
+        if (els.scrollBar) {
+            els.scrollBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        }
+        if (els.header) {
+            els.header.classList.toggle('is-scrolled', scrollTop > 24);
+        }
+    }
+
+    function setupObservers() {
+        if (!('IntersectionObserver' in window)) {
+            document.querySelectorAll('.reveal-card, .reveal-stagger').forEach((el) => el.classList.add('is-visible'));
+            return;
+        }
+
+        const revealObserver = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        document.querySelectorAll('.reveal-card, .reveal-stagger').forEach((el) => revealObserver.observe(el));
+
+        // Track active section in header nav
+        const sectionObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const id = entry.target.id;
+                    els.navLinks.forEach((link) => {
+                        link.classList.toggle('active', link.dataset.section === id);
+                    });
+                });
+            },
+            { threshold: 0.32 }
+        );
+        document.querySelectorAll('.scene-section').forEach((sec) => sectionObserver.observe(sec));
+
+        // Pause stage autoplay cleanly when scrolled off-screen
+        if (els.stage) {
+            const stageVisibilityObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        state.isStageVisible = entry.isIntersecting;
+                    });
+                },
+                { threshold: 0.15 }
+            );
+            stageVisibilityObserver.observe(els.stage);
+        }
+
+        // Fallback safety so nothing ever stays hidden
+        setTimeout(() => {
+            document.querySelectorAll('.reveal-card:not(.is-visible), .reveal-stagger:not(.is-visible)').forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 1.15) el.classList.add('is-visible');
+            });
+        }, 700);
+    }
+
+    /* ==========================================================================
+       11. EVENT WIRING
+       ========================================================================== */
+    // Stage navigation controls
+    els.stagePrevBtn.addEventListener('click', () => goToScene(state.activeIndex - 1, 'prev'));
+    els.stageNextBtn.addEventListener('click', () => goToScene(state.activeIndex + 1, 'next'));
+
+    // Click stage visual to inspect project modal (skip right after touch swipe)
+    let justSwiped = false;
+    els.stageViewport.addEventListener('click', () => {
+        if (justSwiped) return;
+        openModal(state.activeIndex, els.stageViewport);
     });
 
-    // Set default language on page load (unchanged)
-    updateContent('default');
-    
-    // New: Add event listener for the hamburger button
-    navToggle.addEventListener('click', () => {
-        mainNav.classList.toggle('active');
+    // Touch swipe on stage visual
+    let touchStartX = 0;
+    let touchStartY = 0;
+    els.stageViewport.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    els.stageViewport.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            justSwiped = true;
+            setTimeout(() => { justSwiped = false; }, 350);
+            goToScene(state.activeIndex + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
+        }
+    }, { passive: true });
+
+    // Pause autoplay while user inspects stage
+    els.stage.addEventListener('mouseenter', () => { state.isStageHovered = true; });
+    els.stage.addEventListener('mouseleave', () => { state.isStageHovered = false; });
+    els.stage.addEventListener('focusin', () => { state.isStageHovered = true; });
+    els.stage.addEventListener('focusout', () => { state.isStageHovered = false; });
+
+    // Autoplay play/pause button
+    els.stageAutoplayBtn.addEventListener('click', () => {
+        state.autoplay = !state.autoplay;
+        updateAutoplayButtonUI();
+        if (state.autoplay) resetAutoplayClock();
     });
+
+    // Transition effect selector pills
+    els.modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const mode = btn.dataset.mode;
+            state.transitionMode = mode;
+            els.modeButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+            // Immediately demonstrate the newly chosen scene transition!
+            goToScene(state.activeIndex + 1, 'next');
+        });
+    });
+
+    // Category filter tabs
+    els.filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => applyCategoryFilter(tab.dataset.filter));
+    });
+
+    // Modal interactions
+    els.modalCloseBtn.addEventListener('click', closeModal);
+    els.modalPrevBtn.addEventListener('click', () => stepModal(-1));
+    els.modalNextBtn.addEventListener('click', () => stepModal(1));
+    els.modal.addEventListener('click', (e) => {
+        if (e.target === els.modal) closeModal();
+    });
+
+    // Keyboard shortcuts (Escape for modal, Left/Right arrows for modal or focused stage)
+    document.addEventListener('keydown', (e) => {
+        if (state.modalOpen) {
+            if (e.key === 'Escape') closeModal();
+            else if (e.key === 'ArrowRight') stepModal(1);
+            else if (e.key === 'ArrowLeft') stepModal(-1);
+            return;
+        }
+        if (els.stage.contains(document.activeElement)) {
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                goToScene(state.activeIndex + 1, 'next');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                goToScene(state.activeIndex - 1, 'prev');
+            }
+        }
+    });
+
+    // Navigation link smooth scene curtain + mobile menu auto-close
+    els.navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+            triggerSectionCurtain(link.dataset.section);
+            if (els.mainNav.classList.contains('active')) {
+                els.mainNav.classList.remove('active');
+                els.navToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+    // Mobile hamburger toggle
+    els.navToggle.addEventListener('click', () => {
+        const isOpen = els.mainNav.classList.toggle('active');
+        els.navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Language select
+    els.langSelect.addEventListener('change', (e) => {
+        updateLanguage(e.target.value, true);
+    });
+
+    // Scroll & resize listeners
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+            updateScrollTelemetry();
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+        const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
+        positionFilterIndicator(activeTab);
+    });
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+            const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
+            positionFilterIndicator(activeTab);
+        });
+    }
+
+    /* ==========================================================================
+       12. BOOTSTRAP
+       ========================================================================== */
+    updateLanguage('default', false);
+    updateAutoplayButtonUI();
+    updateScrollTelemetry();
+    setupObservers();
+    resetAutoplayClock();
+    autoplayRafId = requestAnimationFrame(tickAutoplay);
 });

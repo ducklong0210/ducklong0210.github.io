@@ -1,45 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="My Website" />
+    <meta name="description" content="Portfolio cá nhân của Nguyễn Đức Long — Lập trình viên Phần mềm & Game Developer (Unity, C#, .NET, React, Android)." />
     <meta name="author" content="Nguyễn Đức Long" />
-    <meta name="keywords" content="Nguyễn Đức Long, Programme, Developer, Graphic Designer, My, Personal Website" />
+    <meta name="keywords" content="Nguyễn Đức Long, Programmer, Software Developer, Game Developer, Unity, C#, React, .NET, Portfolio" />
     <link rel="shortcut icon" href="./assets/img/favicon.ico" />
-    <title>Nguyễn Đức Long</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <title>Nguyễn Đức Long — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="./assets/css/main.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/projects-motion.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
+    <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+    <div class="section-curtain" id="section-curtain" aria-hidden="true"></div>
     <div id="particles-js"></div>
+
     <div class="site-content">
         <header class="main-header">
             <div class="container header-flex">
                 <div class="logo-area">
                     <span class="site-title">Nguyễn Đức Long</span>
-                    <span class="site-slogan">Programmer & Game Developer</span>
+                    <span class="site-slogan" data-i18n="siteSlogan">Programmer &amp; Game Developer</span>
                 </div>
-                <button class="nav-toggle" aria-label="Toggle navigation">
-                    <i class="fas fa-bars"></i>
+                <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
-                <nav class="main-nav">
-                    <a class="nav-link nav-about" href="#about" >About Me</a>
-                    <a class="nav-link nav-skill" href="#skills">Skills</a>
-                    <a class="nav-link nav-project" href="#projects">Projects</a>
-                    <a class="nav-link" href="mycvvn.html" target="_blank">My CV Vietnamese</a>
-                    <a class="nav-link" href="mycveng.html" target="_blank">My CV English</a>
+                <nav class="main-nav" aria-label="Primary navigation">
+                    <a class="nav-link nav-about" href="#about" data-section="about" data-i18n="navabout">About Me</a>
+                    <a class="nav-link nav-skill" href="#skills" data-section="skills" data-i18n="navskill">Skills</a>
+                    <a class="nav-link nav-project" href="#projects" data-section="projects" data-i18n="navproject">Projects</a>
+                    <a class="nav-link" href="mycvvn.html" target="_blank" rel="noopener noreferrer" data-i18n="myCvVn">My CV Vietnamese</a>
+                    <a class="nav-link" href="mycveng.html" target="_blank" rel="noopener noreferrer" data-i18n="myCvEng">My CV English</a>
                 </nav>
                 <div class="header-social">
-                    <a href="https://github.com/ducklong0210" target="_blank" title="Github"><i class="fab fa-github"></i></a>
-                    <a href="https://www.facebook.com/nguyenlongbaby02102004" target="_blank" title="Facebook"><i
-                            class="fab fa-facebook"></i></a>
-                    <a href="mailto:nguyenduclongtbb@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://github.com/ducklong0210" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/nguyenlongbaby02102004" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                    <a href="mailto:nguyenduclongtbb@gmail.com" target="_blank" rel="noopener noreferrer" title="Email" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
                 </div>
                 <div class="header-lang-switch">
-                    <select id="lang-select" class="lang-dropdown">
+                    <label class="sr-only" for="lang-select">Language</label>
+                    <select id="lang-select" class="lang-dropdown" aria-label="Select language">
                         <option value="default">Default</option>
                         <option value="vn">Vietnamese</option>
                         <option value="en">English</option>
@@ -49,125 +58,281 @@
         </header>
 
         <main>
-            <section id="about" class="section">
-                <h2 class="section-title">About Me</h2>
-                <div class="user-details modern-intro animated-fadein">
+            <section id="about" class="section scene-section" data-scene="about">
+                <h2 class="section-title" data-i18n="aboutMeTitle">About Me</h2>
+                <div class="user-details modern-intro reveal-card">
                     <div class="intro-avatar">
                         <img src="./assets/img/jpg/avt-me.jpg" alt="Nguyễn Đức Long" />
                     </div>
                     <h1 class="intro-title">Nguyễn Đức Long</h1>
-                    <div class="intro-role">Sinh viên & Lập trình viên về Game</div>
-                    <p class="intro-desc">
-                        Tôi là sinh viên tại Học viện Nông nghiệp Việt Nam, chuyên ngành Công nghệ Phần mềm.<br>
-                        Đam mê lập trình, đặc biệt là phát triển game và trải nghiệm người dùng.<br>
+                    <div class="intro-role" data-i18n="introRole">Sinh viên &amp; Lập trình viên về Game</div>
+                    <p class="intro-desc" data-i18n-html="introDesc">
+                        Tôi là sinh viên tại Học viện Nông nghiệp Việt Nam, chuyên ngành Công nghệ Phần mềm.<br />
+                        Đam mê lập trình, đặc biệt là phát triển game và trải nghiệm người dùng.<br />
                         Luôn tìm kiếm cơ hội thực tập, dự án để học hỏi và đóng góp cho cộng đồng công nghệ.
                     </p>
                     <div class="intro-social">
-                        <a href="https://github.com/ducklong0210" target="_blank" title="Github"><i class="fab fa-github"></i></a>
-                        <a href="https://www.facebook.com/nguyenlongbaby02102004" target="_blank" title="Facebook"><i
-                                class="fab fa-facebook"></i></a>
-                        <a href="mailto:nguyenduclongtbb@gmail.com" target="_blank" title="Email"><i
-                                class="fas fa-envelope"></i></a>
+                        <a href="https://github.com/ducklong0210" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/nguyenlongbaby02102004" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                        <a href="mailto:nguyenduclongtbb@gmail.com" target="_blank" rel="noopener noreferrer" title="Email" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </section>
 
-            <section id="skills" class="section">
-                <h2 class="section-title">Skills</h2>
+            <section id="skills" class="section scene-section" data-scene="skills">
+                <h2 class="section-title" data-i18n="skillsTitle">Skills</h2>
                 <div class="skills-grid">
-                    <div class="skill-group">
-                        <h3>Ngôn ngữ lập trình</h3>
+                    <div class="skill-group reveal-stagger" style="--stagger: 0;">
+                        <h3 data-i18n="programmingLanguages">Ngôn ngữ lập trình</h3>
                         <div class="skills-list">
-                            <span class="skill-badge"><i class="devicon-csharp-plain colored"></i> C#</span>
-                            <span class="skill-badge"><i class="devicon-cplusplus-plain colored"></i> C++</span>
-                            <span class="skill-badge"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+                            <span class="skill-badge"><i class="devicon-csharp-plain colored" aria-hidden="true"></i> C#</span>
+                            <span class="skill-badge"><i class="devicon-cplusplus-plain colored" aria-hidden="true"></i> C++</span>
+                            <span class="skill-badge"><i class="devicon-javascript-plain colored" aria-hidden="true"></i> JavaScript</span>
+                            <span class="skill-badge"><i class="devicon-java-plain colored" aria-hidden="true"></i> Java</span>
                         </div>
                     </div>
-                    <div class="skill-group">
-                        <h3>Front-End</h3>
+                    <div class="skill-group reveal-stagger" style="--stagger: 1;">
+                        <h3 data-i18n="frontEnd">Front-End</h3>
                         <div class="skills-list">
-                            <span class="skill-badge"><i class="devicon-html5-plain-wordmark colored"></i> HTML5</span>
-                            <span class="skill-badge"><i class="devicon-css3-plain-wordmark colored"></i> CSS3</span>
-                            <span class="skill-badge"><i class="devicon-bootstrap-plain-wordmark colored"></i> Bootstrap</span>
+                            <span class="skill-badge"><i class="devicon-react-original colored" aria-hidden="true"></i> React</span>
+                            <span class="skill-badge"><i class="devicon-html5-plain-wordmark colored" aria-hidden="true"></i> HTML5</span>
+                            <span class="skill-badge"><i class="devicon-css3-plain-wordmark colored" aria-hidden="true"></i> CSS3</span>
+                            <span class="skill-badge"><i class="devicon-bootstrap-plain-wordmark colored" aria-hidden="true"></i> Bootstrap</span>
                         </div>
                     </div>
-                    <div class="skill-group">
-                        <h3>Back-End & Database</h3>
+                    <div class="skill-group reveal-stagger" style="--stagger: 2;">
+                        <h3 data-i18n="backEndDb">Back-End &amp; Database</h3>
                         <div class="skills-list">
-                            <span class="skill-badge"><i class="devicon-mysql-plain-wordmark colored"></i> MySQL</span>
-                            <span class="skill-badge"><i class="devicon-sqlite-plain-wordmark colored"></i> SQLite</span>
+                            <span class="skill-badge"><i class="devicon-dotnetcore-plain colored" aria-hidden="true"></i> .NET</span>
+                            <span class="skill-badge"><i class="devicon-microsoftsqlserver-plain colored" aria-hidden="true"></i> SQL Server</span>
+                            <span class="skill-badge"><i class="devicon-mysql-plain-wordmark colored" aria-hidden="true"></i> MySQL</span>
+                            <span class="skill-badge"><i class="devicon-sqlite-plain-wordmark colored" aria-hidden="true"></i> SQLite</span>
                         </div>
                     </div>
-                    <div class="skill-group">
-                        <h3>Công cụ & Skills mềm</h3>
+                    <div class="skill-group reveal-stagger" style="--stagger: 3;">
+                        <h3 data-i18n="toolsSoftSkills">Công cụ &amp; Skills mềm</h3>
                         <div class="skills-list">
-                            <span class="skill-badge"><i class="devicon-git-plain-wordmark colored"></i> Git</span>
-                            <span class="skill-badge"><i class="devicon-github-plain-wordmark colored"></i> GitHub</span>
-                            <span class="skill-badge"><i class="fas fa-users"></i> Teamwork</span>
-                            <span class="skill-badge"><i class="fas fa-comments"></i> Communication</span>
+                            <span class="skill-badge"><i class="devicon-unity-plain" aria-hidden="true"></i> Unity</span>
+                            <span class="skill-badge"><i class="devicon-androidstudio-plain colored" aria-hidden="true"></i> Android</span>
+                            <span class="skill-badge"><i class="devicon-git-plain-wordmark colored" aria-hidden="true"></i> Git</span>
+                            <span class="skill-badge"><i class="devicon-github-plain-wordmark colored" aria-hidden="true"></i> GitHub</span>
+                            <span class="skill-badge"><i class="fas fa-users" aria-hidden="true"></i> <span data-i18n="teamwork">Teamwork</span></span>
+                            <span class="skill-badge"><i class="fas fa-comments" aria-hidden="true"></i> <span data-i18n="communication">Communication</span></span>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section id="projects" class="section">
-                <h2 class="section-title">Featured Projects</h2>
-                <div class="projects-grid">
-                    <div class="project-card animated-fadein">
-                        <picture>
-                            <source type="image/webp" srcset="./assets/img/webp/Website-Computer.webp" />
-                            <img alt="Website Computer" src="./assets/img/jpg/Website-Computer.jpg" />
-                        </picture>
-                        <h3>Website Computer</h3>
-                        <div class="project-tech">
-                            <i class="devicon-html5-plain-wordmark colored"></i>
-                            <i class="devicon-css3-plain-wordmark colored"></i>
-                            <i class="devicon-javascript-plain colored"></i>
-                            <i class="devicon-bootstrap-plain colored"></i>
-                            <i class="devicon-github-plain-wordmark colored"></i>
+            <section id="projects" class="section scene-section" data-scene="projects">
+                <div class="projects-header">
+                    <h2 class="section-title" data-i18n="projectsTitle">Featured Projects</h2>
+                    <p class="projects-subtitle" data-i18n="projectsSubtitle">
+                        Tuyển tập các dự án Web Fullstack, Game Unity, Desktop .NET và Mobile Android từ GitHub của tôi — trải nghiệm chuyển cảnh mượt mà theo từng dự án.
+                    </p>
+                </div>
+
+                <!-- Interactive Cinematic Project Scene Stage -->
+                <div class="project-stage" id="project-stage" data-transition="wipe" aria-roledescription="carousel" aria-label="Project showcase stage">
+                    <div class="stage-ambient-glow" id="stage-ambient-glow" aria-hidden="true"></div>
+
+                    <div class="stage-topbar">
+                        <div class="stage-meta-left">
+                            <span class="stage-counter" id="stage-counter">01 / 08</span>
+                            <span class="stage-category-pill" id="stage-category">Web Fullstack</span>
+                            <span class="stage-year-pill" id="stage-year">2026</span>
                         </div>
-                        <p class="project-desc">
-                            Tôi đã phát triển và thiết kế một trang web sử dụng HTML, CSS, JavaScript và Bootstrap, lưu trữ trên
-                            GitHub Pages, để thực hành Skills lập trình front-end. Hiện tại, tôi đang phát triển giao diện (front-end)
-                            cho một website bán máy tính, tập trung vào thiết kế trải nghiệm người dùng và bố cục hiển thị sản phẩm.
-                        </p>
-                        <a class="project-link" target="_blank" href="https://ducklong0210.github.io/shoppc/banhangonl/">Check it out!</a>
-                    </div>
-                    <div class="project-card animated-fadein">
-                        <picture>
-                            <source type="image/webp" srcset="./assets/img/webp/app-books.webp" />
-                            <img alt="App Books" src="./assets/img/jpg/app-books.jpg" />
-                        </picture>
-                        <h3>App Books</h3>
-                        <div class="project-tech">
-                            <i class="devicon-csharp-plain colored"></i>
-                            <i class="devicon-windows8-plain colored"></i>
-                            <i class="devicon-microsoftsqlserver-plain-wordmark colored"></i>
-                            <i class="devicon-github-plain-wordmark colored"></i>
+
+                        <div class="stage-controls-right">
+                            <div class="transition-picker" role="group" aria-label="Scene transition style">
+                                <span class="transition-picker-label" data-i18n="transitionLabel">Hiệu ứng:</span>
+                                <div class="transition-mode-buttons" id="transition-mode-buttons">
+                                    <button type="button" class="mode-btn is-active" data-mode="auto" data-i18n="modeAuto">Đa hiệu ứng</button>
+                                    <button type="button" class="mode-btn" data-mode="wipe" data-i18n="modeWipe">Màn quét</button>
+                                    <button type="button" class="mode-btn" data-mode="iris" data-i18n="modeIris">Vòng mở</button>
+                                    <button type="button" class="mode-btn" data-mode="flip" data-i18n="modeFlip">Lật 3D</button>
+                                    <button type="button" class="mode-btn" data-mode="zoom" data-i18n="modeZoom">Thu phóng</button>
+                                    <button type="button" class="mode-btn" data-mode="shutter" data-i18n="modeShutter">Màn trập</button>
+                                </div>
+                            </div>
+                            <button type="button" class="stage-autoplay-btn" id="stage-autoplay-btn" aria-pressed="true" aria-label="Pause auto scene transition" title="Play / Pause">
+                                <i class="fas fa-pause" aria-hidden="true"></i>
+                            </button>
                         </div>
-                        <p class="project-desc">
-                            Tôi đã phát triển một ứng dụng Windows Forms bằng C# để xây dựng giao diện người dùng cho một cửa hàng bán
-                            máy tính. Ứng dụng cho phép người dùng duyệt sản phẩm, xem thông số kỹ thuật và mô phỏng trải nghiệm mua
-                            hàng. Dự án tập trung vào thiết kế giao diện người dùng (UI/UX) và đóng vai trò như một nguyên mẫu cho
-                            phiên bản máy tính để bàn của một website thương mại điện tử.
-                        </p>
-                        <a class="project-link" target="_blank" href="https://github.com/AVS1508/Summer-2020-Project">Check it
-                            out!</a>
                     </div>
+
+                    <div class="stage-body">
+                        <div class="stage-media-shell">
+                            <figure class="stage-media-viewport" id="stage-media-viewport">
+                                <div class="stage-layer stage-layer-prev" id="stage-layer-prev" aria-hidden="true">
+                                    <img src="./assets/img/projects/vnuacare.jpg" alt="" />
+                                </div>
+                                <div class="stage-layer stage-layer-curr" id="stage-layer-curr">
+                                    <img id="stage-curr-img" src="./assets/img/projects/vnuacare.jpg" alt="VnuaCare — Hệ thống Quản lý Hồ sơ Sức khỏe VNUA" />
+                                </div>
+                                <div class="stage-transition-flash" id="stage-transition-flash" aria-hidden="true"></div>
+                                <span class="stage-effect-tag" id="stage-effect-tag" aria-live="polite">Curtain Wipe</span>
+                            </figure>
+
+                            <div class="stage-nav-overlay">
+                                <button type="button" class="stage-arrow-btn" id="stage-prev-btn" aria-label="Previous project">
+                                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="stage-arrow-btn" id="stage-next-btn" aria-label="Next project">
+                                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="stage-info-panel" id="stage-info-panel">
+                            <div class="stage-info-inner" id="stage-info-inner">
+                                <h3 class="stage-project-title" id="stage-title">VnuaCare — Quản Lý Sức Khỏe VNUA</h3>
+                                <p class="stage-project-desc" id="stage-desc">
+                                    Hệ thống web fullstack quản lý và tra cứu hồ sơ khám sức khỏe định kỳ cho cán bộ, giảng viên Học viện Nông nghiệp Việt Nam. Xây dựng bằng React 19 + Vite 8 kết nối RESTful API .NET 9 và cơ sở dữ liệu SQL Server (24 bảng).
+                                </p>
+                                <ul class="stage-highlights" id="stage-highlights"></ul>
+                                <div class="stage-tech-list" id="stage-tech-list"></div>
+                                <div class="stage-actions" id="stage-actions"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auto-advance progress line -->
+                    <div class="stage-progress-track" aria-hidden="true">
+                        <div class="stage-progress-fill" id="stage-progress-fill"></div>
+                    </div>
+
+                    <!-- Scene Filmstrip Selector -->
+                    <div class="stage-filmstrip" id="stage-filmstrip" role="tablist" aria-label="Select project scene"></div>
+                </div>
+
+                <!-- Category Filter Bar with Sliding Indicator -->
+                <div class="projects-filter-bar">
+                    <div class="filter-tabs" id="project-filter-tabs" role="tablist" aria-label="Filter projects by category">
+                        <span class="filter-active-indicator" id="filter-active-indicator" aria-hidden="true"></span>
+                        <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
+                            <span data-i18n="filterAll">Tất cả</span>
+                            <span class="filter-count" data-count="all">8</span>
+                        </button>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="web">
+                            <span data-i18n="filterWeb">Web</span>
+                            <span class="filter-count" data-count="web">2</span>
+                        </button>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="game">
+                            <span data-i18n="filterGame">Game Unity</span>
+                            <span class="filter-count" data-count="game">3</span>
+                        </button>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="desktop">
+                            <span data-i18n="filterDesktop">Desktop .NET</span>
+                            <span class="filter-count" data-count="desktop">2</span>
+                        </button>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="mobile">
+                            <span data-i18n="filterMobile">Mobile</span>
+                            <span class="filter-count" data-count="mobile">1</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FLIP-Animated Projects Gallery Grid -->
+                <div class="projects-grid projects-showcase-grid" id="projects-grid">
+                    <!-- Static noscript/initial fallback rendered dynamically & hydrated seamlessly by script.js -->
+                    <article class="project-card" data-project-id="vnuacare" data-category="web">
+                        <div class="card-media">
+                            <img src="./assets/img/projects/vnuacare.jpg" alt="VnuaCare — Quản Lý Hồ Sơ Sức Khỏe VNUA" loading="lazy" />
+                            <span class="card-badge">Web Fullstack</span>
+                            <span class="card-year">2026</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>VnuaCare — Quản Lý Sức Khỏe VNUA</h3>
+                            <div class="project-tech">
+                                <i class="devicon-react-original colored" title="React 19"></i>
+                                <i class="devicon-dotnetcore-plain colored" title=".NET 9 API"></i>
+                                <i class="devicon-csharp-plain colored" title="C#"></i>
+                                <i class="devicon-microsoftsqlserver-plain colored" title="SQL Server"></i>
+                            </div>
+                            <p class="project-desc">Hệ thống web fullstack quản lý hồ sơ khám sức khỏe định kỳ cho cán bộ, giảng viên VNUA với React 19, .NET 9 API và SQL Server (24 bảng).</p>
+                            <div class="card-actions">
+                                <a class="project-link" target="_blank" rel="noopener noreferrer" href="https://github.com/ducklong0210/VnuaCare-UI">GitHub UI</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" data-project-id="dark-elf" data-category="game">
+                        <div class="card-media">
+                            <img src="./assets/img/projects/dark-elf.jpg" alt="The Dark Elf's Descent" loading="lazy" />
+                            <span class="card-badge">Game Unity</span>
+                            <span class="card-year">2026</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>The Dark Elf's Descent</h3>
+                            <div class="project-tech">
+                                <i class="devicon-unity-plain" title="Unity"></i>
+                                <i class="devicon-csharp-plain colored" title="C#"></i>
+                            </div>
+                            <p class="project-desc">Game hành động phiêu lưu 2D trên Unity &amp; C# với nhiều bản đồ, vũ khí, kỹ năng, túi đồ, cửa hàng, lưu tiến trình và hiệu ứng CFXR.</p>
+                            <div class="card-actions">
+                                <a class="project-link" target="_blank" rel="noopener noreferrer" href="https://github.com/ducklong0210/Dark-Elf">GitHub</a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </section>
         </main>
 
         <footer class="footer">
             <div class="footer-content">
-                <span>&copy; 2025 Nguyễn Đức Long. All rights reserved.</span>
+                <span data-i18n-html="footerText">&copy; 2026 Nguyễn Đức Long. All rights reserved.</span>
                 <span class="footer-social">
-                    <a href="https://github.com/ducklong0210" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://www.facebook.com/nguyenlongbaby02102004" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://github.com/ducklong0210" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/nguyenlongbaby02102004" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
                 </span>
             </div>
         </footer>
     </div>
+
+    <!-- Project Scene Inspector Modal -->
+    <div class="project-modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" hidden>
+        <div class="project-modal-dialog" id="project-modal-dialog">
+            <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close project details">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+
+            <div class="modal-scene-content" id="modal-scene-content">
+                <div class="modal-media-pane">
+                    <img id="modal-img" src="./assets/img/projects/vnuacare.jpg" alt="VnuaCare — Quản Lý Sức Khỏe VNUA" />
+                    <div class="modal-media-nav">
+                        <button type="button" class="modal-step-btn" id="modal-prev-btn" aria-label="Previous project">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <span class="modal-counter" id="modal-counter">01 / 08</span>
+                        <button type="button" class="modal-step-btn" id="modal-next-btn" aria-label="Next project">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-details-pane">
+                    <div class="modal-meta-row">
+                        <span class="modal-cat-pill" id="modal-cat"></span>
+                        <span class="modal-year-pill" id="modal-year"></span>
+                    </div>
+                    <h3 class="modal-project-title" id="modal-title"></h3>
+                    <p class="modal-project-desc" id="modal-desc"></p>
+
+                    <div class="modal-section-block">
+                        <h4 class="modal-subheading" data-i18n="modalHighlightsTitle">Điểm nổi bật kỹ thuật</h4>
+                        <ul class="modal-highlights" id="modal-highlights"></ul>
+                    </div>
+
+                    <div class="modal-section-block">
+                        <h4 class="modal-subheading" data-i18n="modalTechTitle">Công nghệ sử dụng</h4>
+                        <div class="modal-tech-pills" id="modal-tech"></div>
+                    </div>
+
+                    <div class="modal-actions" id="modal-actions"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="./assets/js/sweet-scroll.min.js"></script>
     <script src="./assets/js/google-analytics.js"></script>
