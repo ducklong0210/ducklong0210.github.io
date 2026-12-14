@@ -114,6 +114,10 @@ document.addEventListener("DOMContentLoaded", function () {
         opened = true;
         setTimeout(function () {
             document.body.classList.add("curtain-opened");
+            // Khóa nét chữ về ClearType gốc sau khi chạy xong hiệu ứng từng chữ cái
+            setTimeout(function () {
+                document.body.classList.add("letter-reveal-settled");
+            }, 1350);
         }, prefersReduced ? 0 : 180);
 
         if (!preloader) return;

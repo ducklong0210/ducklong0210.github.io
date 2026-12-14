@@ -448,11 +448,11 @@
 
 .stage-project-title {
   margin: 0 0 10px 0;
-  font-size: clamp(1.28rem, 2.1vw, 1.66rem);
-  line-height: 1.28;
-  font-weight: 700;
+  font-size: clamp(1.26rem, 2vw, 1.58rem);
+  line-height: 1.3;
+  font-weight: 600;
   color: var(--text);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -728,10 +728,10 @@
 }
 
 .filmstrip-label {
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.32;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
@@ -947,11 +947,11 @@
 
 .modal-project-title {
   margin: 0;
-  font-size: clamp(1.24rem, 2vw, 1.6rem);
-  line-height: 1.26;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.22rem, 1.9vw, 1.54rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
   color: var(--text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .modal-project-desc {

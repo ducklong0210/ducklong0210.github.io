@@ -33,8 +33,7 @@
 }
 
 html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  text-rendering: auto;
 }
 
 body {
@@ -249,10 +248,10 @@ button:focus-visible {
 .cv-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.9vw, 2.05rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.65rem, 2.8vw, 2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
   color: var(--paper-ink);
 }
 
