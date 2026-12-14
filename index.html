@@ -12,10 +12,10 @@
     <title>Nguyễn Đức Long — Full-Stack Web &amp; Game Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <link rel="stylesheet" href="./assets/css/main.css?v=13" />
-    <link rel="stylesheet" href="./assets/css/projects-motion.css?v=13" />
+    <link rel="stylesheet" href="./assets/css/main.css?v=14" />
+    <link rel="stylesheet" href="./assets/css/projects-motion.css?v=14" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <noscript><style>#preloader{display:none!important}</style></noscript>
 </head>
@@ -260,78 +260,8 @@
                         <div class="stage-progress-fill" id="stage-progress-fill"></div>
                     </div>
 
-                    <!-- Full-Width Architectural 3-Tab Project Switcher -->
+                    <!-- Full-Width 3-Tab Project Switcher -->
                     <div class="stage-filmstrip" id="stage-filmstrip" role="tablist" aria-label="Select project scene"></div>
-                </div>
-
-                <!-- Category Filter Bar with Sliding Indicator -->
-                <div class="projects-filter-bar">
-                    <div class="filter-tabs" id="project-filter-tabs" role="tablist" aria-label="Filter projects by category">
-                        <span class="filter-active-indicator" id="filter-active-indicator" aria-hidden="true"></span>
-                        <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
-                            <span data-i18n="filterAll">Tất cả</span>
-                            <span class="filter-count" data-count="all">3</span>
-                        </button>
-                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="web">
-                            <span data-i18n="filterWeb">Web Full-Stack</span>
-                            <span class="filter-count" data-count="web">1</span>
-                        </button>
-                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="game">
-                            <span data-i18n="filterGame">Game Unity</span>
-                            <span class="filter-count" data-count="game">1</span>
-                        </button>
-                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="app">
-                            <span data-i18n="filterApp">Desktop .NET</span>
-                            <span class="filter-count" data-count="app">1</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Structured Dual-Domain Projects Showcase (Web & Software + Game Unity) -->
-                <div class="projects-tracks-wrap" id="projects-grid">
-                    <!-- Static initial fallback hydrated dynamically by script.js -->
-                    <article class="project-card" data-project-id="vnuacare" data-category="web">
-                        <div class="card-media">
-                            <img src="./assets/img/projects/vnuacare.png" alt="VnuaCare — Quản Lý Hồ Sơ Sức Khỏe VNUA" loading="lazy" />
-                        </div>
-                        <div class="card-body">
-                            <div class="card-meta-row">
-                                <span class="card-badge">Web Full-Stack</span>
-                                <span class="card-year">2026</span>
-                            </div>
-                            <h3>VnuaCare — Quản Lý Sức Khỏe VNUA</h3>
-                            <div class="project-tech">
-                                <i class="devicon-react-original colored" title="React"></i>
-                                <i class="devicon-dotnetcore-plain colored" title="ASP.NET Core"></i>
-                                <i class="devicon-csharp-plain colored" title="C#"></i>
-                                <i class="devicon-microsoftsqlserver-plain colored" title="SQL Server"></i>
-                            </div>
-                            <p class="project-desc">Hệ thống web full-stack quản lý hồ sơ khám sức khỏe định kỳ với ASP.NET Core Web API (CQRS, MediatR, EF Core), SQL Server, React + Vite và Docker Compose.</p>
-                            <div class="card-actions">
-                                <a class="project-link" target="_blank" rel="noopener noreferrer" href="https://github.com/ducklong0210/VnuaCare-UI">GitHub</a>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="project-card" data-project-id="dark-elf" data-category="game">
-                        <div class="card-media">
-                            <img src="./assets/img/projects/dark-elf.jpg" alt="The Dark Elf's Descent" loading="lazy" />
-                        </div>
-                        <div class="card-body">
-                            <div class="card-meta-row">
-                                <span class="card-badge">Game Unity</span>
-                                <span class="card-year">2026</span>
-                            </div>
-                            <h3>The Dark Elf's Descent</h3>
-                            <div class="project-tech">
-                                <i class="devicon-unity-plain" title="Unity"></i>
-                                <i class="devicon-csharp-plain colored" title="C#"></i>
-                            </div>
-                            <p class="project-desc">Game hành động phiêu lưu 2D trên Unity &amp; C# với nhiều bản đồ, vũ khí, kỹ năng, túi đồ, cửa hàng, lưu tiến trình và hiệu ứng CFXR.</p>
-                            <div class="card-actions">
-                                <a class="project-link" target="_blank" rel="noopener noreferrer" href="https://github.com/ducklong0210/Dark-Elf">GitHub</a>
-                            </div>
-                        </div>
-                    </article>
                 </div>
             </section>
         </main>
@@ -413,7 +343,7 @@
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="./assets/js/sweet-scroll.min.js"></script>
     <script src="./assets/js/google-analytics.js"></script>
-    <script src="./assets/js/main.js?v=13"></script>
-    <script src="./assets/js/script.js?v=13"></script>
+    <script src="./assets/js/main.js?v=14"></script>
+    <script src="./assets/js/script.js?v=14"></script>
 </body>
 </html>

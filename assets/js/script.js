@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     if (!prefersReducedMotion) {
         document.documentElement.classList.add('js-motion-ready');
@@ -18,12 +17,12 @@ document.addEventListener('DOMContentLoaded', () => {
             aboutMeTitle: 'About Me',
             introRole: 'Lập trình viên Web Full-Stack & Game Unity',
             introMeta: 'Công nghệ Phần mềm · Học viện Nông nghiệp Việt Nam · Hà Nội',
-            introDesc: `Tôi là sinh viên chuyên ngành Công nghệ Phần mềm tại Học viện Nông nghiệp Việt Nam, phát triển song song hai mảng: <strong>Web Full-Stack</strong> (React, .NET RESTful API, SQL Server) và <strong>Game 2D</strong> trên Unity &amp; C#.<br>
+            introDesc: `Tôi là sinh viên chuyên ngành Công nghệ Phần mềm tại Học viện Nông nghiệp Việt Nam, phát triển song song hai mảng: <strong>Web Full-Stack</strong> (React, ASP.NET Core Web API, SQL Server) và <strong>Game 2D</strong> trên Unity &amp; C#.<br>
                         Tôi chú trọng kiến trúc mã nguồn rõ ràng, trải nghiệm người dùng mượt mà và luôn sẵn sàng đón nhận cơ hội thực tập, dự án thực tế để nâng cao chuyên môn.`,
             pillarWebTitle: 'Web Full-Stack',
-            pillarWebStack: 'React 19 · .NET 9 API · SQL Server',
+            pillarWebStack: 'React · ASP.NET Core · SQL Server',
             pillarGameTitle: 'Game Development',
-            pillarGameStack: 'Unity URP 2D · C# · ShaderLab',
+            pillarGameStack: 'Unity 2D · C# · Design Patterns',
             ctaProjects: 'Khám phá Dự án',
             ctaContact: 'Liên hệ hợp tác',
             skillsTitle: 'Skills',
@@ -33,28 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
             gameMobileTitle: 'Game & Desktop Development',
             toolsSoftSkills: 'Công cụ & Kỹ năng mềm',
             teamwork: 'Teamwork',
-            communication: 'Communication',
             projectsTitle: 'Featured Projects',
-            projectsSubtitle: 'Các sản phẩm thực tế kết hợp hai mảng trọng tâm: Hệ thống Web Full-Stack / Ứng dụng phần mềm và Phát triển Game Unity — kèm hiệu ứng chuyển cảnh mượt mà.',
-            transitionLabel: 'Hiệu ứng:',
-            modeAuto: 'Đa hiệu ứng',
-            modeWipe: 'Màn quét',
-            modeIris: 'Vòng mở',
-            modeFlip: 'Lật 3D',
-            modeZoom: 'Thu phóng',
-            modeShutter: 'Màn trập',
-            filterAll: 'Tất cả',
-            filterGame: 'Game Unity',
-            filterWeb: 'Web Full-Stack',
-            filterApp: 'Desktop .NET',
-            trackGameTitle: 'Game Development — Unity & C#',
-            trackGameDesc: 'Dự án game hành động phiêu lưu 2D được xây dựng trọn vẹn kiến trúc gameplay, shader và chuyển màn trên Unity.',
-            trackGameCount: '1 dự án Game',
-            trackWebAppTitle: 'Web Full-Stack & Ứng Dụng .NET',
-            trackWebAppDesc: 'Hệ thống Web React + .NET RESTful API và phần mềm quản lý trên Windows (.NET WinForms + SQL Server).',
-            trackWebAppCount: '1 Web · 1 Desktop',
+            projectsSubtitle: 'Các sản phẩm tiêu biểu kết hợp hai mảng trọng tâm: Hệ thống Web Full-Stack / Ứng dụng .NET và Game Unity 2D.',
             btnDetails: 'Chi tiết',
-            btnSpotlight: 'Chiếu trên sân khấu',
             btnSource: 'GitHub',
             btnSourceStage: 'GitHub',
             btnLiveDemo: 'Demo',
@@ -67,21 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categories: {
                 web: 'Web Full-Stack',
                 game: 'Game Unity',
-                desktop: 'Desktop .NET',
-                mobile: 'Mobile Android'
-            },
-            shortTags: {
-                web: 'WEB',
-                game: 'GAME',
-                desktop: '.NET',
-                mobile: 'APP'
-            },
-            effectNames: {
-                wipe: 'Curtain Wipe',
-                iris: 'Iris Portal',
-                flip: '3D Stage Flip',
-                zoom: 'Depth Zoom Blur',
-                shutter: 'Cinema Shutter'
+                desktop: 'Desktop .NET'
             }
         },
         vn: {
@@ -92,12 +58,12 @@ document.addEventListener('DOMContentLoaded', () => {
             aboutMeTitle: 'Về Tôi',
             introRole: 'Lập trình viên Web Full-Stack & Game Unity',
             introMeta: 'Công nghệ Phần mềm · Học viện Nông nghiệp Việt Nam · Hà Nội',
-            introDesc: `Tôi là sinh viên chuyên ngành Công nghệ Phần mềm tại Học viện Nông nghiệp Việt Nam, phát triển song song hai mảng: <strong>Web Full-Stack</strong> (React, .NET RESTful API, SQL Server) và <strong>Game 2D</strong> trên Unity &amp; C#.<br>
+            introDesc: `Tôi là sinh viên chuyên ngành Công nghệ Phần mềm tại Học viện Nông nghiệp Việt Nam, phát triển song song hai mảng: <strong>Web Full-Stack</strong> (React, ASP.NET Core Web API, SQL Server) và <strong>Game 2D</strong> trên Unity &amp; C#.<br>
                         Tôi chú trọng kiến trúc mã nguồn rõ ràng, trải nghiệm người dùng mượt mà và luôn sẵn sàng đón nhận cơ hội thực tập, dự án thực tế để nâng cao chuyên môn.`,
             pillarWebTitle: 'Web Full-Stack',
-            pillarWebStack: 'React 19 · .NET 9 API · SQL Server',
+            pillarWebStack: 'React · ASP.NET Core · SQL Server',
             pillarGameTitle: 'Phát triển Game',
-            pillarGameStack: 'Unity URP 2D · C# · ShaderLab',
+            pillarGameStack: 'Unity 2D · C# · Design Patterns',
             ctaProjects: 'Khám phá Dự án',
             ctaContact: 'Liên hệ hợp tác',
             skillsTitle: 'Kỹ Năng',
@@ -107,28 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
             gameMobileTitle: 'Phát triển Game & Desktop',
             toolsSoftSkills: 'Công cụ & Kỹ năng mềm',
             teamwork: 'Làm việc nhóm',
-            communication: 'Giao tiếp',
             projectsTitle: 'Dự Án Nổi Bật',
             projectsSubtitle: 'Tuyển tập 3 dự án tiêu biểu theo hai hướng phát triển chính: Hệ thống Web Full-Stack / Desktop .NET và Game Unity 2D.',
-            transitionLabel: 'Chuyển cảnh:',
-            modeAuto: 'Đa hiệu ứng',
-            modeWipe: 'Màn quét',
-            modeIris: 'Vòng mở',
-            modeFlip: 'Lật 3D',
-            modeZoom: 'Thu phóng',
-            modeShutter: 'Màn trập',
-            filterAll: 'Tất cả',
-            filterGame: 'Game Unity',
-            filterWeb: 'Web Full-Stack',
-            filterApp: 'Desktop .NET',
-            trackGameTitle: 'Phát Triển Game — Unity & C#',
-            trackGameDesc: 'Dự án game hành động phiêu lưu 2D tập trung vào hệ thống chiến đấu, bản đồ và hiệu ứng hình ảnh trên Unity.',
-            trackGameCount: '1 dự án Game',
-            trackWebAppTitle: 'Web Full-Stack & Phần Mềm .NET',
-            trackWebAppDesc: 'Hệ thống quản lý y tế Web Full-Stack (React 19 + .NET 9) cùng ứng dụng quản lý bán sách trên .NET WinForms.',
-            trackWebAppCount: '1 Web · 1 Desktop',
             btnDetails: 'Chi tiết',
-            btnSpotlight: 'Chiếu trên sân khấu',
             btnSource: 'GitHub',
             btnSourceStage: 'GitHub',
             btnLiveDemo: 'Demo',
@@ -141,21 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categories: {
                 web: 'Web Full-Stack',
                 game: 'Game Unity',
-                desktop: 'Phần mềm .NET',
-                mobile: 'Ứng dụng Android'
-            },
-            shortTags: {
-                web: 'WEB',
-                game: 'GAME',
-                desktop: '.NET',
-                mobile: 'APP'
-            },
-            effectNames: {
-                wipe: 'Màn quét chéo',
-                iris: 'Vòng mở tâm',
-                flip: 'Lật không gian 3D',
-                zoom: 'Thu phóng chiều sâu',
-                shutter: 'Màn trập điện ảnh'
+                desktop: 'Phần mềm .NET'
             }
         },
         en: {
@@ -166,12 +99,12 @@ document.addEventListener('DOMContentLoaded', () => {
             aboutMeTitle: 'About Me',
             introRole: 'Full-Stack Web & Unity Game Developer',
             introMeta: 'Software Engineering · Vietnam National University of Agriculture · Hanoi',
-            introDesc: `I'm a Software Engineering student at Vietnam National University of Agriculture building across two core crafts: <strong>Full-Stack Web Systems</strong> (React, .NET RESTful API, SQL Server) and <strong>2D Indie Games</strong> in Unity &amp; C#.<br>
+            introDesc: `I'm a Software Engineering student at Vietnam National University of Agriculture building across two core crafts: <strong>Full-Stack Web Systems</strong> (React, ASP.NET Core Web API, SQL Server) and <strong>2D Indie Games</strong> in Unity &amp; C#.<br>
                         I care deeply about clean architecture, fluid user interaction, and hands-on engineering opportunities where I can grow and deliver real value.`,
             pillarWebTitle: 'Full-Stack Web',
-            pillarWebStack: 'React 19 · .NET 9 API · SQL Server',
+            pillarWebStack: 'React · ASP.NET Core · SQL Server',
             pillarGameTitle: 'Game Development',
-            pillarGameStack: 'Unity URP 2D · C# · ShaderLab',
+            pillarGameStack: 'Unity 2D · C# · Design Patterns',
             ctaProjects: 'Explore Projects',
             ctaContact: 'Get in Touch',
             skillsTitle: 'Skills',
@@ -181,28 +114,9 @@ document.addEventListener('DOMContentLoaded', () => {
             gameMobileTitle: 'Game & Desktop Development',
             toolsSoftSkills: 'Tools & Soft Skills',
             teamwork: 'Teamwork',
-            communication: 'Communication',
             projectsTitle: 'Featured Projects',
-            projectsSubtitle: 'Curated across two core engineering pillars: Full-Stack Web & .NET Desktop Software and Unity 2D Game Development — paired with fluid scene transitions.',
-            transitionLabel: 'Transition:',
-            modeAuto: 'Auto Mix',
-            modeWipe: 'Curtain Wipe',
-            modeIris: 'Iris Portal',
-            modeFlip: '3D Flip',
-            modeZoom: 'Zoom Blur',
-            modeShutter: 'Shutter',
-            filterAll: 'All',
-            filterGame: 'Unity Games',
-            filterWeb: 'Full-Stack Web',
-            filterApp: '.NET Desktop',
-            trackGameTitle: 'Game Development — Unity & C#',
-            trackGameDesc: '2D action-adventure indie game crafted with modular combat systems, shaders, inventory, and smooth scene flows in Unity.',
-            trackGameCount: '1 Game Title',
-            trackWebAppTitle: 'Full-Stack Web & .NET Software',
-            trackWebAppDesc: 'React 19 + .NET 9 healthcare web platform alongside Windows Forms (.NET + SQL Server) desktop software.',
-            trackWebAppCount: '1 Web · 1 Desktop',
+            projectsSubtitle: 'Selected projects spanning Full-Stack Web Systems, .NET Desktop Software, and Unity 2D Game Development.',
             btnDetails: 'Details',
-            btnSpotlight: 'Focus on Stage',
             btnSource: 'GitHub',
             btnSourceStage: 'GitHub',
             btnLiveDemo: 'Live Demo',
@@ -215,39 +129,21 @@ document.addEventListener('DOMContentLoaded', () => {
             categories: {
                 web: 'Full-Stack Web',
                 game: 'Unity Game',
-                desktop: '.NET Desktop',
-                mobile: 'Android Mobile'
-            },
-            shortTags: {
-                web: 'WEB',
-                game: 'GAME',
-                desktop: '.NET',
-                mobile: 'APP'
-            },
-            effectNames: {
-                wipe: 'Curtain Wipe',
-                iris: 'Iris Portal',
-                flip: '3D Stage Flip',
-                zoom: 'Depth Zoom Blur',
-                shutter: 'Cinema Shutter'
+                desktop: '.NET Desktop'
             }
         }
     };
 
     /* ==========================================================================
-       2. CURATED 3-PROJECT CATALOG (Full-Stack Web, .NET Desktop & Unity Game)
+       2. CURATED 3-PROJECT CATALOG
        ========================================================================== */
     const projectsData = [
         {
             id: 'vnuacare',
             category: 'web',
-            track: 'webapp',
-            featuredWide: false,
             year: '2026',
-            accent: '#0f766e',
-            accentSoft: 'rgba(15, 118, 110, 0.34)',
             image: './assets/img/projects/vnuacare.png',
-            webp: null,
+            stackSummary: 'React · ASP.NET Core · Docker',
             links: {
                 primary: { url: 'https://github.com/ducklong0210/VnuaCare-UI', type: 'source', labelKey: 'btnSource' },
                 extra: { url: 'https://github.com/ducklong0210/VnuaCare-API', icon: 'fas fa-server', labelKey: 'btnBackend' }
@@ -296,50 +192,46 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'dark-elf',
             category: 'game',
-            track: 'game',
-            featuredWide: true,
             year: '2026',
-            accent: '#6d28d9',
-            accentSoft: 'rgba(109, 40, 217, 0.34)',
             image: './assets/img/projects/dark-elf.jpg',
-            webp: null,
+            stackSummary: 'Unity 2D · C# · Design Patterns',
             links: {
                 primary: { url: 'https://github.com/ducklong0210/Dark-Elf', type: 'source', labelKey: 'btnSource' }
             },
             tech: [
-                { name: 'Unity', icon: 'devicon-unity-plain' },
+                { name: 'Unity 2D', icon: 'devicon-unity-plain' },
                 { name: 'C#', icon: 'devicon-csharp-plain colored' },
                 { name: 'ShaderLab / HLSL', icon: 'fas fa-wand-magic-sparkles' }
             ],
             copy: {
                 default: {
-                    shortTitle: 'Dark Elf',
+                    shortTitle: 'Dark-Elf 2D',
                     title: "The Dark Elf's Descent",
-                    desc: 'Hành Trình Chạm Đáy Của Yêu Tinh Bóng Tối — tựa game hành động phiêu lưu xây dựng trên Unity và C# với nhiều bản đồ (Map1–Map3), hệ thống chiến đấu, kỹ năng, vũ khí, cửa hàng và hiệu ứng hình ảnh CFXR.',
+                    desc: 'Trò chơi hành động nhập vai đi cảnh 2D (Mobile & PC) xây dựng trên Unity và C# với nhiều bản đồ, chiến đấu quái vật, thu thập xu cùng âm thanh và hiệu ứng đồng bộ theo nhịp nhạc.',
                     highlights: [
-                        'Cấu trúc module gameplay hoàn chỉnh: Player, Enemies, Weapons, Projectiles, Skill & Shop.',
-                        'Hỗ trợ hệ thống túi đồ (Bag/Inventory), thu thập xu, lưu tiến trình DataPersistence và âm thanh.',
-                        'Đa cảnh chuyển màn mượt mà (Launch, Loading, MenuNew, MapMain, Map1–Map3).'
+                        'Cấu trúc module gameplay C# theo OOP, áp dụng State Machine, Singleton Pattern và các Design Patterns.',
+                        'Giao diện và luồng chơi hoàn chỉnh: Start, Pause, tùy chỉnh âm thanh, túi đồ, cửa hàng và lưu tiến trình.',
+                        'Chuyển màn liền mạch (Launch, Loading, MenuNew, MapMain, Map1–Map3) tối ưu cho cả Mobile & PC.'
                     ]
                 },
                 vn: {
-                    shortTitle: 'Dark Elf',
+                    shortTitle: 'Dark-Elf 2D',
                     title: "The Dark Elf's Descent",
-                    desc: 'Hành Trình Chạm Đáy Của Yêu Tinh Bóng Tối — tựa game hành động phiêu lưu xây dựng trên Unity và C# với nhiều bản đồ (Map1–Map3), hệ thống chiến đấu, kỹ năng, vũ khí, cửa hàng và hiệu ứng hình ảnh CFXR.',
+                    desc: 'Trò chơi hành động nhập vai đi cảnh 2D (Mobile & PC) xây dựng trên Unity và C# với nhiều bản đồ, chiến đấu quái vật, thu thập xu cùng âm thanh và hiệu ứng đồng bộ theo nhịp nhạc.',
                     highlights: [
-                        'Cấu trúc mã nguồn gameplay theo module: Nhân vật, Quái vật, Vũ khí, Kỹ năng và Cửa hàng.',
-                        'Tích hợp túi đồ (Inventory), lưu dữ liệu DataPersistence, Joystick và quản lý âm thanh.',
-                        'Chuyển cảnh liền mạch qua các màn chơi Launch, Loading, MenuNew, MapMain và Map1–Map3.'
+                        'Cấu trúc mã nguồn gameplay C# theo OOP, áp dụng State Machine, Singleton Pattern và các Design Patterns.',
+                        'Giao diện và luồng chơi hoàn chỉnh: Start, Pause, tùy chỉnh âm thanh, túi đồ, cửa hàng và lưu dữ liệu.',
+                        'Chuyển cảnh liền mạch qua các màn chơi và tối ưu trải nghiệm trên cả Mobile lẫn PC.'
                     ]
                 },
                 en: {
-                    shortTitle: 'Dark Elf',
+                    shortTitle: 'Dark-Elf 2D',
                     title: "The Dark Elf's Descent",
-                    desc: 'An atmospheric 2D action-adventure indie game built with Unity and C#, featuring multi-map exploration (Map1–Map3), combat weapons, skills, inventory & shop systems, data persistence, and CFXR visual effects.',
+                    desc: 'A 2D action-platformer RPG (Mobile & PC) built with Unity and C#, featuring multi-map combat, coin collection, inventory & shop systems, and audio/visual effects synchronized with the music.',
                     highlights: [
-                        'Modular C# architecture covering Player, Enemies, Weapons, Projectiles, Skills, and Shop.',
-                        'Integrated Bag/Inventory UI, coin progression, DataPersistence save system, and AudioManager.',
-                        'Structured scene flow across Launch, Loading, MenuNew, MapMain, and Map1–Map3.'
+                        'Modular C# gameplay architecture applying OOP, State Machine, Singleton Pattern, and Design Patterns.',
+                        'Complete UI and game loop including Start/Pause menus, audio customization, inventory, and save persistence.',
+                        'Smooth multi-scene progression (Launch, Loading, MenuNew, MapMain, Map1–Map3) targeting Mobile & PC.'
                     ]
                 }
             }
@@ -347,13 +239,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'qlbansach',
             category: 'desktop',
-            track: 'webapp',
-            featuredWide: false,
             year: '2026',
-            accent: '#be123c',
-            accentSoft: 'rgba(190, 18, 60, 0.3)',
             image: './assets/img/jpg/app-books.jpg',
-            webp: './assets/img/webp/app-books.webp',
+            stackSummary: 'C# · WinForms · SQL Server',
             links: {
                 primary: { url: 'https://github.com/ducklong0210/QLBanSach', type: 'source', labelKey: 'btnSource' }
             },
@@ -403,7 +291,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const state = {
         lang: 'default',
         activeIndex: 0,
-        activeFilter: 'all', // all | game | web | app
         autoplay: !prefersReducedMotion,
         autoplayDuration: 6200,
         isStageHovered: false,
@@ -447,11 +334,6 @@ document.addEventListener('DOMContentLoaded', () => {
         stageProgressFill: document.getElementById('stage-progress-fill'),
         stageFilmstrip: document.getElementById('stage-filmstrip'),
 
-        filterTabsWrap: document.getElementById('project-filter-tabs'),
-        filterTabs: document.querySelectorAll('#project-filter-tabs .filter-tab'),
-        filterIndicator: document.getElementById('filter-active-indicator'),
-        projectsGrid: document.getElementById('projects-grid'),
-
         modal: document.getElementById('project-modal'),
         modalDialog: document.getElementById('project-modal-dialog'),
         modalContent: document.getElementById('modal-scene-content'),
@@ -472,14 +354,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const getCopy = () => uiCopy[state.lang] || uiCopy.default;
     const getProjectCopy = (project) => project.copy[state.lang] || project.copy.default;
 
-    function projectMatchesFilter(project, filterKey) {
-        if (filterKey === 'all') return true;
-        if (filterKey === 'app') return project.category === 'desktop' || project.category === 'mobile';
-        return project.category === filterKey;
-    }
-
     /* ==========================================================================
-       4. RENDER STRUCTURED TWO-TRACK SHOWCASE (GAME vs WEB & APP) + FILMSTRIP
+       4. FULL-WIDTH 3-TAB PROJECT SWITCHER
        ========================================================================== */
     function renderFilmstrip() {
         if (!els.stageFilmstrip) return;
@@ -502,6 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="filmstrip-meta">
                     <span class="filmstrip-kicker">${num} · ${catLabel}</span>
                     <span class="filmstrip-label">${pCopy.shortTitle}</span>
+                    <span class="filmstrip-stack">${project.stackSummary}</span>
                 </div>
             `;
             btn.addEventListener('click', () => {
@@ -516,190 +393,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateFilmstripActive() {
+        if (!els.stageFilmstrip) return;
         const items = els.stageFilmstrip.querySelectorAll('.filmstrip-item');
         items.forEach((item, idx) => {
             const active = idx === state.activeIndex;
             item.classList.toggle('is-active', active);
             item.setAttribute('aria-selected', active ? 'true' : 'false');
-            if (active && els.stageFilmstrip.scrollWidth > els.stageFilmstrip.clientWidth) {
-                item.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
-            }
-        });
-    }
-
-    function createCardElement(project, idx, copy) {
-        const pCopy = getProjectCopy(project);
-        const catLabel = copy.categories[project.category] || project.category;
-        const matchesFilter = projectMatchesFilter(project, state.activeFilter);
-
-        const card = document.createElement('article');
-        card.className = 'project-card' +
-            (project.featuredWide ? ' is-featured-wide' : '') +
-            (idx === state.activeIndex ? ' is-stage-current' : '') +
-            (matchesFilter ? '' : ' is-hidden');
-        card.dataset.projectId = project.id;
-        card.dataset.category = project.category;
-        card.dataset.track = project.track;
-        card.dataset.index = String(idx);
-        card.setAttribute('tabindex', '0');
-
-        const mediaMarkup = project.webp
-            ? `<picture>
-                   <source type="image/webp" srcset="${project.webp}" />
-                   <img src="${project.image}" alt="${pCopy.title}" loading="lazy" />
-               </picture>`
-            : `<img src="${project.image}" alt="${pCopy.title}" loading="lazy" />`;
-
-        const techIcons = project.tech
-            .map((t) => `<i class="${t.icon}" title="${t.name}" aria-hidden="true"></i>`)
-            .join('');
-
-        const featuredList = project.featuredWide
-            ? `<ul class="card-featured-highlights">
-                   ${pCopy.highlights.map((h) => `<li><i class="fas fa-angle-right" aria-hidden="true"></i><span>${h}</span></li>`).join('')}
-               </ul>`
-            : '';
-
-        const primaryIcon = project.links.primary.type === 'demo' ? 'fas fa-arrow-up-right-from-square' : 'fab fa-github';
-        const extraAction = project.links.extra
-            ? `<a class="project-link" target="_blank" rel="noopener noreferrer" href="${project.links.extra.url}">
-                   <i class="${project.links.extra.icon}" aria-hidden="true"></i>
-                   <span>${copy[project.links.extra.labelKey]}</span>
-               </a>`
-            : '';
-
-        card.innerHTML = `
-            <div class="card-media">
-                ${mediaMarkup}
-            </div>
-            <div class="card-body">
-                <div class="card-meta-row">
-                    <span class="card-badge">${catLabel}</span>
-                    <span class="card-year">${project.year}</span>
-                </div>
-                <h3>${pCopy.title}</h3>
-                <div class="project-tech" aria-label="${project.tech.map((t) => t.name).join(', ')}">
-                    ${techIcons}
-                </div>
-                <p class="project-desc">${pCopy.desc}</p>
-                ${featuredList}
-                <div class="card-actions">
-                    <button type="button" class="card-detail-btn" data-open-modal="${idx}">
-                        <i class="fas fa-expand" aria-hidden="true"></i>
-                        <span>${copy.btnDetails}</span>
-                    </button>
-                    <a class="project-link" target="_blank" rel="noopener noreferrer" href="${project.links.primary.url}">
-                        <i class="${primaryIcon}" aria-hidden="true"></i>
-                        <span>${copy[project.links.primary.labelKey]}</span>
-                    </a>
-                    ${extraAction}
-                </div>
-            </div>
-        `;
-
-        const detailBtn = card.querySelector('.card-detail-btn');
-        detailBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openModal(idx, detailBtn);
-        });
-
-        card.querySelectorAll('.project-link').forEach((extLink) => {
-            extLink.addEventListener('click', (e) => e.stopPropagation());
-        });
-
-        card.addEventListener('click', () => openModal(idx, card));
-        card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openModal(idx, card);
-            }
-        });
-
-        return card;
-    }
-
-    function buildTrackSection({ trackId, iconClass, title, desc, countText, items, copy }) {
-        const hasVisible = items.some(({ project }) => projectMatchesFilter(project, state.activeFilter));
-        const section = document.createElement('div');
-        section.className = 'project-track-section' + (hasVisible ? '' : ' is-track-hidden');
-        section.dataset.trackSection = trackId;
-
-        section.innerHTML = `
-            <div class="track-header">
-                <div class="track-title-group">
-                    <h3 class="track-heading"><span class="track-icon"><i class="${iconClass}" aria-hidden="true"></i></span><span>${title}</span></h3>
-                    <p class="track-desc">${desc}</p>
-                </div>
-                <span class="track-count-pill">${countText}</span>
-            </div>
-            <div class="projects-grid projects-showcase-grid"></div>
-        `;
-
-        const grid = section.querySelector('.projects-showcase-grid');
-        items.forEach(({ project, idx }) => {
-            grid.appendChild(createCardElement(project, idx, copy));
-        });
-
-        return section;
-    }
-
-    function renderProjectCards() {
-        if (!els.projectsGrid) return;
-        const copy = getCopy();
-        const gameItems = [];
-        const webAppItems = [];
-
-        projectsData.forEach((project, idx) => {
-            if (project.track === 'game') gameItems.push({ project, idx });
-            else webAppItems.push({ project, idx });
-        });
-
-        const fragment = document.createDocumentFragment();
-
-        // Track 1: Web Full-Stack & Application Software — Flagship Web wide card + 3 App columns
-        fragment.appendChild(buildTrackSection({
-            trackId: 'webapp',
-            iconClass: 'fas fa-layer-group',
-            title: copy.trackWebAppTitle,
-            desc: copy.trackWebAppDesc,
-            countText: copy.trackWebAppCount,
-            items: webAppItems,
-            copy
-        }));
-
-        // Track 2: Game Development (Unity & C#) — 3 balanced columns
-        fragment.appendChild(buildTrackSection({
-            trackId: 'game',
-            iconClass: 'fas fa-gamepad',
-            title: copy.trackGameTitle,
-            desc: copy.trackGameDesc,
-            countText: copy.trackGameCount,
-            items: gameItems,
-            copy
-        }));
-
-        els.projectsGrid.innerHTML = '';
-        els.projectsGrid.appendChild(fragment);
-        updateFilterCounts();
-    }
-
-    function updateFilterCounts() {
-        const counts = { all: projectsData.length, game: 0, web: 0, app: 0 };
-        projectsData.forEach((p) => {
-            if (p.category === 'game') counts.game += 1;
-            else if (p.category === 'web') counts.web += 1;
-            else if (p.category === 'desktop' || p.category === 'mobile') counts.app += 1;
-        });
-        document.querySelectorAll('.filter-count[data-count]').forEach((badge) => {
-            const key = badge.dataset.count;
-            if (counts[key] !== undefined) badge.textContent = String(counts[key]);
-        });
-    }
-
-    function syncActiveCardHighlight() {
-        const cards = els.projectsGrid.querySelectorAll('.project-card');
-        cards.forEach((card) => {
-            card.classList.toggle('is-stage-current', Number(card.dataset.index) === state.activeIndex);
         });
     }
 
@@ -766,7 +465,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         updateFilmstripActive();
-        syncActiveCardHighlight();
     }
 
     function clearStageAnimationClasses() {
@@ -808,7 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       6. AUTOPLAY SCHEDULER (Thuần CSS GPU progress bar — 0 vòng lặp rAF chạy nền!)
+       6. AUTOPLAY SCHEDULER (Thuần CSS GPU progress bar — 0 vòng lặp rAF)
        ========================================================================== */
     function updateAutoplayButtonUI() {
         if (!els.stageAutoplayBtn) return;
@@ -857,130 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       7. FLIP CATEGORY FILTERING & TRACK VISIBILITY
-       ========================================================================== */
-    function positionFilterIndicator(activeTab) {
-        if (!els.filterIndicator || !els.filterTabsWrap || !activeTab) return;
-        const wrapRect = els.filterTabsWrap.getBoundingClientRect();
-        const tabRect = activeTab.getBoundingClientRect();
-        if (tabRect.width === 0) return;
-        const offsetX = tabRect.left - wrapRect.left;
-        els.filterIndicator.style.width = `${tabRect.width}px`;
-        els.filterIndicator.style.transform = `translate3d(${offsetX}px, 0, 0)`;
-    }
-
-    function syncTrackHeadersVisibility() {
-        const trackSections = els.projectsGrid.querySelectorAll('.project-track-section');
-        trackSections.forEach((sec) => {
-            const visibleCards = sec.querySelectorAll('.project-card:not(.is-hidden)');
-            sec.classList.toggle('is-track-hidden', visibleCards.length === 0);
-        });
-    }
-
-    function applyCategoryFilter(filterKey) {
-        if (state.activeFilter === filterKey) return;
-        state.activeFilter = filterKey;
-
-        const cards = Array.from(els.projectsGrid.querySelectorAll('.project-card'));
-
-        els.filterTabs.forEach((tab) => {
-            const active = tab.dataset.filter === filterKey;
-            tab.classList.toggle('is-active', active);
-            tab.setAttribute('aria-selected', active ? 'true' : 'false');
-            if (active) positionFilterIndicator(tab);
-        });
-
-        // Also smoothly transition the Spotlight Stage to a matching project if needed
-        const currentProj = projectsData[state.activeIndex];
-        if (!projectMatchesFilter(currentProj, filterKey)) {
-            const firstMatchIdx = projectsData.findIndex((p) => projectMatchesFilter(p, filterKey));
-            if (firstMatchIdx !== -1) {
-                goToScene(firstMatchIdx, firstMatchIdx > state.activeIndex ? 'next' : 'prev');
-            }
-        }
-
-        if (prefersReducedMotion) {
-            cards.forEach((card) => {
-                const proj = projectsData[Number(card.dataset.index)];
-                const match = projectMatchesFilter(proj, filterKey);
-                card.classList.toggle('is-hidden', !match);
-                card.classList.remove('is-filtering-out', 'is-entering');
-            });
-            syncTrackHeadersVisibility();
-            return;
-        }
-
-        const firstRects = new Map();
-        const outgoing = [];
-        const surviving = [];
-        const incoming = [];
-
-        cards.forEach((card) => {
-            const proj = projectsData[Number(card.dataset.index)];
-            const isCurrentlyVisible = !card.classList.contains('is-hidden');
-            const willBeVisible = projectMatchesFilter(proj, filterKey);
-            if (isCurrentlyVisible) {
-                firstRects.set(card, card.getBoundingClientRect());
-            }
-            if (isCurrentlyVisible && !willBeVisible) outgoing.push(card);
-            else if (isCurrentlyVisible && willBeVisible) surviving.push(card);
-            else if (!isCurrentlyVisible && willBeVisible) incoming.push(card);
-        });
-
-        outgoing.forEach((card) => card.classList.add('is-filtering-out'));
-
-        const finishSwap = () => {
-            outgoing.forEach((card) => {
-                card.classList.add('is-hidden');
-                card.classList.remove('is-filtering-out');
-            });
-
-            // Unhide incoming track sections before measuring LAST positions
-            els.projectsGrid.querySelectorAll('.project-track-section').forEach((sec) => {
-                sec.classList.remove('is-track-hidden');
-            });
-
-            incoming.forEach((card, i) => {
-                card.classList.remove('is-hidden', 'is-filtering-out', 'is-entering');
-                card.style.setProperty('--enter-delay', `${Math.min(i * 55, 240)}ms`);
-                void card.offsetWidth;
-                card.classList.add('is-entering');
-            });
-
-            syncTrackHeadersVisibility();
-
-            surviving.forEach((card) => {
-                const prev = firstRects.get(card);
-                if (!prev) return;
-                const next = card.getBoundingClientRect();
-                const dx = prev.left - next.left;
-                const dy = prev.top - next.top;
-                if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-
-                card.style.transition = 'none';
-                card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-                requestAnimationFrame(() => {
-                    card.style.transition = 'transform 480ms cubic-bezier(0.16, 1, 0.3, 1)';
-                    card.style.transform = 'translate3d(0, 0, 0)';
-                    const cleanup = () => {
-                        card.style.transition = '';
-                        card.style.transform = '';
-                        card.removeEventListener('transitionend', cleanup);
-                    };
-                    card.addEventListener('transitionend', cleanup);
-                });
-            });
-        };
-
-        if (outgoing.length > 0) {
-            setTimeout(finishSwap, 200);
-        } else {
-            finishSwap();
-        }
-    }
-
-    /* ==========================================================================
-       8. PROJECT SCENE INSPECTOR MODAL
+       7. PROJECT SCENE INSPECTOR MODAL
        ========================================================================== */
     function populateModal(index, direction = null) {
         const project = projectsData[index];
@@ -1070,7 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       9. LANGUAGE SWITCHER WITH SMOOTH CROSSFADE
+       8. LANGUAGE SWITCHER WITH SMOOTH CROSSFADE
        ========================================================================== */
     function updateLanguage(lang, animate = true) {
         state.lang = uiCopy[lang] ? lang : 'default';
@@ -1088,11 +663,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             renderStageContent(state.activeIndex);
             renderFilmstrip();
-            renderProjectCards();
             if (state.modalOpen) populateModal(state.modalIndex);
-
-            const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
-            requestAnimationFrame(() => positionFilterIndicator(activeTab));
         };
 
         if (!animate || prefersReducedMotion) {
@@ -1110,7 +681,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       10. SECTION SCENE CURTAIN, SCROLL PROGRESS & INTERSECTION OBSERVERS
+       9. SECTION SCENE CURTAIN, SCROLL PROGRESS & INTERSECTION OBSERVERS
        ========================================================================== */
     function triggerSectionCurtain(targetId) {
         const target = document.getElementById(targetId);
@@ -1201,7 +772,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       11. EVENT WIRING
+       10. EVENT WIRING
        ========================================================================== */
     els.stagePrevBtn.addEventListener('click', () => goToScene(state.activeIndex - 1, 'prev'));
     els.stageNextBtn.addEventListener('click', () => goToScene(state.activeIndex + 1, 'next'));
@@ -1241,10 +812,6 @@ document.addEventListener('DOMContentLoaded', () => {
         state.autoplay = !state.autoplay;
         updateAutoplayButtonUI();
         syncAutoplayState();
-    });
-
-    els.filterTabs.forEach((tab) => {
-        tab.addEventListener('click', () => applyCategoryFilter(tab.dataset.filter));
     });
 
     els.modalCloseBtn.addEventListener('click', closeModal);
@@ -1315,26 +882,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     /* ==========================================================================
-       11B. LIGHTWEIGHT RESIZE SYNC (Nhẹ tuyệt đối, không ép reflow khi kéo cửa sổ)
-       ========================================================================== */
-    let resizeDebounceTimer = null;
-    window.addEventListener('resize', () => {
-        if (resizeDebounceTimer) clearTimeout(resizeDebounceTimer);
-        resizeDebounceTimer = setTimeout(() => {
-            const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
-            positionFilterIndicator(activeTab);
-        }, 80);
-    }, { passive: true });
-
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-            const activeTab = els.filterTabsWrap.querySelector('.filter-tab.is-active');
-            positionFilterIndicator(activeTab);
-        });
-    }
-
-    /* ==========================================================================
-       12. BOOTSTRAP
+       11. BOOTSTRAP
        ========================================================================== */
     updateLanguage('default', false);
     updateAutoplayButtonUI();

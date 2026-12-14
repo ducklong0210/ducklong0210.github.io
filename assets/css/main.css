@@ -1,7 +1,7 @@
 /* =========================================================
    NGUYỄN ĐỨC LONG — Portfolio (base)
    Phong cách: Midnight & Champagne Gold — tối ưu mượt 60-120fps
-   Hệ font: Bricolage Grotesque · Be Vietnam Pro · JetBrains Mono
+   Hệ font: Be Vietnam Pro (đồng bộ không chân, rõ dấu tiếng Việt toàn trang)
    ========================================================= */
 
 /* ---------- 1. Biến thiết kế & Nhịp khoảng cách ---------- */
@@ -19,11 +19,11 @@
     --line: rgba(201, 169, 110, 0.2);
     --line-strong: rgba(201, 169, 110, 0.48);
 
-    --font-signature: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
-    --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
-    --font-serif: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
+    --font-signature: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-serif: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-mono: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --container-max: 1160px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
