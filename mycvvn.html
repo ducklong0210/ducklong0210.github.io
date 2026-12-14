@@ -1,114 +1,194 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nguyễn Đức Long</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Css -->
-    <link rel="stylesheet" href="./assets/css/style.css">
-     <link rel="shortcut icon" href="./assets/img/favicon.ico" />
-    
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="description" content="CV Tiếng Việt của Nguyễn Đức Long — Thực tập sinh Lập trình Web Full-Stack (.NET, React, SQL Server) & Game Unity 2D." />
+    <title>Nguyễn Đức Long — CV Tiếng Việt</title>
+    <link rel="shortcut icon" href="./assets/img/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="./assets/css/style.css?v=3" />
 </head>
-<body class="p-4">
-    <!-- Main CV container -->
-    <div class="cv-container">
-        <!-- Header section with avatar, name, and title -->
-        <div class="header-section text-center">
-            <img src="assets/img/jpg/avt-me.jpg" alt="Ảnh đại diện" class="profile-pic mx-auto">
-            <h1 class="text-4xl font-bold mt-4">Nguyễn Đức Long</h1>
-            <p class="mt-2 text-lg font-medium">Lập trình viên | Game Developer</p>
-        </div>
-
-        <div class="md:flex">
-            <!-- Left column for contact info, skills, hobbies -->
-            <div class="left-column p-8 md:w-1/3">
-                <!-- Contact section -->
-                <div class="contact-section mb-8">
-                    <h2 class="text-xl font-bold text-gray-800 pb-2 border-b-2 border-gray-300">Liên hệ</h2>
-                    <ul class="space-y-2 text-sm text-gray-700">
-                        <li><i class="fa-solid fa-phone mr-1 text-blue-600"></i>0342722287</li>
-                        <li><i class="fa-solid fa-calendar mr-1 text-blue-600"></i>02/10/2004</li>
-                        <li><i class="fa-solid fa-envelope mr-1 text-blue-600"></i>nguyenduclongtbb@gmail.com</li>
-                        <li><i class="fa-solid fa-link mr-1 text-blue-600"></i><a href="https://github.com/ducklong0210" target="_blank" class="hover:underline">github.com/ducklong0210</a></li>
-                        <li><i class="fa-solid fa-location-dot mr-1 text-blue-600"></i>Trâu Quỳ, Hà Nội</li>
-                    </ul>
-                </div>
-
-                <!-- Skills section -->
-               <div class="skills-section mb-8">
-                    <h2 class="text-xl font-bold text-gray-800 pb-2 border-b-2 border-gray-300">Kỹ năng</h2>
-                    <ul class="space-y-2 text-sm text-gray-700">
-                        <li><strong>Front-End:</strong> <i class="fa-brands fa-html5 mr-1 text-orange-500"></i></i>HTML, <i class="fa-brands fa-css3-alt mr-1 text-blue-500"></i>CSS, Bootstrap</li>
-                        <li><strong>Game Development:</strong> <i class="fa-brands fa-unity mr-1 text-gray-800"></i>Unity</li>
-                        <li><strong>Mobile App:</strong> <i class="fa-brands fa-android mr-1 text-green-600"></i>Android Studio</li>
-                        <li><strong>Desktop App:</strong> <i class="fa-brands fa-windows mr-1 text-blue-500"></i>WinForms (.NET)</li>
-                        <li><strong>Database:</strong> <i class="fa-solid fa-database mr-1 text-blue-600"></i>MySQL, SQL Lite</li>
-                        <li><strong>Testing:</strong> Kiến thức cơ bản về Testcase và quản lý lỗi</li>
-                        <li><strong>Kỹ năng mềm:</strong> Làm việc nhóm, giao tiếp, thuyết trình</li>
-                    </ul>
-                </div>
-
-                <!-- Hobbies section -->
-                <div class="hobbies-section">
-                    <h2 class="text-xl font-bold text-gray-800 pb-2 border-b-2 border-gray-300">Sở thích</h2>
-                    <ul class="space-y-2 text-sm text-gray-700">
-                        <li>Nghe nhạc</li>
-                        <li>Chơi thể thao</li>
-                        <li>Nghiên cứu về AI</li>
-                    </ul>
-                </div>
+<body>
+    <nav class="cv-toolbar" aria-label="Điều hướng CV">
+        <a class="cv-back-link" href="./index.html">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <span>Quay lại Portfolio</span>
+        </a>
+        <div class="cv-toolbar-actions">
+            <div class="cv-lang-switch" role="group" aria-label="Chọn ngôn ngữ CV">
+                <a class="cv-lang-btn is-active" href="./mycvvn.html" aria-current="page">Tiếng Việt</a>
+                <a class="cv-lang-btn" href="./mycveng.html">English</a>
             </div>
-
-            <!-- Right column for summary, education, experience -->
-            <div class="right-column p-8 md:w-2/3">
-                <!-- Career objective section -->
-                <div class="section mb-8">
-                    <h2 class="text-2xl font-bold text-blue-900 pb-2 border-b-2 border-gray-300">Mục tiêu nghề nghiệp</h2>
-                    <p class="text-gray-700">Tôi mong muốn áp dụng những kiến thức chuyên môn đã được học để phát triển bản thân trong lĩnh vực lập trình. Với kinh nghiệm làm việc thực tế, tôi đặt mục tiêu trở thành một chuyên gia lập trình chuyên nghiệp trong vài năm tới.</p>
-                </div>
-
-                <!-- Education section -->
-                <div class="section mb-8">
-                    <h2 class="text-2xl font-bold text-blue-900 pb-2 border-b-2 border-gray-300">Học vấn</h2>
-                    <div class="item">
-                        <h3 class="text-xl font-semibold">Công nghệ phần mềm</h3>
-                        <p class="text-sm text-gray-500">T10/2022 - Nay</p>
-                        <p class="mt-1 text-gray-700">Học Viện Nông Nghiệp Việt Nam</p>
-                    </div>
-                </div>
-
-                <!-- Work experience section -->
-                <div class="section mb-8">
-                    <h2 class="text-2xl font-bold text-blue-900 pb-2 border-b-2 border-gray-300">Kinh nghiệm làm việc</h2>
-                    <div class="item mb-6">
-                        <h3 class="text-xl font-semibold">Kỹ thuật viên vận hành lớp học trực tuyến</h3>
-                        <p class="text-sm text-gray-500">T11/2024 - T4/2025</p>
-                        <p class="mt-1 text-gray-700">CÔNG TY TNHH PHÁT TRIỂN GIẢI PHÁP & CNTT DIỆP ANH</p>
-                        <ul class="list-disc list-inside mt-2 text-gray-600 space-y-1">
-                            <li>Kiểm tra danh sách cần hỗ trợ và liên hệ phụ huynh cài đặt ứng dụng.</li>
-                            <li>Kiểm tra camera và micro của học viên trước buổi học.</li>
-                            <li>Giám sát ca học để xử lý lỗi kỹ thuật kịp thời.</li>
-                            <li>Chăm sóc khách hàng và kiểm tra thiết bị của giáo viên nước ngoài.</li>
-                        </ul>
-                    </div>
-                    <div class="item">
-                        <h3 class="text-xl font-semibold">Xây dựng và phát triển kênh TikTok</h3>
-                        <p class="text-sm text-gray-500">T10/2022 - Hiện tại</p>
-                        <p class="mt-1 text-gray-700">FREELANCER</p>
-                        <ul class="list-disc list-inside mt-2 text-gray-600 space-y-1">
-                            <li>Tạo và quản lý kênh TikTok, TikTok Shop.</li>
-                            <li>Tìm kiếm sản phẩm và thực hiện tiếp thị liên kết (affiliate marketing).</li>
-                            <li>Sản xuất video và đăng bài theo kế hoạch.</li>
-                            <li>Nghiên cứu và cập nhật các tính năng mới của TikTok Shop.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            <button type="button" class="cv-print-btn" onclick="window.print()">
+                <i class="fas fa-print" aria-hidden="true"></i>
+                <span>In / Lưu PDF</span>
+            </button>
         </div>
-    </div>
+    </nav>
+
+    <main class="cv-sheet">
+        <header class="cv-header">
+            <div class="cv-avatar-wrap">
+                <img class="cv-avatar" src="./assets/img/jpg/avt-me.jpg" alt="Ảnh chân dung Nguyễn Đức Long" />
+            </div>
+            <div class="cv-identity">
+                <h1 class="cv-name">Nguyễn Đức Long</h1>
+                <p class="cv-role">Thực tập sinh Lập trình — Web Full-Stack &amp; Game Unity</p>
+                <ul class="cv-contact-list">
+                    <li>
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <a href="tel:0342722287">0342722287</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:nguyenduclongtbb@gmail.com">nguyenduclongtbb@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                        <a href="https://github.com/ducklong0210" target="_blank" rel="noopener noreferrer">github.com/ducklong0210</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                        <a href="https://ducklong0210.github.io" target="_blank" rel="noopener noreferrer">ducklong0210.github.io</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-location-dot" aria-hidden="true"></i>
+                        <span>32/43 An Dương, Hồng Hà, Hà Nội</span>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <section class="cv-section" aria-labelledby="sec-objective">
+            <h2 class="cv-section-title" id="sec-objective">Mục tiêu nghề nghiệp</h2>
+            <p class="cv-summary">
+                Là sinh viên chuyên ngành Công nghệ Phần mềm với niềm đam mê xây dựng các hệ thống phần mềm hiệu năng cao và kiến trúc mã nguồn sạch, tôi tập trung nghiên cứu chuyên sâu về tư duy logic, các mẫu thiết kế (Design Patterns) và tối ưu hiệu suất hệ thống. Mục tiêu của tôi là nhanh chóng hòa nhập vào môi trường phát triển chuyên nghiệp của doanh nghiệp, vận dụng kỹ năng kỹ thuật để mang lại giải pháp hiệu quả cho các sản phẩm thực tế và không ngừng hoàn thiện để trở thành lập trình viên Senior trong tương lai.
+            </p>
+        </section>
+
+        <section class="cv-section" aria-labelledby="sec-skills">
+            <h2 class="cv-section-title" id="sec-skills">Kỹ năng chuyên môn</h2>
+            <dl class="cv-skills-list">
+                <div class="cv-skill-row">
+                    <dt class="cv-skill-label">Backend</dt>
+                    <dd class="cv-skill-items">C#, ASP.NET Core Web API, EF Core, MediatR, JWT</dd>
+                </div>
+                <div class="cv-skill-row">
+                    <dt class="cv-skill-label">Frontend</dt>
+                    <dd class="cv-skill-items">React, Vite, JavaScript, HTML, CSS</dd>
+                </div>
+                <div class="cv-skill-row">
+                    <dt class="cv-skill-label">Cơ sở dữ liệu</dt>
+                    <dd class="cv-skill-items">SQL Server, MySQL, Redis</dd>
+                </div>
+                <div class="cv-skill-row">
+                    <dt class="cv-skill-label">Công cụ</dt>
+                    <dd class="cv-skill-items">Git, GitHub, Docker, Swagger, Cloudflare</dd>
+                </div>
+                <div class="cv-skill-row">
+                    <dt class="cv-skill-label">Game Engine</dt>
+                    <dd class="cv-skill-items">Unity 2D</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="cv-section" aria-labelledby="sec-projects">
+            <h2 class="cv-section-title" id="sec-projects">Dự án nổi bật</h2>
+
+            <article class="cv-project">
+                <div class="cv-entry-head">
+                    <h3 class="cv-entry-title">VnuaCare — Hệ thống Quản lý Hồ sơ Khám Sức Khỏe Định Kỳ</h3>
+                    <span class="cv-entry-date">09/2026 – Hiện tại</span>
+                </div>
+                <div class="cv-project-meta">
+                    <span class="cv-project-role">Dự án cá nhân · Lập trình viên Full-Stack</span>
+                    <div class="cv-project-links">
+                        <a class="cv-repo-link" href="https://github.com/ducklong0210/VnuaCare-API" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span>VnuaCare-API</span>
+                        </a>
+                        <a class="cv-repo-link" href="https://github.com/ducklong0210/VnuaCare-UI" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span>VnuaCare-UI</span>
+                        </a>
+                    </div>
+                </div>
+                <p class="cv-project-desc">
+                    Hệ thống web quản lý và theo dõi hồ sơ khám sức khỏe định kỳ cho cán bộ, giảng viên.
+                </p>
+                <p class="cv-tech-line">
+                    <strong>Công nghệ:</strong> C#, ASP.NET Core Web API, EF Core, SQL Server, React, Vite, Docker
+                </p>
+                <ul class="cv-bullets">
+                    <li>Triển khai kiến trúc backend phân tầng áp dụng CQRS và MediatR, tách biệt DbContext đọc/ghi và áp dụng caching cho dữ liệu danh mục.</li>
+                    <li>Tích hợp xác thực JWT, phân quyền theo vai trò (RBAC) và tự động ghi nhật ký thay đổi dữ liệu (audit logging) thông qua EF Core Interceptors.</li>
+                    <li>Quản lý hồ sơ khám đa chuyên khoa, xuất báo cáo PDF với QuestPDF, gửi email cảnh báo sức khỏe qua MailKit và hỗ trợ nhập dữ liệu cán bộ hàng loạt.</li>
+                    <li>Phát triển giao diện React + Vite cho quản trị viên, nhân viên y tế và cổng tra cứu hồ sơ sức khỏe cá nhân; đóng gói toàn hệ thống bằng Docker Compose.</li>
+                </ul>
+            </article>
+
+            <article class="cv-project">
+                <div class="cv-entry-head">
+                    <h3 class="cv-entry-title">Dark-Elf / Platform 2D</h3>
+                    <span class="cv-entry-date">02/2026 – 06/2026</span>
+                </div>
+                <div class="cv-project-meta">
+                    <span class="cv-project-role">Dự án nhóm · Trưởng nhóm (Leader)</span>
+                    <div class="cv-project-links">
+                        <a class="cv-repo-link" href="https://github.com/ducklong0210/Dark-Elf" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span>Dark-Elf</span>
+                        </a>
+                    </div>
+                </div>
+                <p class="cv-project-desc">
+                    Trò chơi đi cảnh nhập vai 2D tiêu diệt quái vật, vượt màn và thu thập xu với âm thanh, hiệu ứng đồng bộ theo nhịp nhạc.
+                </p>
+                <p class="cv-tech-line">
+                    <strong>Công nghệ &amp; Kỹ năng:</strong> Unity 2D RPG · C#, OOP, State Machine, Singleton Pattern, Design Patterns · <strong>Nền tảng:</strong> Mobile &amp; PC
+                </p>
+                <ul class="cv-bullets">
+                    <li>Xây dựng giao diện và luồng game hoàn chỉnh gồm màn hình Bắt đầu, Tạm dừng, tùy chỉnh âm thanh và cơ chế gameplay đồng bộ theo nhạc.</li>
+                    <li>Tổ chức mã nguồn gameplay C# theo hướng đối tượng (OOP), áp dụng State Machine, Singleton Pattern và các Design Patterns dễ mở rộng.</li>
+                    <li>Điều phối kế hoạch nhóm, phân chia hạng mục và tích hợp bản build ổn định cho cả Mobile và PC.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="cv-section" aria-labelledby="sec-education">
+            <h2 class="cv-section-title" id="sec-education">Học vấn</h2>
+            <div class="cv-entry-head">
+                <h3 class="cv-entry-title">Học viện Nông nghiệp Việt Nam</h3>
+                <span class="cv-entry-date">10/2022 – Hiện tại</span>
+            </div>
+            <p class="cv-edu-sub">Chuyên ngành: Công nghệ Phần mềm</p>
+        </section>
+
+        <div class="cv-bottom-grid">
+            <section class="cv-section" aria-labelledby="sec-interests">
+                <h2 class="cv-section-title" id="sec-interests">Sở thích</h2>
+                <ul class="cv-bullets">
+                    <li>Nghiên cứu và ứng dụng AI trong học tập.</li>
+                    <li>Đam mê sáng tạo các sản phẩm game và phần mềm chất lượng cao.</li>
+                </ul>
+            </section>
+
+            <section class="cv-section" aria-labelledby="sec-additional">
+                <h2 class="cv-section-title" id="sec-additional">Thông tin thêm</h2>
+                <ul class="cv-soft-grid">
+                    <li>Kỹ năng làm việc nhóm</li>
+                    <li>Giải quyết vấn đề</li>
+                    <li>Kỹ năng tin học</li>
+                    <li>Khả năng thích nghi</li>
+                </ul>
+            </section>
+        </div>
+    </main>
 </body>
 </html>

@@ -1,198 +1,194 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV Nguyễn Đức Long</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome CDN for icons -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="description" content="English Resume of Nguyễn Đức Long — Intern Developer specializing in Full-Stack Web (.NET, React, SQL Server) & Unity 2D Game Development." />
+    <title>Nguyễn Đức Long — Resume (English)</title>
+    <link rel="shortcut icon" href="./assets/img/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <!-- Google Font - Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="./assets/css/style.css">
-     <link rel="shortcut icon" href="./assets/img/favicon.ico" />
-
-    
+    <link rel="stylesheet" href="./assets/css/style.css?v=3" />
 </head>
-<body class="p-4 sm:p-6 md:p-8">
+<body>
+    <nav class="cv-toolbar" aria-label="Resume navigation">
+        <a class="cv-back-link" href="./index.html">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <span>Back to Portfolio</span>
+        </a>
+        <div class="cv-toolbar-actions">
+            <div class="cv-lang-switch" role="group" aria-label="Switch resume language">
+                <a class="cv-lang-btn" href="./mycvvn.html">Tiếng Việt</a>
+                <a class="cv-lang-btn is-active" href="./mycveng.html" aria-current="page">English</a>
+            </div>
+            <button type="button" class="cv-print-btn" onclick="window.print()">
+                <i class="fas fa-print" aria-hidden="true"></i>
+                <span>Print / Save PDF</span>
+            </button>
+        </div>
+    </nav>
 
-    <div class="cv-container max-w-4xl mx-auto bg-white rounded-lg shadow-xl p-6 sm:p-8 md:p-10">
-
-        <!-- Header Section -->
-        <header class="pb-6 mb-6 border-b-2 border-black flex flex-col items-center text-center">
-           
-            <h1 class="text-3xl font-bold mb-1 text-gray-800">Nguyễn Đức Long</h1>
-            <p class="text-lg text-gray-600 font-medium">Lecturer, Programmer</p>
-            <div class="mt-4 flex flex-wrap justify-center items-center text-sm text-gray-700">
-                <div class="flex items-center mx-2 my-1">
-                    <i class="fas fa-phone mr-2 text-gray-500"></i>
-                    <span>0342722287</span>
-                </div>
-                <div class="flex items-center mx-2 my-1">
-                    <i class="fas fa-envelope mr-2 text-gray-500"></i>
-                    <span>nguyenduclongtbb@gmail.com</span>
-                </div>
-                <div class="flex items-center mx-2 my-1">
-                    <i class="fas fa-link mr-2 text-gray-500"></i>
-                    <span><a href="https://ducklong0210.github.io" style="direction: none;">https://ducklong0210.github.io</a></span>
-                </div>
-                <div class="flex items-center mx-2 my-1">
-                    <i class="fas fa-map-marker-alt mr-2 text-gray-500"></i>
-                    <span>Trâu Quỳ, Hà Nội</span>
-                </div>
+    <main class="cv-sheet">
+        <header class="cv-header">
+            <div class="cv-avatar-wrap">
+                <img class="cv-avatar" src="./assets/img/jpg/avt-me.jpg" alt="Portrait of Nguyễn Đức Long" />
+            </div>
+            <div class="cv-identity">
+                <h1 class="cv-name">Nguyễn Đức Long</h1>
+                <p class="cv-role">Intern Developer — Full-Stack Web &amp; Unity Game</p>
+                <ul class="cv-contact-list">
+                    <li>
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <a href="tel:0342722287">0342722287</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:nguyenduclongtbb@gmail.com">nguyenduclongtbb@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                        <a href="https://github.com/ducklong0210" target="_blank" rel="noopener noreferrer">github.com/ducklong0210</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                        <a href="https://ducklong0210.github.io" target="_blank" rel="noopener noreferrer">ducklong0210.github.io</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-location-dot" aria-hidden="true"></i>
+                        <span>32/43 An Dương, Hồng Hà, Hà Nội</span>
+                    </li>
+                </ul>
             </div>
         </header>
 
-        <!-- Career Objective Section -->
-        <section class="mb-8">
-            <h2 class="section-heading pb-1 text-xl font-bold text-gray-800 uppercase">Career Objective</h2>
-            <p class="mt-4 text-base text-gray-700 leading-relaxed">
-                I want to apply the specialized knowledge I have learned to apply and promote my ability in the field of programming. The practical work experience at the company will be the basis for me to achieve the goal of becoming a professional programming expert in the next few years.
+        <section class="cv-section" aria-labelledby="sec-objective">
+            <h2 class="cv-section-title" id="sec-objective">Objective</h2>
+            <p class="cv-summary">
+                As a Software Engineering student with a strong passion for building high-performance software systems and clean architecture, I focus on in-depth research into logical thinking, clean code design patterns, and system performance optimization. My goal is to quickly integrate into the company's professional development environment, apply my technical skills to provide effective solutions for real-world products, and continuously develop to become a future Senior.
             </p>
         </section>
 
-        <!-- Education Section -->
-        <section class="mb-8">
-            <h2 class="section-heading pb-1 text-xl font-bold text-gray-800 uppercase">Education</h2>
-            <div class="mt-4">
-                <div class="flex justify-between items-start mb-2">
-                    <div class="font-semibold text-gray-800">Vietnam Academy of Agriculture</div>
-                    <div class="text-sm text-gray-600">T10/2022 - now</div>
+        <section class="cv-section" aria-labelledby="sec-skills">
+            <h2 class="cv-section-title" id="sec-skills">Skills</h2>
+            <dl class="cv-skills-list">
+                <div class="cv-skill-row">
+                    <dt class="cv-skill-label">Backend</dt>
+                    <dd class="cv-skill-items">C#, ASP.NET Core Web API, EF Core, MediatR, JWT</dd>
                 </div>
-                <div class="text-sm text-gray-700 pl-4">
-                    <p>Software technology</p>
-                    <p>Graduation grade: Good</p>
+                <div class="cv-skill-row">
+                    <dt class="cv-skill-label">Frontend</dt>
+                    <dd class="cv-skill-items">React, Vite, JavaScript, HTML, CSS</dd>
                 </div>
+                <div class="cv-skill-row">
+                    <dt class="cv-skill-label">Database</dt>
+                    <dd class="cv-skill-items">SQL Server, MySQL, Redis</dd>
+                </div>
+                <div class="cv-skill-row">
+                    <dt class="cv-skill-label">Tools</dt>
+                    <dd class="cv-skill-items">Git, GitHub, Docker, Swagger, Cloudflare</dd>
+                </div>
+                <div class="cv-skill-row">
+                    <dt class="cv-skill-label">Game Engine</dt>
+                    <dd class="cv-skill-items">Unity 2D</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="cv-section" aria-labelledby="sec-projects">
+            <h2 class="cv-section-title" id="sec-projects">Projects</h2>
+
+            <article class="cv-project">
+                <div class="cv-entry-head">
+                    <h3 class="cv-entry-title">VnuaCare — Periodic Health Examination Record Management System</h3>
+                    <span class="cv-entry-date">09/2026 – Present</span>
+                </div>
+                <div class="cv-project-meta">
+                    <span class="cv-project-role">Personal Project · Full-Stack Developer</span>
+                    <div class="cv-project-links">
+                        <a class="cv-repo-link" href="https://github.com/ducklong0210/VnuaCare-API" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span>VnuaCare-API</span>
+                        </a>
+                        <a class="cv-repo-link" href="https://github.com/ducklong0210/VnuaCare-UI" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span>VnuaCare-UI</span>
+                        </a>
+                    </div>
+                </div>
+                <p class="cv-project-desc">
+                    A web-based system for managing and tracking periodic health examination records for staff and faculty members.
+                </p>
+                <p class="cv-tech-line">
+                    <strong>Technologies:</strong> C#, ASP.NET Core Web API, EF Core, SQL Server, React, Vite, Docker
+                </p>
+                <ul class="cv-bullets">
+                    <li>Implemented a layered backend architecture using CQRS and MediatR, with separate read/write DbContexts and caching for reference data.</li>
+                    <li>Integrated JWT-based authentication, role-based access control (RBAC), and automated audit logging of modifications via EF Core Interceptors.</li>
+                    <li>Managed multi-specialty health records, generated PDF reports using QuestPDF, sent health alerts via email (MailKit), and supported bulk import of staff data.</li>
+                    <li>Developed a React-based user interface for administrators, medical staff, and a personal health record portal; containerized the application using Docker Compose.</li>
+                </ul>
+            </article>
+
+            <article class="cv-project">
+                <div class="cv-entry-head">
+                    <h3 class="cv-entry-title">Dark-Elf / Platform 2D</h3>
+                    <span class="cv-entry-date">02/2026 – 06/2026</span>
+                </div>
+                <div class="cv-project-meta">
+                    <span class="cv-project-role">Group Project · Leader</span>
+                    <div class="cv-project-links">
+                        <a class="cv-repo-link" href="https://github.com/ducklong0210/Dark-Elf" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span>Dark-Elf</span>
+                        </a>
+                    </div>
+                </div>
+                <p class="cv-project-desc">
+                    A monster-slaying, level-clearing, coin-collecting 2D game with sound and visual effects synchronized with the music.
+                </p>
+                <p class="cv-tech-line">
+                    <strong>Technology &amp; Skills:</strong> Unity 2D RPG · C#, OOP, State Machine, Singleton Pattern, Design Patterns · <strong>Platform:</strong> Mobile &amp; PC
+                </p>
+                <ul class="cv-bullets">
+                    <li>Built a complete user interface and game loop featuring Start game, Pause game, audio customization, and core rhythm-synchronized mechanics.</li>
+                    <li>Engineered modular C# gameplay systems applying OOP, State Machine, Singleton Pattern, and maintainable Design Patterns.</li>
+                    <li>Led team planning, task coordination, and cross-platform delivery for both Mobile and PC.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="cv-section" aria-labelledby="sec-education">
+            <h2 class="cv-section-title" id="sec-education">Education</h2>
+            <div class="cv-entry-head">
+                <h3 class="cv-entry-title">Vietnam National University of Agriculture</h3>
+                <span class="cv-entry-date">10/2022 – Present</span>
             </div>
+            <p class="cv-edu-sub">Major: Software Engineering</p>
         </section>
 
-        <!-- Work Experience Section -->
-        <section class="mb-8">
-            <h2 class="section-heading pb-1 text-xl font-bold text-gray-800 uppercase">Work Experience</h2>
-            <div class="mt-4">
-                <!-- Job Entry 1 -->
-                <div class="mb-4">
-                    <div class="flex justify-between items-start mb-1">
-                        <div class="font-semibold text-gray-800">CÔNG TY TNHH PHÁT TRIỂN GIẢI PHÁP & CNTT DIỆP ANH</div>
-                        <div class="text-sm text-gray-600">T11/2024 - T4/2025</div>
-                    </div>
-                    <div class="pl-4">
-                        <p class="text-gray-700 font-medium">Online Classroom Operator</p>
-                        <ul class="list-disc list-outside text-sm text-gray-700 mt-1 pl-4">
-                            <li>Check the list of support needs</li>
-                            <li>Contact the phone number provided to support parents in installing the app</li>
-                            <li>Test cam, test student mic before the class starts</li>
-                            <li>Monitor class to handle errors promptly</li>
-                            <li>Customer care</li>
-                            <li>Check foreign teachers' equipment before starting to teach</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Job Entry 2 -->
-                <div>
-                    <div class="flex justify-between items-start mb-1">
-                        <div class="font-semibold text-gray-800">FREELANCER</div>
-                        <div class="text-sm text-gray-600">T10/2022 - hiện tại</div>
-                    </div>
-                    <div class="pl-4">
-                        <p class="text-gray-700 font-medium">Build and develop tiktok channel</p>
-                        <ul class="list-disc list-outside text-sm text-gray-700 mt-1 pl-4">
-                            <li>Create tiktok channel, tiktokshop</li>
-                            <li>Search for products to do affiliate marketing</li>
-                            <li>Edit videos, post according to the plan</li>
-                            <li>Study the features of Tiktokshop</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div class="cv-bottom-grid">
+            <section class="cv-section" aria-labelledby="sec-interests">
+                <h2 class="cv-section-title" id="sec-interests">Interests</h2>
+                <ul class="cv-bullets">
+                    <li>Research and application of AI in learning.</li>
+                    <li>Passionate about creating high-quality games and software.</li>
+                </ul>
+            </section>
 
-        <!-- Skills Section -->
-        <section class="mb-8">
-            <h2 class="section-heading pb-1 text-xl font-bold text-gray-800 uppercase">Skills</h2>
-            <div class="mt-4 skills-grid">
-                <!-- Skill Item 1: Front-End -->
-                <div class="p-4 bg-gray-50 rounded-lg shadow-sm flex items-center">
-                    <i class="fab fa-html5 text-3xl text-orange-500 mr-4"></i>
-                    <div>
-                        <div class="font-semibold text-gray-800">Front-End</div>
-                        <div class="text-sm text-gray-700">HTML, CSS, Bootstrap</div>
-                    </div>
-                </div>
-                <!-- Skill Item 2: Game Programming -->
-                <div class="p-4 bg-gray-50 rounded-lg shadow-sm flex items-center">
-                    <i class="fas fa-gamepad text-3xl text-blue-500 mr-4"></i>
-                    <div>
-                        <div class="font-semibold text-gray-800">Game programming on Unity</div>
-                        <div class="text-sm text-gray-700">C#, Designer</div>
-                    </div>
-                </div>
-                <!-- Skill Item 3: Mobile Application -->
-                <div class="p-4 bg-gray-50 rounded-lg shadow-sm flex items-center">
-                    <i class="fas fa-mobile-alt text-3xl text-green-500 mr-4"></i>
-                    <div>
-                        <div class="font-semibold text-gray-800">Mobile application programming</div>
-                        <div class="text-sm text-gray-700">Java, Sql Lite</div>
-                    </div>
-                </div>
-                <!-- Skill Item 4: Windows Application -->
-                <div class="p-4 bg-gray-50 rounded-lg shadow-sm flex items-center">
-                    <i class="fab fa-windows text-3xl text-blue-700 mr-4"></i>
-                    <div>
-                        <div class="font-semibold text-gray-800">Windows application programming</div>
-                        <div class="text-sm text-gray-700">C#, UI, UX, My Sql</div>
-                    </div>
-                </div>
-                <!-- Skill Item 5: Database -->
-                <div class="p-4 bg-gray-50 rounded-lg shadow-sm flex items-center">
-                    <i class="fas fa-database text-3xl text-gray-600 mr-4"></i>
-                    <div>
-                        <div class="font-semibold text-gray-800">Database</div>
-                        <div class="text-sm text-gray-700">MySql, SQL Lite</div>
-                    </div>
-                </div>
-                <!-- Skill Item 6: Basic Knowledge -->
-                <div class="p-4 bg-gray-50 rounded-lg shadow-sm flex items-center">
-                    <i class="fas fa-laptop-code text-3xl text-purple-500 mr-4"></i>
-                    <div>
-                        <div class="font-semibold text-gray-800">Have basic knowledge</div>
-                        <div class="text-sm text-gray-700">Testcase, writing testcase, using error management tools</div>
-                    </div>
-                </div>
-                <!-- Skill Item 7: Projects -->
-                <div class="p-4 bg-gray-50 rounded-lg shadow-sm flex items-center">
-                    <i class="fab fa-github text-3xl text-gray-800 mr-4"></i>
-                    <div>
-                        <div class="font-semibold text-gray-800">Project products have been implemented</div>
-                        <div class="text-sm text-gray-700"><a href="https://github.com/ducklong0210" class="text-blue-600 hover:underline">https://github.com/ducklong0210</a></div>
-                    </div>
-                </div>
-                <!-- Skill Item 8: Soft Skills -->
-                <div class="p-4 bg-gray-50 rounded-lg shadow-sm flex items-center">
-                    <i class="fas fa-users text-3xl text-teal-500 mr-4"></i>
-                    <div>
-                        <div class="font-semibold text-gray-800">Soft skills</div>
-                        <div class="text-sm text-gray-700">Teamwork, communication, presentation, team management</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Hobbies Section -->
-        <section>
-            <h2 class="section-heading pb-1 text-xl font-bold text-gray-800 uppercase">Interest</h2>
-            <ul class="list-none pl-4 mt-4 text-base text-gray-700">
-                <li>• Research on AI</li>
-                <li>• Sports</li>
-                <li>• Listening to music</li>
-            </ul>
-        </section>
-
-    </div>
-
+            <section class="cv-section" aria-labelledby="sec-additional">
+                <h2 class="cv-section-title" id="sec-additional">Additional Information</h2>
+                <ul class="cv-soft-grid">
+                    <li>Teamwork skills</li>
+                    <li>Problem-solving skills</li>
+                    <li>Computer skills</li>
+                    <li>Adaptability</li>
+                </ul>
+            </section>
+        </div>
+    </main>
 </body>
 </html>

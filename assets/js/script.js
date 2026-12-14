@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
             skillsSubtitle: 'Bộ công nghệ nền tảng phục vụ xây dựng hệ thống Web Full-Stack hoàn chỉnh, trò chơi 2D trên Unity và ứng dụng đa nền tảng.',
             frontEnd: 'Front-End & Web UI',
             backEndDb: 'Back-End, API & Database',
-            gameMobileTitle: 'Game & Mobile Development',
+            gameMobileTitle: 'Game & Desktop Development',
             toolsSoftSkills: 'Công cụ & Kỹ năng mềm',
             teamwork: 'Teamwork',
             communication: 'Communication',
@@ -46,13 +46,13 @@ document.addEventListener('DOMContentLoaded', () => {
             filterAll: 'Tất cả',
             filterGame: 'Game Unity',
             filterWeb: 'Web Full-Stack',
-            filterApp: 'Desktop & Mobile',
+            filterApp: 'Desktop .NET',
             trackGameTitle: 'Game Development — Unity & C#',
-            trackGameDesc: 'Các tựa game 2D hành động, đi cảnh và giải đố được xây dựng kiến trúc gameplay, shader và chuyển màn trên Unity.',
-            trackGameCount: '3 dự án Game',
-            trackWebAppTitle: 'Web Full-Stack & Ứng Dụng Phần Mềm',
-            trackWebAppDesc: 'Hệ thống Web React + .NET RESTful API cùng các phần mềm quản lý trên Windows (.NET) và thiết bị di động Android.',
-            trackWebAppCount: '1 Web · 3 App',
+            trackGameDesc: 'Dự án game hành động phiêu lưu 2D được xây dựng trọn vẹn kiến trúc gameplay, shader và chuyển màn trên Unity.',
+            trackGameCount: '1 dự án Game',
+            trackWebAppTitle: 'Web Full-Stack & Ứng Dụng .NET',
+            trackWebAppDesc: 'Hệ thống Web React + .NET RESTful API và phần mềm quản lý trên Windows (.NET WinForms + SQL Server).',
+            trackWebAppCount: '1 Web · 1 Desktop',
             btnDetails: 'Chi tiết',
             btnSpotlight: 'Chiếu trên sân khấu',
             btnSource: 'GitHub',
@@ -104,12 +104,12 @@ document.addEventListener('DOMContentLoaded', () => {
             skillsSubtitle: 'Bộ công nghệ nền tảng phục vụ xây dựng hệ thống Web Full-Stack hoàn chỉnh, trò chơi 2D trên Unity và ứng dụng đa nền tảng.',
             frontEnd: 'Front-End & Giao diện Web',
             backEndDb: 'Back-End, API & Cơ sở dữ liệu',
-            gameMobileTitle: 'Phát triển Game & Di động',
+            gameMobileTitle: 'Phát triển Game & Desktop',
             toolsSoftSkills: 'Công cụ & Kỹ năng mềm',
             teamwork: 'Làm việc nhóm',
             communication: 'Giao tiếp',
             projectsTitle: 'Dự Án Nổi Bật',
-            projectsSubtitle: 'Tổng hợp 7 dự án thực tế chia rõ theo hai hướng phát triển chính: Hệ thống Web Full-Stack / Phần mềm và Game Unity 2D.',
+            projectsSubtitle: 'Tuyển tập 3 dự án tiêu biểu theo hai hướng phát triển chính: Hệ thống Web Full-Stack / Desktop .NET và Game Unity 2D.',
             transitionLabel: 'Chuyển cảnh:',
             modeAuto: 'Đa hiệu ứng',
             modeWipe: 'Màn quét',
@@ -120,13 +120,13 @@ document.addEventListener('DOMContentLoaded', () => {
             filterAll: 'Tất cả',
             filterGame: 'Game Unity',
             filterWeb: 'Web Full-Stack',
-            filterApp: 'Desktop & Mobile',
+            filterApp: 'Desktop .NET',
             trackGameTitle: 'Phát Triển Game — Unity & C#',
-            trackGameDesc: 'Các dự án game hành động phiêu lưu, đi cảnh và xếp khối giải đố tập trung vào trải nghiệm điều khiển và hiệu ứng trên Unity.',
-            trackGameCount: '3 dự án Game',
-            trackWebAppTitle: 'Web Full-Stack & Hệ Thống Ứng Dụng',
-            trackWebAppDesc: 'Hệ thống quản lý y tế Web Full-Stack (React 19 + .NET 9) cùng các ứng dụng nghiệp vụ trên .NET WinForms và Android.',
-            trackWebAppCount: '1 Web · 3 App',
+            trackGameDesc: 'Dự án game hành động phiêu lưu 2D tập trung vào hệ thống chiến đấu, bản đồ và hiệu ứng hình ảnh trên Unity.',
+            trackGameCount: '1 dự án Game',
+            trackWebAppTitle: 'Web Full-Stack & Phần Mềm .NET',
+            trackWebAppDesc: 'Hệ thống quản lý y tế Web Full-Stack (React 19 + .NET 9) cùng ứng dụng quản lý bán sách trên .NET WinForms.',
+            trackWebAppCount: '1 Web · 1 Desktop',
             btnDetails: 'Chi tiết',
             btnSpotlight: 'Chiếu trên sân khấu',
             btnSource: 'GitHub',
@@ -178,12 +178,12 @@ document.addEventListener('DOMContentLoaded', () => {
             skillsSubtitle: 'Core technologies spanning full-stack web architecture, Unity 2D gameplay engineering, and cross-platform software.',
             frontEnd: 'Front-End & Web UI',
             backEndDb: 'Back-End, API & Database',
-            gameMobileTitle: 'Game & Mobile Development',
+            gameMobileTitle: 'Game & Desktop Development',
             toolsSoftSkills: 'Tools & Soft Skills',
             teamwork: 'Teamwork',
             communication: 'Communication',
             projectsTitle: 'Featured Projects',
-            projectsSubtitle: 'Curated across two core engineering pillars: Full-Stack Web & Application Software and Unity 2D Game Development — paired with fluid scene transitions.',
+            projectsSubtitle: 'Curated across two core engineering pillars: Full-Stack Web & .NET Desktop Software and Unity 2D Game Development — paired with fluid scene transitions.',
             transitionLabel: 'Transition:',
             modeAuto: 'Auto Mix',
             modeWipe: 'Curtain Wipe',
@@ -194,13 +194,13 @@ document.addEventListener('DOMContentLoaded', () => {
             filterAll: 'All',
             filterGame: 'Unity Games',
             filterWeb: 'Full-Stack Web',
-            filterApp: 'Desktop & Mobile',
+            filterApp: '.NET Desktop',
             trackGameTitle: 'Game Development — Unity & C#',
-            trackGameDesc: 'Action-adventure, platformer, and puzzle titles crafted with modular gameplay systems, shaders, and level flows in Unity.',
-            trackGameCount: '3 Game Titles',
-            trackWebAppTitle: 'Full-Stack Web & Application Software',
-            trackWebAppDesc: 'Enterprise React 19 + .NET 9 healthcare web platform alongside Windows Forms (.NET) and native Android applications.',
-            trackWebAppCount: '1 Web · 3 Apps',
+            trackGameDesc: '2D action-adventure indie game crafted with modular combat systems, shaders, inventory, and smooth scene flows in Unity.',
+            trackGameCount: '1 Game Title',
+            trackWebAppTitle: 'Full-Stack Web & .NET Software',
+            trackWebAppDesc: 'React 19 + .NET 9 healthcare web platform alongside Windows Forms (.NET + SQL Server) desktop software.',
+            trackWebAppCount: '1 Web · 1 Desktop',
             btnDetails: 'Details',
             btnSpotlight: 'Focus on Stage',
             btnSource: 'GitHub',
@@ -235,59 +235,60 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     /* ==========================================================================
-       2. CURATED 7-PROJECT CATALOG (Web Fullstack + Unity Games + Desktop/Mobile)
+       2. CURATED 3-PROJECT CATALOG (Full-Stack Web, .NET Desktop & Unity Game)
        ========================================================================== */
     const projectsData = [
         {
             id: 'vnuacare',
             category: 'web',
             track: 'webapp',
-            featuredWide: true,
+            featuredWide: false,
             year: '2026',
             accent: '#0f766e',
             accentSoft: 'rgba(15, 118, 110, 0.34)',
-            image: './assets/img/projects/vnuacare.jpg',
+            image: './assets/img/projects/vnuacare.png',
             webp: null,
             links: {
                 primary: { url: 'https://github.com/ducklong0210/VnuaCare-UI', type: 'source', labelKey: 'btnSource' },
                 extra: { url: 'https://github.com/ducklong0210/VnuaCare-API', icon: 'fas fa-server', labelKey: 'btnBackend' }
             },
             tech: [
-                { name: 'React 19', icon: 'devicon-react-original colored' },
-                { name: 'Vite 8', icon: 'devicon-vitejs-plain colored' },
-                { name: '.NET 9 API', icon: 'devicon-dotnetcore-plain colored' },
+                { name: 'React', icon: 'devicon-react-original colored' },
+                { name: 'Vite', icon: 'devicon-vitejs-plain colored' },
+                { name: 'ASP.NET Core', icon: 'devicon-dotnetcore-plain colored' },
                 { name: 'C#', icon: 'devicon-csharp-plain colored' },
-                { name: 'SQL Server', icon: 'devicon-microsoftsqlserver-plain colored' }
+                { name: 'SQL Server', icon: 'devicon-microsoftsqlserver-plain colored' },
+                { name: 'Docker', icon: 'devicon-docker-plain colored' }
             ],
             copy: {
                 default: {
                     shortTitle: 'VnuaCare',
                     title: 'VnuaCare — Quản Lý Sức Khỏe VNUA',
-                    desc: 'Hệ thống web fullstack quản trị và tra cứu hồ sơ khám sức khỏe định kỳ cho cán bộ, giảng viên Học viện Nông nghiệp Việt Nam. Xây dựng bằng React 19 + Vite 8 kết nối RESTful API .NET 9 và cơ sở dữ liệu SQL Server (24 bảng).',
+                    desc: 'Hệ thống web full-stack quản lý và theo dõi hồ sơ khám sức khỏe định kỳ cho cán bộ, giảng viên. Xây dựng bằng ASP.NET Core Web API (CQRS, MediatR, EF Core), SQL Server, React + Vite và đóng gói Docker Compose.',
                     highlights: [
-                        'Kiến trúc 4-Layer rõ ràng giữa VnuaCare-UI (React 19) và VnuaCare-API (.NET 9).',
-                        'Xác thực JWT và phân quyền RBAC 3 lớp cho 4 vai trò người dùng.',
-                        'Tự động tính BMI, đánh giá huyết áp, xếp loại sức khỏe I–V và lưu độc lập 4 tab khám chuyên môn.'
+                        'Kiến trúc backend phân tầng áp dụng CQRS & MediatR, tách biệt DbContext đọc/ghi và caching dữ liệu danh mục.',
+                        'Xác thực JWT, phân quyền RBAC và ghi nhật ký thay đổi tự động (audit logging) qua EF Core Interceptors.',
+                        'Quản lý hồ sơ đa chuyên khoa, xuất báo cáo QuestPDF, cảnh báo email MailKit, nhập hàng loạt và triển khai Docker Compose.'
                     ]
                 },
                 vn: {
                     shortTitle: 'VnuaCare',
                     title: 'VnuaCare — Quản Lý Sức Khỏe VNUA',
-                    desc: 'Hệ thống web fullstack quản trị và tra cứu hồ sơ khám sức khỏe định kỳ cho cán bộ, giảng viên Học viện Nông nghiệp Việt Nam. Xây dựng bằng React 19 + Vite 8 kết nối RESTful API .NET 9 và cơ sở dữ liệu SQL Server (24 bảng).',
+                    desc: 'Hệ thống web full-stack quản lý và theo dõi hồ sơ khám sức khỏe định kỳ cho cán bộ, giảng viên. Xây dựng bằng ASP.NET Core Web API (CQRS, MediatR, EF Core), SQL Server, React + Vite và đóng gói Docker Compose.',
                     highlights: [
-                        'Kiến trúc 4 tầng rõ ràng giữa VnuaCare-UI (React 19) và VnuaCare-API (.NET 9).',
-                        'Xác thực JWT kết hợp phân quyền RBAC 3 lớp cho 4 vai trò nghiệp vụ.',
-                        'Tự động tính BMI, đánh giá huyết áp, xếp loại sức khỏe I–V và lưu độc lập 4 tab khám.'
+                        'Kiến trúc backend phân tầng áp dụng CQRS & MediatR, tách biệt DbContext đọc/ghi và caching dữ liệu danh mục.',
+                        'Xác thực JWT, phân quyền RBAC và tự động ghi nhật ký chỉnh sửa (audit logging) qua EF Core Interceptors.',
+                        'Quản lý hồ sơ đa chuyên khoa, xuất báo cáo QuestPDF, gửi email cảnh báo MailKit, nhập dữ liệu hàng loạt và Docker Compose.'
                     ]
                 },
                 en: {
                     shortTitle: 'VnuaCare',
                     title: 'VnuaCare — Staff Health Records System',
-                    desc: 'A fullstack healthcare management web system for periodic checkup records of Vietnam National University of Agriculture staff. Built with React 19 + Vite 8 connected to a .NET 9 RESTful API and a 24-table SQL Server database.',
+                    desc: 'A full-stack web system for managing and tracking periodic health examination records for staff and faculty members, built with ASP.NET Core Web API (CQRS, MediatR, EF Core), SQL Server, React + Vite, and Docker Compose.',
                     highlights: [
-                        'Clean 4-Layer architecture across VnuaCare-UI (React 19) and VnuaCare-API (.NET 9).',
-                        'JWT authentication paired with 3-layer RBAC authorization across 4 distinct roles.',
-                        'Auto-computed BMI & blood pressure analysis, Type I–V classification, and 4 independent clinical tabs.'
+                        'Layered backend using CQRS & MediatR with separate read/write DbContexts and caching for reference data.',
+                        'JWT authentication, role-based access control (RBAC), and automated audit logging via EF Core Interceptors.',
+                        'Multi-specialty health records, QuestPDF reports, MailKit email alerts, bulk staff import, and Docker Compose deployment.'
                     ]
                 }
             }
@@ -296,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'dark-elf',
             category: 'game',
             track: 'game',
-            featuredWide: false,
+            featuredWide: true,
             year: '2026',
             accent: '#6d28d9',
             accentSoft: 'rgba(109, 40, 217, 0.34)',
@@ -339,108 +340,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         'Modular C# architecture covering Player, Enemies, Weapons, Projectiles, Skills, and Shop.',
                         'Integrated Bag/Inventory UI, coin progression, DataPersistence save system, and AudioManager.',
                         'Structured scene flow across Launch, Loading, MenuNew, MapMain, and Map1–Map3.'
-                    ]
-                }
-            }
-        },
-        {
-            id: 'heroversion',
-            category: 'game',
-            track: 'game',
-            featuredWide: false,
-            year: '2026',
-            accent: '#0369a1',
-            accentSoft: 'rgba(3, 105, 161, 0.34)',
-            image: './assets/img/projects/heroversion.jpg',
-            webp: null,
-            links: {
-                primary: { url: 'https://github.com/ducklong0210/HeroVersion', type: 'source', labelKey: 'btnSource' }
-            },
-            tech: [
-                { name: 'Unity URP 2D', icon: 'devicon-unity-plain' },
-                { name: 'C#', icon: 'devicon-csharp-plain colored' },
-                { name: 'ShaderLab', icon: 'fas fa-layer-group' }
-            ],
-            copy: {
-                default: {
-                    shortTitle: 'HeroVersion',
-                    title: 'HeroVersion — 2D Action Platformer',
-                    desc: 'Trò chơi đi cảnh 2D (Action Platformer) phát triển trên Unity URP 2D và C#, mang đến cảm giác điều khiển linh hoạt với nhiều màn chơi, nền tảng di động, kẻ địch và hệ thống chuyển màn mượt mà.',
-                    highlights: [
-                        'Điều khiển nhân vật mượt mà với PlayerController, phát hiện va chạm chính xác (PlayerCollision).',
-                        'Cơ chế màn chơi đa dạng gồm nền tảng chuyển động (MovingPlatforms), kẻ địch và cổng NextLevel.',
-                        'Tích hợp GameManager, AudioManager và Menu chuyển cảnh trên pipeline URP 2D.'
-                    ]
-                },
-                vn: {
-                    shortTitle: 'HeroVersion',
-                    title: 'HeroVersion — Game Đi Cảnh 2D',
-                    desc: 'Trò chơi đi cảnh 2D (Action Platformer) phát triển trên Unity URP 2D và C#, mang đến cảm giác điều khiển linh hoạt với nhiều màn chơi, nền tảng di động, kẻ địch và hệ thống chuyển màn mượt mà.',
-                    highlights: [
-                        'Điều khiển nhân vật nhạy bén (PlayerController) kết hợp xử lý va chạm chính xác.',
-                        'Thiết kế màn chơi đa tầng với nền tảng di động (MovingPlatforms), kẻ địch và cổng qua màn.',
-                        'Quản lý trạng thái game, âm thanh và menu mượt mà trên Unity URP 2D.'
-                    ]
-                },
-                en: {
-                    shortTitle: 'HeroVersion',
-                    title: 'HeroVersion — 2D Action Platformer',
-                    desc: 'A crisp 2D side-scrolling platformer built on Unity URP 2D and C#, featuring responsive player controls, moving platforms, enemy patrols, audio feedback, and multi-level progression.',
-                    highlights: [
-                        'Responsive character movement and collision handling via PlayerController & PlayerCollision.',
-                        'Dynamic platforming elements including MovingPlatforms, enemies, and NextLevel portals.',
-                        'Complete GameManager, AudioManager, and menu scene transitions built with URP 2D.'
-                    ]
-                }
-            }
-        },
-        {
-            id: 'block-puzzle',
-            category: 'game',
-            track: 'game',
-            featuredWide: false,
-            year: '2026',
-            accent: '#b45309',
-            accentSoft: 'rgba(180, 83, 9, 0.3)',
-            image: './assets/img/projects/block-puzzle.jpg',
-            webp: null,
-            links: {
-                primary: { url: 'https://github.com/ducklong0210/Puzzle', type: 'source', labelKey: 'btnSource' }
-            },
-            tech: [
-                { name: 'Unity', icon: 'devicon-unity-plain' },
-                { name: 'C#', icon: 'devicon-csharp-plain colored' },
-                { name: 'ShaderLab', icon: 'fas fa-cubes' }
-            ],
-            copy: {
-                default: {
-                    shortTitle: 'Block Puzzle',
-                    title: 'Block Puzzle — Game Xếp Khối Unity',
-                    desc: 'Game giải đố xếp khối theo cơ chế Polyomino được xây dựng bằng Unity và C#. Tập trung vào thuật toán bảng lưới (Board/Cell), sinh hình khối đa dạng và phản hồi trực quan khi ghi điểm.',
-                    highlights: [
-                        'Thiết kế hệ thống bảng lưới Board & Cell tối ưu kiểm tra vị trí đặt khối hợp lệ.',
-                        'Quản lý tập khối đa dạng thông qua cấu trúc Polyominos, Block và Blocks.',
-                        'Tối ưu hiệu năng 2D với Unity URP giúp trải nghiệm kéo thả mượt mà.'
-                    ]
-                },
-                vn: {
-                    shortTitle: 'Block Puzzle',
-                    title: 'Block Puzzle — Game Xếp Khối Unity',
-                    desc: 'Game giải đố xếp khối theo cơ chế Polyomino được xây dựng bằng Unity và C#. Tập trung vào thuật toán bảng lưới (Board/Cell), sinh hình khối đa dạng và phản hồi trực quan khi ghi điểm.',
-                    highlights: [
-                        'Hệ thống bảng lưới Board & Cell xử lý kiểm tra va chạm và xóa hàng/cột chính xác.',
-                        'Định nghĩa đa dạng hình khối xếp hình bằng module Polyominos, Block và Blocks.',
-                        'Vận hành nhẹ, phản hồi nhanh trên Unity URP 2D.'
-                    ]
-                },
-                en: {
-                    shortTitle: 'Block Puzzle',
-                    title: 'Block Puzzle — Polyomino Unity Game',
-                    desc: 'A clean polyomino block-matching puzzle game developed in Unity and C#, built around a modular grid system (Board & Cell) and custom shape definitions for fluid drag-and-clear gameplay.',
-                    highlights: [
-                        'Grid validation and line-clearing mechanics built with clean Board & Cell scripts.',
-                        'Extensible block-shape catalog powered by Polyominos, Block, and Blocks components.',
-                        'Lightweight Unity URP 2D rendering for smooth, responsive puzzle interaction.'
                     ]
                 }
             }
@@ -492,108 +391,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         'End-to-end management of book catalog, customer records, and sales orders.',
                         'Includes secure sign-in workflow, quick search, and revenue reporting.',
                         'Configurable SQL Server database integration built for Windows desktops.'
-                    ]
-                }
-            }
-        },
-        {
-            id: 'electronics-store',
-            category: 'desktop',
-            track: 'webapp',
-            featuredWide: false,
-            year: '2025',
-            accent: '#4338ca',
-            accentSoft: 'rgba(67, 56, 202, 0.34)',
-            image: './assets/img/projects/electronics-store.jpg',
-            webp: null,
-            links: {
-                primary: { url: 'https://github.com/ducklong0210/XDPTPM_QLCHBTBDT', type: 'source', labelKey: 'btnSource' }
-            },
-            tech: [
-                { name: 'C#', icon: 'devicon-csharp-plain colored' },
-                { name: '.NET WinForms', icon: 'devicon-windows8-plain colored' },
-                { name: 'SQL Server', icon: 'devicon-microsoftsqlserver-plain colored' }
-            ],
-            copy: {
-                default: {
-                    shortTitle: 'QL Thiết Bị',
-                    title: 'Quản Lý Cửa Hàng Thiết Bị Điện Tử',
-                    desc: 'Phần mềm quản lý bán hàng thiết bị điện tử xây dựng trên C# .NET Framework WinForms (đồ án Xây dựng & Phát triển Phần mềm), hỗ trợ quản trị nhân viên, kho hàng, hóa đơn và thống kê.',
-                    highlights: [
-                        'Phân hệ chức năng đầy đủ: Đăng nhập, Admin, Nhân viên, Sản phẩm và Đơn hàng.',
-                        'Theo dõi trạng thái đơn hàng theo thời gian thực và xem/in chi tiết hóa đơn (XemHoaDonForm).',
-                        'Màn hình thống kê doanh thu hỗ trợ quản lý cửa hàng nắm bắt hiệu quả kinh doanh.'
-                    ]
-                },
-                vn: {
-                    shortTitle: 'QL Thiết Bị',
-                    title: 'Quản Lý Cửa Hàng Thiết Bị Điện Tử',
-                    desc: 'Phần mềm quản lý bán hàng thiết bị điện tử xây dựng trên C# .NET Framework WinForms (đồ án Xây dựng & Phát triển Phần mềm), hỗ trợ quản trị nhân viên, kho hàng, hóa đơn và thống kê.',
-                    highlights: [
-                        'Phân hệ nghiệp vụ đầy đủ: Đăng nhập, Quản trị, Nhân viên, Sản phẩm và Đơn hàng.',
-                        'Quản lý trạng thái đơn hàng và tích hợp biểu mẫu xem hóa đơn chi tiết.',
-                        'Hệ thống thống kê doanh số trực quan giúp theo dõi hoạt động bán hàng.'
-                    ]
-                },
-                en: {
-                    shortTitle: 'Electronics POS',
-                    title: 'Electronics Store Management System',
-                    desc: 'A C# .NET Framework Windows Forms management application for electronics retail stores, supporting staff administration, inventory control, order tracking, invoicing, and revenue analytics.',
-                    highlights: [
-                        'Complete operational views: Login, Admin, Staff (NhanVien), Products, and Orders.',
-                        'Order status workflow paired with dedicated invoice preview forms (XemHoaDonForm).',
-                        'Built-in revenue statistics view (ThongKe) backed by centralized DB connection.'
-                    ]
-                }
-            }
-        },
-        {
-            id: 'petcare-mobile',
-            category: 'mobile',
-            track: 'webapp',
-            featuredWide: false,
-            year: '2025',
-            accent: '#0e7490',
-            accentSoft: 'rgba(14, 116, 144, 0.34)',
-            image: './assets/img/projects/petcare-mobile.jpg',
-            webp: null,
-            links: {
-                primary: { url: 'https://github.com/ducklong0210/AppMobile', type: 'source', labelKey: 'btnSource' }
-            },
-            tech: [
-                { name: 'Java', icon: 'devicon-java-plain colored' },
-                { name: 'Android Studio', icon: 'devicon-androidstudio-plain colored' },
-                { name: 'SQL / SQLite', icon: 'devicon-sqlite-plain colored' }
-            ],
-            copy: {
-                default: {
-                    shortTitle: 'Thú Cưng App',
-                    title: 'Thú Cưng — Ứng Dụng Android (AppMobile)',
-                    desc: 'Ứng dụng di động Android viết bằng Java trên Android Studio cho chủ đề chăm sóc & quản lý thú cưng, áp dụng kiến trúc Fragment & ViewModel kèm cơ sở dữ liệu SQL.',
-                    highlights: [
-                        'Tổ chức luồng xác thực LoginActivity kết hợp LoginRepository & LoginDataSource.',
-                        'Điều hướng đa màn hình với HomeFragment, DashboardFragment và NotificationsFragment.',
-                        'Thiết kế theo mô hình ViewModel tách biệt dữ liệu và giao diện Android.'
-                    ]
-                },
-                vn: {
-                    shortTitle: 'Thú Cưng App',
-                    title: 'Thú Cưng — Ứng Dụng Android (AppMobile)',
-                    desc: 'Ứng dụng di động Android viết bằng Java trên Android Studio cho chủ đề chăm sóc & quản lý thú cưng, áp dụng kiến trúc Fragment & ViewModel kèm cơ sở dữ liệu SQL.',
-                    highlights: [
-                        'Luồng đăng nhập hoàn chỉnh với LoginActivity, LoginRepository và LoginDataSource.',
-                        'Thanh điều hướng mượt giữa 3 màn hình: Trang chủ, Bảng điều khiển và Thông báo.',
-                        'Áp dụng mô hình Fragment + ViewModel kèm cấu trúc cơ sở dữ liệu thú cưng (SQL).'
-                    ]
-                },
-                en: {
-                    shortTitle: 'Pet Care App',
-                    title: 'Pet Care — Android Mobile Application',
-                    desc: 'A native Android mobile application developed in Java with Android Studio for pet care services, structured with Fragment & ViewModel architecture and SQL database schema.',
-                    highlights: [
-                        'Structured authentication flow using LoginActivity, LoginRepository, and LoginDataSource.',
-                        'Bottom-navigation experience across Home, Dashboard, and Notifications fragments.',
-                        'Clean separation of UI and state using Android ViewModel components and SQL storage.'
                     ]
                 }
             }
@@ -766,7 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : '';
 
         const primaryIcon = project.links.primary.type === 'demo' ? 'fas fa-arrow-up-right-from-square' : 'fab fa-github';
-        const extraAction = (project.featuredWide && project.links.extra)
+        const extraAction = project.links.extra
             ? `<a class="project-link" target="_blank" rel="noopener noreferrer" href="${project.links.extra.url}">
                    <i class="${project.links.extra.icon}" aria-hidden="true"></i>
                    <span>${copy[project.links.extra.labelKey]}</span>

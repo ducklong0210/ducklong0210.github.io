@@ -1,34 +1,712 @@
- @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        body {
-            font-family: 'Inter', 'Times New Roman', Times, serif;
-            background-color: #f1f5f9; /* Light blue-gray background */
-        }
-        .cv-container {
-            max-width: 900px;
-            margin: 2rem auto;
-            border-radius: 1rem;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            overflow: hidden;
-            background-color: #ffffff; /* White background for the entire CV */
-        }
-        .header-section {
-            background-color: #3b82f6; /* A vibrant blue for the header */
-            color: #ffffff;
-            padding: 2rem;
-        }
-        .profile-pic {
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 5px solid #dbeafe; /* Light blue border */
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-        .left-column {
-            background-color: #f8fafc; /* Very light gray for the left column */
-            color: #374151;
-        }
-        .right-column {
-            background-color: #ffffff;
-            color: #374151;
-        }
+/* ==========================================================================
+   NGUYEN DUC LONG — EDITORIAL A4 CV STYLESHEET
+   Pairs with the Midnight & Champagne Gold portfolio while rendering crisp,
+   high-contrast archival paper on screen and clean 1-page A4 output on print.
+   ========================================================================== */
+
+:root {
+  --desk-bg: #0b0d12;
+  --desk-surface: #141822;
+  --desk-border: rgba(201, 169, 110, 0.24);
+  --desk-text: #f0ede6;
+  --desk-muted: #b8b3a8;
+  --gold: #c9a96e;
+  --gold-soft: #e8d5a8;
+
+  --paper-bg: #ffffff;
+  --paper-ink: #111827;
+  --paper-body: #2c3340;
+  --paper-muted: #525c6e;
+  --paper-accent: #82622b;
+  --paper-accent-bar: #b38e52;
+  --paper-rule: #e4ded3;
+  --paper-tint: #faf8f4;
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 24px 20px 56px;
+  min-height: 100vh;
+  background-color: var(--desk-bg);
+  color: var(--paper-body);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.58;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.cv-sheet a {
+  color: var(--paper-accent);
+}
+
+.cv-sheet a:hover {
+  color: var(--paper-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   FLOATING TOP UTILITY BAR (Hidden when printing)
+   ========================================================================== */
+.cv-toolbar {
+  max-width: 880px;
+  margin: 0 auto 20px;
+  padding: 12px 18px;
+  background-color: var(--desk-surface);
+  border: 1px solid var(--desk-border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cv-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--desk-text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.cv-back-link:hover {
+  color: var(--gold-soft);
+  background-color: rgba(201, 169, 110, 0.1);
+  border-color: rgba(201, 169, 110, 0.24);
+  text-decoration: none;
+}
+
+.cv-back-link i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 0.82rem;
+  color: var(--gold);
+}
+
+.cv-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cv-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background-color: #0b0d12;
+  border: 1px solid var(--desk-border);
+  border-radius: 8px;
+  gap: 3px;
+}
+
+.cv-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 13px;
+  min-height: 34px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--desk-muted);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.cv-lang-btn:hover {
+  color: var(--gold-soft);
+  text-decoration: none;
+}
+
+.cv-lang-btn.is-active {
+  background-color: var(--gold);
+  color: #0b0d12;
+  font-weight: 600;
+}
+
+.cv-print-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  min-height: 40px;
+  border: 1px solid rgba(201, 169, 110, 0.48);
+  border-radius: 8px;
+  background-color: rgba(201, 169, 110, 0.14);
+  color: var(--gold-soft);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.cv-print-btn i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.cv-print-btn:hover {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: #0b0d12;
+}
+
+/* ==========================================================================
+   MAIN A4 EDITORIAL CV SHEET
+   ========================================================================== */
+.cv-sheet {
+  max-width: 880px;
+  margin: 0 auto;
+  background-color: var(--paper-bg);
+  color: var(--paper-body);
+  border-top: 2px solid var(--paper-accent-bar);
+  box-shadow: 0 28px 68px -20px rgba(0, 0, 0, 0.65);
+  padding: 40px 46px 42px;
+}
+
+/* Header */
+.cv-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.cv-avatar-wrap {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--paper-accent-bar);
+  padding: 2px;
+  background-color: var(--paper-bg);
+  flex-shrink: 0;
+}
+
+.cv-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.cv-identity {
+  min-width: 0;
+}
+
+.cv-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.cv-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.1vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--paper-ink);
+}
+
+.cv-role {
+  margin: 4px 0 12px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--paper-accent);
+  letter-spacing: 0.01em;
+}
+
+.cv-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 0.83rem;
+  color: var(--paper-muted);
+}
+
+.cv-contact-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.cv-contact-list i {
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 0.78rem;
+  color: var(--paper-accent-bar);
+  flex-shrink: 0;
+}
+
+.cv-contact-list a {
+  color: var(--paper-body);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.cv-contact-list a:hover {
+  color: var(--paper-accent);
+}
+
+/* Sections */
+.cv-section {
+  margin-bottom: 22px;
+}
+
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+
+.cv-section-title {
+  position: relative;
+  margin: 0 0 12px;
+  padding-bottom: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-ink);
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.cv-section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 44px;
+  height: 2px;
+  background-color: var(--paper-accent-bar);
+}
+
+/* Objective */
+.cv-summary {
+  margin: 0;
+  font-size: 0.885rem;
+  line-height: 1.64;
+  color: var(--paper-body);
+  text-align: left;
+}
+
+/* Skills table */
+.cv-skills-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.cv-skill-row {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.cv-skill-label {
+  font-weight: 700;
+  color: var(--paper-ink);
+}
+
+.cv-skill-items {
+  margin: 0;
+  color: var(--paper-body);
+}
+
+/* Projects */
+.cv-project {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed var(--paper-rule);
+}
+
+.cv-project:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.cv-entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.cv-entry-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--paper-ink);
+  line-height: 1.35;
+}
+
+.cv-entry-date {
+  font-size: 0.81rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper-accent);
+  white-space: nowrap;
+}
+
+.cv-project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 3px;
+  margin-bottom: 7px;
+  font-size: 0.83rem;
+}
+
+.cv-project-role {
+  font-weight: 600;
+  color: var(--paper-muted);
+}
+
+.cv-project-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cv-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--paper-accent);
+}
+
+.cv-repo-link i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 0.8rem;
+}
+
+.cv-project-desc {
+  margin: 0 0 6px;
+  font-size: 0.865rem;
+  color: var(--paper-body);
+}
+
+.cv-tech-line {
+  margin: 0 0 8px;
+  font-size: 0.83rem;
+  color: var(--paper-muted);
+}
+
+.cv-tech-line strong {
+  color: var(--paper-ink);
+  font-weight: 600;
+}
+
+/* Bullets */
+.cv-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cv-bullets li {
+  font-size: 0.865rem;
+  line-height: 1.54;
+  color: var(--paper-body);
+  padding-left: 2px;
+}
+
+.cv-bullets li::marker {
+  color: var(--paper-accent-bar);
+}
+
+/* Education */
+.cv-edu-sub {
+  margin: 3px 0 0;
+  font-size: 0.865rem;
+  color: var(--paper-body);
+}
+
+/* Bottom 2-column row: Interests & Additional Info */
+.cv-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.cv-soft-grid {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 18px;
+}
+
+.cv-soft-grid li {
+  font-size: 0.865rem;
+  line-height: 1.5;
+  color: var(--paper-body);
+}
+
+.cv-soft-grid li::marker {
+  color: var(--paper-accent-bar);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 720px) {
+  body {
+    padding: 14px 12px 36px;
+  }
+
+  .cv-toolbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .cv-sheet {
+    padding: 26px 22px 28px;
+  }
+
+  .cv-header {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .cv-avatar-wrap {
+    width: 72px;
+    height: 72px;
+  }
+
+  .cv-skill-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .cv-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cv-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cv-back-link {
+    justify-content: center;
+  }
+
+  .cv-toolbar-actions {
+    justify-content: space-between;
+  }
+
+  .cv-print-btn {
+    flex: 1 1 auto;
+  }
+
+  .cv-sheet {
+    padding: 22px 16px 24px;
+  }
+
+  .cv-contact-list {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cv-soft-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   PRINT / SAVE TO 1-PAGE A4 PDF
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 10mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0;
+    font-size: 9.2pt;
+    line-height: 1.42;
+    color: #1f2937;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cv-toolbar {
+    display: none !important;
+  }
+
+  .cv-sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-top: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .cv-header {
+    gap: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .cv-avatar-wrap {
+    width: 68px;
+    height: 68px;
+  }
+
+  .cv-name {
+    font-size: 19pt;
+  }
+
+  .cv-role {
+    font-size: 10pt;
+    margin: 2px 0 8px;
+  }
+
+  .cv-contact-list {
+    gap: 4px 14px;
+    font-size: 8.5pt;
+  }
+
+  .cv-section {
+    margin-bottom: 12px;
+  }
+
+  .cv-section-title {
+    font-size: 8.8pt;
+    margin-bottom: 7px;
+    padding-bottom: 4px;
+  }
+
+  .cv-summary,
+  .cv-skill-row,
+  .cv-project-desc,
+  .cv-bullets li,
+  .cv-edu-sub,
+  .cv-soft-grid li {
+    font-size: 8.9pt;
+    line-height: 1.4;
+  }
+
+  .cv-skills-list {
+    gap: 4px;
+  }
+
+  .cv-skill-row {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .cv-project {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    break-inside: avoid;
+  }
+
+  .cv-entry-title {
+    font-size: 9.8pt;
+  }
+
+  .cv-entry-date,
+  .cv-project-meta,
+  .cv-tech-line,
+  .cv-repo-link {
+    font-size: 8.3pt;
+  }
+
+  .cv-bullets {
+    gap: 2.5px;
+  }
+
+  .cv-bottom-grid {
+    gap: 18px;
+    break-inside: avoid;
+  }
+
+  .cv-sheet a {
+    color: var(--paper-accent) !important;
+    text-decoration: none !important;
+  }
+}
