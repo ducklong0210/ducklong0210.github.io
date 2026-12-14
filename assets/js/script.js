@@ -56,9 +56,9 @@ document.addEventListener('DOMContentLoaded', () => {
             btnDetails: 'Chi tiết',
             btnSpotlight: 'Chiếu trên sân khấu',
             btnSource: 'GitHub',
-            btnSourceStage: 'Mã nguồn GitHub',
-            btnLiveDemo: 'Xem bản Demo',
-            btnBackend: 'Backend API',
+            btnSourceStage: 'GitHub',
+            btnLiveDemo: 'Demo',
+            btnBackend: 'API Backend',
             modalHighlightsTitle: 'Điểm nổi bật kỹ thuật',
             modalTechTitle: 'Công nghệ sử dụng',
             myCvVn: 'CV (VN)',
@@ -130,8 +130,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btnDetails: 'Chi tiết',
             btnSpotlight: 'Chiếu trên sân khấu',
             btnSource: 'GitHub',
-            btnSourceStage: 'Xem mã nguồn',
-            btnLiveDemo: 'Trải nghiệm trực tiếp',
+            btnSourceStage: 'GitHub',
+            btnLiveDemo: 'Demo',
             btnBackend: 'API Backend',
             modalHighlightsTitle: 'Điểm nổi bật kỹ thuật',
             modalTechTitle: 'Công nghệ sử dụng',
@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnDetails: 'Details',
             btnSpotlight: 'Focus on Stage',
             btnSource: 'GitHub',
-            btnSourceStage: 'GitHub Repo',
+            btnSourceStage: 'GitHub',
             btnLiveDemo: 'Live Demo',
             btnBackend: 'Backend API',
             modalHighlightsTitle: 'Key Technical Highlights',
@@ -403,8 +403,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const state = {
         lang: 'default',
         activeIndex: 0,
-        transitionMode: 'auto', // auto | wipe | iris | flip | zoom | shutter
-        autoCycleStep: 0,
         activeFilter: 'all', // all | game | web | app
         autoplay: !prefersReducedMotion,
         autoplayDuration: 6200,
@@ -415,7 +413,6 @@ document.addEventListener('DOMContentLoaded', () => {
         lastFocusedEl: null
     };
 
-    const effectOrder = ['wipe', 'iris', 'flip', 'zoom', 'shutter'];
     let autoplayTimerId = null;
     let isAnimatingStage = false;
     let stageAnimTimer = null;
@@ -435,7 +432,6 @@ document.addEventListener('DOMContentLoaded', () => {
         stageLayerPrev: document.getElementById('stage-layer-prev'),
         stageLayerCurr: document.getElementById('stage-layer-curr'),
         stageCurrImg: document.getElementById('stage-curr-img'),
-        stageEffectTag: document.getElementById('stage-effect-tag'),
         stageCounter: document.getElementById('stage-counter'),
         stageCategory: document.getElementById('stage-category'),
         stageYear: document.getElementById('stage-year'),
@@ -450,7 +446,6 @@ document.addEventListener('DOMContentLoaded', () => {
         stageAutoplayBtn: document.getElementById('stage-autoplay-btn'),
         stageProgressFill: document.getElementById('stage-progress-fill'),
         stageFilmstrip: document.getElementById('stage-filmstrip'),
-        modeButtons: document.querySelectorAll('#transition-mode-buttons .mode-btn'),
 
         filterTabsWrap: document.getElementById('project-filter-tabs'),
         filterTabs: document.querySelectorAll('#project-filter-tabs .filter-tab'),
@@ -492,7 +487,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const fragment = document.createDocumentFragment();
         projectsData.forEach((project, idx) => {
             const pCopy = getProjectCopy(project);
-            const tag = (copy.shortTags && copy.shortTags[project.category]) || project.category.toUpperCase();
+            const catLabel = (copy.categories && copy.categories[project.category]) || project.category;
+            const num = String(idx + 1).padStart(2, '0');
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'filmstrip-item' + (idx === state.activeIndex ? ' is-active' : '');
@@ -501,10 +497,12 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.dataset.index = String(idx);
             btn.innerHTML = `
                 <div class="filmstrip-thumb">
-                    <span class="filmstrip-domain-tag">${tag}</span>
                     <img src="${project.image}" alt="${pCopy.title}" loading="lazy" />
                 </div>
-                <span class="filmstrip-label">${pCopy.shortTitle}</span>
+                <div class="filmstrip-meta">
+                    <span class="filmstrip-kicker">${num} · ${catLabel}</span>
+                    <span class="filmstrip-label">${pCopy.shortTitle}</span>
+                </div>
             `;
             btn.addEventListener('click', () => {
                 if (idx === state.activeIndex) return;
@@ -558,7 +556,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const featuredList = project.featuredWide
             ? `<ul class="card-featured-highlights">
-                   ${pCopy.highlights.map((h) => `<li><i class="fas fa-circle-check" aria-hidden="true"></i><span>${h}</span></li>`).join('')}
+                   ${pCopy.highlights.map((h) => `<li><i class="fas fa-angle-right" aria-hidden="true"></i><span>${h}</span></li>`).join('')}
                </ul>`
             : '';
 
@@ -573,13 +571,12 @@ document.addEventListener('DOMContentLoaded', () => {
         card.innerHTML = `
             <div class="card-media">
                 ${mediaMarkup}
-                <span class="card-badge">${catLabel}</span>
-                <span class="card-year">${project.year}</span>
-                <button type="button" class="card-stage-pin" title="${copy.btnSpotlight}" aria-label="${copy.btnSpotlight}: ${pCopy.title}">
-                    <i class="fas fa-film" aria-hidden="true"></i>
-                </button>
             </div>
             <div class="card-body">
+                <div class="card-meta-row">
+                    <span class="card-badge">${catLabel}</span>
+                    <span class="card-year">${project.year}</span>
+                </div>
                 <h3>${pCopy.title}</h3>
                 <div class="project-tech" aria-label="${project.tech.map((t) => t.name).join(', ')}">
                     ${techIcons}
@@ -599,14 +596,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
         `;
-
-        const pinBtn = card.querySelector('.card-stage-pin');
-        pinBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const dir = idx >= state.activeIndex ? 'next' : 'prev';
-            goToScene(idx, dir);
-            els.stage.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
-        });
 
         const detailBtn = card.querySelector('.card-detail-btn');
         detailBtn.addEventListener('click', (e) => {
@@ -715,29 +704,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       5. CINEMATIC SPOTLIGHT STAGE SCENE TRANSITIONS
+       5. SIGNATURE CINEMA STAGE TRANSITION (1 HIỆU ỨNG MƯỢT THUẦN GPU)
        ========================================================================== */
-    function resolveEffectKey() {
-        if (state.transitionMode !== 'auto') return state.transitionMode;
-        const chosen = effectOrder[state.autoCycleStep % effectOrder.length];
-        state.autoCycleStep += 1;
-        return chosen;
-    }
-
-    function renderStageContent(index, animateDirection = null, chosenEffect = null) {
+    function renderStageContent(index, animateDirection = null) {
         const project = projectsData[index];
         const copy = getCopy();
         const pCopy = getProjectCopy(project);
 
-        els.stage.style.setProperty('--pm-scene-accent', project.accent);
-        els.stage.style.setProperty('--pm-scene-accent-soft', project.accentSoft);
-
-        els.stageCounter.textContent = `${index + 1} / ${projectsData.length}`;
+        const currNum = String(index + 1).padStart(2, '0');
+        const totalNum = String(projectsData.length).padStart(2, '0');
+        els.stageCounter.textContent = `${currNum} / ${totalNum}`;
         els.stageCategory.textContent = copy.categories[project.category] || project.category;
         els.stageYear.textContent = project.year;
-
-        const effectKey = chosenEffect || (state.transitionMode === 'auto' ? effectOrder[0] : state.transitionMode);
-        els.stageEffectTag.textContent = copy.effectNames[effectKey] || effectKey;
 
         els.stageCurrImg.src = project.image;
         els.stageCurrImg.alt = pCopy.title;
@@ -745,7 +723,7 @@ document.addEventListener('DOMContentLoaded', () => {
         els.stageTitle.textContent = pCopy.title;
         els.stageDesc.textContent = pCopy.desc;
         els.stageHighlights.innerHTML = pCopy.highlights
-            .map((item) => `<li><i class="fas fa-circle-check" aria-hidden="true"></i><span>${item}</span></li>`)
+            .map((item) => `<li><i class="fas fa-angle-right" aria-hidden="true"></i><span>${item}</span></li>`)
             .join('');
 
         els.stageTechList.innerHTML = project.tech
@@ -802,13 +780,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (normalized === state.activeIndex && !isAnimatingStage) return;
 
         const prevProject = projectsData[state.activeIndex];
-        const effectKey = resolveEffectKey();
 
         state.activeIndex = normalized;
         resetAutoplayClock();
 
         if (prefersReducedMotion) {
-            renderStageContent(normalized, null, effectKey);
+            renderStageContent(normalized, null);
             return;
         }
 
@@ -818,16 +795,16 @@ document.addEventListener('DOMContentLoaded', () => {
         clearStageAnimationClasses();
         if (stageAnimTimer) clearTimeout(stageAnimTimer);
 
-        renderStageContent(normalized, direction, effectKey);
+        renderStageContent(normalized, direction);
 
         void els.stageViewport.offsetWidth;
         isAnimatingStage = true;
-        els.stageViewport.classList.add('is-animating', `anim-${effectKey}-${direction}`);
+        els.stageViewport.classList.add('is-animating', `anim-cinema-${direction}`);
 
         stageAnimTimer = setTimeout(() => {
             clearStageAnimationClasses();
             isAnimatingStage = false;
-        }, 700);
+        }, 840);
     }
 
     /* ==========================================================================
@@ -1012,14 +989,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         els.modalImg.src = project.image;
         els.modalImg.alt = pCopy.title;
-        els.modalCounter.textContent = `${index + 1} / ${projectsData.length}`;
+        els.modalCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(projectsData.length).padStart(2, '0')}`;
         els.modalCat.textContent = copy.categories[project.category] || project.category;
         els.modalYear.textContent = project.year;
         els.modalTitle.textContent = pCopy.title;
         els.modalDesc.textContent = pCopy.desc;
 
         els.modalHighlights.innerHTML = pCopy.highlights
-            .map((h) => `<li><i class="fas fa-circle-check" aria-hidden="true"></i><span>${h}</span></li>`)
+            .map((h) => `<li><i class="fas fa-angle-right" aria-hidden="true"></i><span>${h}</span></li>`)
             .join('');
 
         els.modalTech.innerHTML = project.tech
@@ -1264,15 +1241,6 @@ document.addEventListener('DOMContentLoaded', () => {
         state.autoplay = !state.autoplay;
         updateAutoplayButtonUI();
         syncAutoplayState();
-    });
-
-    els.modeButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const mode = btn.dataset.mode;
-            state.transitionMode = mode;
-            els.modeButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-            goToScene(state.activeIndex + 1, 'next');
-        });
     });
 
     els.filterTabs.forEach((tab) => {
